@@ -7,9 +7,11 @@ import { INSIGHT_ARTICLES } from "@/data/insights";
 import { PROPERTY_INVENTORY } from "@/data/properties";
 import type { PropertyCategoryGroup } from "@/types/property";
 
+export const DEFAULT_SITE_URL = "https://arp-enterprises.vercel.app";
+
 /**
  * Returns the verified production origin URL when explicitly configured.
- * Never invents a placeholder domain.
+ * Never invents a placeholder domain for sitemap/JSON-LD indexing controls.
  */
 export function getSiteUrl(): string | null {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -23,6 +25,14 @@ export function getSiteUrl(): string | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * Resolves the canonical origin used for metadataBase, Open Graph, and social
+ * preview URLs so crawlers always receive absolute HTTPS URLs.
+ */
+export function getMetadataBaseUrl(): string {
+  return getSiteUrl() ?? DEFAULT_SITE_URL;
 }
 
 export function absoluteUrl(path: string): string | null {
@@ -59,10 +69,17 @@ export function hasPublishedInsights(): boolean {
   return getPublishedInsights(INSIGHT_ARTICLES).length > 0;
 }
 
+export const DEFAULT_SOCIAL_TITLE =
+  "ARP Properties | Building Trust. Creating Opportunities.";
+
+export const DEFAULT_SOCIAL_DESCRIPTION =
+  "Discover properties, coffee estates, agricultural land, real estate and development services across Karnataka.";
+
 export const DEFAULT_OG_IMAGE = {
-  url: "/brand/arp-properties-overview.jpg",
-  width: 1024,
-  height: 682,
+  url: `${getMetadataBaseUrl()}/brand/og-image.jpg`,
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
   alt: "ARP Properties — Building Trust. Creating Opportunities.",
 } as const;
 
@@ -84,12 +101,14 @@ export function buildPageMetadata({
   absoluteTitle = false,
 }: BuildPageMetadataOptions): Metadata {
   const shouldIndex = isIndexableDeployment() && allowIndex;
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const canonicalUrl = `${getMetadataBaseUrl()}${normalizedPath}`;
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: {
-      canonical: path,
+      canonical: normalizedPath,
     },
     robots: {
       index: shouldIndex,
@@ -99,9 +118,9 @@ export function buildPageMetadata({
       type,
       title,
       description,
-      siteName: ARP_BRAND.name,
+      siteName: ARP_BRAND.wordmark,
       locale: "en_IN",
-      url: path,
+      url: canonicalUrl,
       images: [DEFAULT_OG_IMAGE],
     },
     twitter: {

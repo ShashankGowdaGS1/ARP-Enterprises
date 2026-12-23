@@ -2,13 +2,16 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { ExpertiseSection } from "@/components/sections/ExpertiseSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { PropertyDiscoverySection } from "@/components/sections/PropertyDiscoverySection";
-import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildPageMetadata,
+  DEFAULT_SOCIAL_DESCRIPTION,
+  DEFAULT_SOCIAL_TITLE,
+} from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "ARP Enterprises — Real Estate & Property Services in Karnataka",
+  title: DEFAULT_SOCIAL_TITLE,
   absoluteTitle: true,
-  description:
-    "Discover estates, agricultural land, residential, hospitality, commercial, development, construction, and property management services across Karnataka.",
+  description: DEFAULT_SOCIAL_DESCRIPTION,
   path: "/",
 });
 

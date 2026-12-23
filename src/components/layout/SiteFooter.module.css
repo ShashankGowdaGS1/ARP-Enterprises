@@ -4,14 +4,15 @@
   color: var(--color-background);
   border-top: 1px solid rgb(198 156 67 / 24%);
   padding-top: clamp(40px, 5vw, 60px);
-  padding-bottom: clamp(20px, 2.6vw, 28px);
+  padding-bottom: max(clamp(20px, 2.6vw, 28px), env(safe-area-inset-bottom));
 }
 
 .inner {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
 }
 
 .grid {
@@ -192,6 +193,13 @@
   font-family: var(--font-body);
   font-size: 0.8125rem;
   color: var(--color-text-on-forest-muted);
+}
+
+.bottomActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
 }
 
 .legalList {

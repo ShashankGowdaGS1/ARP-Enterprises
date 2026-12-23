@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { InstallAppButton } from "@/components/pwa/InstallAppButton";
 import { ARP_CONTACT } from "@/data/contact";
 import { ARP_BRAND, ARP_LOGO } from "@/lib/brand";
 import { cn } from "@/lib/cn";
@@ -171,19 +172,22 @@ export function SiteFooter() {
             &copy; {COPYRIGHT_YEAR} {ARP_BRAND.name}. All rights reserved.
           </p>
 
-          {LEGAL_LINKS.length > 0 && (
-            <nav aria-label="Legal navigation">
-              <ul className={styles.legalList}>
-                {LEGAL_LINKS.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className={styles.legalLink}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )}
+          <div className={styles.bottomActions}>
+            {LEGAL_LINKS.length > 0 && (
+              <nav aria-label="Legal navigation">
+                <ul className={styles.legalList}>
+                  {LEGAL_LINKS.map((item) => (
+                    <li key={item.href}>
+                      <Link href={item.href} className={styles.legalLink}>
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            <InstallAppButton />
+          </div>
         </div>
       </div>
     </footer>

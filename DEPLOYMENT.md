@@ -66,3 +66,19 @@ Edit `src/data/contact.ts` (`ARP_CONTACT`) with verified `phone`, `phoneHref`, `
 ## 7. Legal & Disclosure Pages
 
 Add approved routes (e.g., `/privacy`, `/terms`, property advertising disclosures) and register them in `LEGAL_LINKS` inside `src/components/layout/SiteFooter.tsx`.
+
+## 8. PWA Updates & Cache Invalidation
+
+The website uses Next.js App Router's native manifest (`src/app/manifest.ts` → `/manifest.webmanifest`), padded brand icons under `public/icons/`, and a lightweight service worker (`public/sw.js`) compatible with Next.js Turbopack and Vercel HTTPS.
+
+### Caching Policy
+- **`/_next/static/*` & `.woff2` fonts:** Cache-first (hashed immutable assets).
+- **`/images/*`, `/brand/*`, `/icons/*`, `/_next/image`:** Stale-while-revalidate.
+- **HTML navigations (including `/`, `/properties`, `/properties/*`, `/contact`, `/sell-property`):** Strict **network-first** with no HTML caching, falling back to the branded `/offline` page when disconnected. Current property availability is never served from a stale cache.
+- **Enquiries & sensitive requests (`POST`, `/api/*`, `Authorization`, `no-store`/`private`, `Set-Cookie`):** Bypassed completely; never cached and never queued offline.
+
+### Releasing Updates
+1. `/sw.js` is served with `Cache-Control: no-cache, no-store, must-revalidate` and registered with `updateViaCache: "none"`, so browsers check for a new worker on every load after a Vercel deploy.
+2. When changing `PRECACHE_URLS`, offline fallback markup/assets, or caching rules, **bump `CACHE_VERSION`** in `public/sw.js` (e.g. `arp-pwa-v1` → `arp-pwa-v2`).
+3. On activation, the new service worker automatically deletes obsolete cache buckets via `caches.delete(...)` and claims open clients safely.
+4. No push notifications or background enquiry synchronization are enabled in this release.

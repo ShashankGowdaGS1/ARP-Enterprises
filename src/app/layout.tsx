@@ -2,12 +2,15 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant, Montserrat } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { PwaManager } from "@/components/pwa/PwaManager";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ARP_BRAND } from "@/lib/brand";
 import {
   buildSiteIdentityJsonLd,
   DEFAULT_OG_IMAGE,
-  getSiteUrl,
+  DEFAULT_SOCIAL_DESCRIPTION,
+  DEFAULT_SOCIAL_TITLE,
+  getMetadataBaseUrl,
   isIndexableDeployment,
 } from "@/lib/seo";
 import "./globals.css";
@@ -30,33 +33,52 @@ const montserrat = Montserrat({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
   themeColor: "#0A2012",
 };
 
-const siteUrl = getSiteUrl();
+const metadataBaseUrl = getMetadataBaseUrl();
 const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  metadataBase: new URL(metadataBaseUrl),
   title: {
-    default: `${ARP_BRAND.name} — Real Estate & Property Services in Karnataka`,
-    template: `%s | ${ARP_BRAND.name}`,
+    default: DEFAULT_SOCIAL_TITLE,
+    template: `%s | ${ARP_BRAND.wordmark}`,
   },
-  description:
-    "Real estate, land development, construction, and property management services across Karnataka, including Mudigere and Bengaluru.",
-  applicationName: ARP_BRAND.name,
+  description: DEFAULT_SOCIAL_DESCRIPTION,
+  applicationName: ARP_BRAND.wordmark,
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
+  appleWebApp: {
+    capable: true,
+    title: ARP_BRAND.wordmark,
+    statusBarStyle: "black-translucent",
+  },
   robots: {
     index: isIndexableDeployment(),
     follow: true,
   },
   openGraph: {
     type: "website",
-    siteName: ARP_BRAND.name,
+    title: DEFAULT_SOCIAL_TITLE,
+    description: DEFAULT_SOCIAL_DESCRIPTION,
+    url: `${metadataBaseUrl}/`,
+    siteName: ARP_BRAND.wordmark,
     locale: "en_IN",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
+    title: DEFAULT_SOCIAL_TITLE,
+    description: DEFAULT_SOCIAL_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE.url],
   },
   ...(googleVerification
@@ -76,6 +98,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to main content
         </a>
         <SiteHeader />
+        <PwaManager />
         {children}
         <SiteFooter />
       </body>

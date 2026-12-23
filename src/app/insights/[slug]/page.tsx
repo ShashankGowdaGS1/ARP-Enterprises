@@ -4,10 +4,12 @@ import { Suspense } from "react";
 import { ArticleDetailView } from "@/components/insights/ArticleDetailView";
 import styles from "@/components/insights/Insights.module.css";
 import { INSIGHT_ARTICLES } from "@/data/insights";
+import { ARP_BRAND } from "@/lib/brand";
 import {
   findPublishedInsightBySlug,
   getRelatedInsights,
 } from "@/lib/insights";
+import { DEFAULT_OG_IMAGE, getMetadataBaseUrl } from "@/lib/seo";
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -26,6 +28,18 @@ export async function generateMetadata({
     };
   }
 
+  const metadataBaseUrl = getMetadataBaseUrl();
+  const ogImages = article.coverImage
+    ? [
+        {
+          url: article.coverImage.src,
+          width: article.coverImage.width,
+          height: article.coverImage.height,
+          alt: article.coverImage.alt,
+        },
+      ]
+    : [DEFAULT_OG_IMAGE];
+
   return {
     title: article.title,
     description: article.summary,
@@ -36,21 +50,19 @@ export async function generateMetadata({
       type: "article",
       title: article.title,
       description: article.summary,
+      url: `${metadataBaseUrl}/insights/${article.slug}`,
+      siteName: ARP_BRAND.wordmark,
+      locale: "en_IN",
       ...(article.publishedAt ? { publishedTime: article.publishedAt } : {}),
       ...(article.updatedAt ? { modifiedTime: article.updatedAt } : {}),
       ...(article.author?.name ? { authors: [article.author.name] } : {}),
-      ...(article.coverImage
-        ? {
-            images: [
-              {
-                url: article.coverImage.src,
-                width: article.coverImage.width,
-                height: article.coverImage.height,
-                alt: article.coverImage.alt,
-              },
-            ],
-          }
-        : {}),
+      images: ogImages,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.summary,
+      images: [ogImages[0].url],
     },
   };
 }
