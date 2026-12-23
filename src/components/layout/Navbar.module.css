@@ -1,0 +1,724 @@
+.stickyShell {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  width: 100%;
+}
+
+.header {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background-color: var(--color-forest);
+  color: var(--color-background);
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color var(--duration-ui) var(--ease-ui),
+    box-shadow var(--duration-ui) var(--ease-ui);
+}
+
+.headerScrolled {
+  border-bottom-color: rgb(198 156 67 / 24%);
+  box-shadow: 0 8px 28px rgb(5 16 9 / 32%);
+}
+
+.headerDrawerOpen {
+  border-bottom-color: rgb(222 218 205 / 14%);
+  box-shadow: none;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: var(--header-height);
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Brand logo link */
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: var(--control-height-compact);
+  padding-block: 4px;
+  border-radius: var(--radius-control);
+  text-decoration: none;
+  transition: opacity var(--duration-fast) var(--ease-ui);
+}
+
+.brandLink:hover {
+  opacity: 0.92;
+}
+
+.brandLogo {
+  display: block;
+  width: auto;
+  height: 50px;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .brandLogo {
+    height: 58px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .brandLogo {
+    height: 66px;
+  }
+}
+
+/* Desktop navigation */
+.desktopNav {
+  display: none;
+  align-items: center;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .desktopNav {
+    display: flex;
+  }
+}
+
+@media (min-width: 1280px) {
+  .desktopNav {
+    gap: 36px;
+  }
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 1280px) {
+  .navList {
+    gap: 34px;
+  }
+}
+
+.navItem {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--control-height-compact);
+  padding-block: 4px;
+  border: 0;
+  background: transparent;
+  color: rgb(248 245 235 / 86%);
+  font-family: var(--font-body);
+  font-size: 0.84375rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.03em;
+  line-height: var(--line-ui);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: color var(--duration-ui) var(--ease-ui);
+}
+
+.navLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 1px;
+  background-color: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-ui) var(--ease-ui);
+}
+
+.navLink:hover,
+.navLink:focus-visible,
+.navLink[data-open="true"] {
+  color: var(--color-background);
+}
+
+.navLink:hover::after,
+.navLink:focus-visible::after,
+.navLink[data-open="true"]::after {
+  transform: scaleX(1);
+}
+
+.navLinkActive {
+  color: var(--color-background);
+}
+
+.navLinkActive::after {
+  transform: scaleX(1);
+}
+
+.chevron {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--color-gold);
+  transition: transform var(--duration-ui) var(--ease-ui);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Desktop Properties dropdown panel */
+.dropdownPanel {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -18px;
+  min-width: 272px;
+  padding: 8px;
+  background-color: var(--color-forest);
+  border: 1px solid rgb(222 218 205 / 16%);
+  border-top: 2px solid var(--color-gold);
+  border-radius: var(--radius-control);
+  box-shadow: 0 18px 44px rgb(4 12 7 / 42%);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-ui) var(--ease-ui),
+    transform var(--duration-ui) var(--ease-ui),
+    visibility var(--duration-ui) var(--ease-ui);
+}
+
+.dropdownPanelOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dropdownList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dropdownSeparator {
+  height: 1px;
+  margin: 6px 10px;
+  background-color: rgb(222 218 205 / 14%);
+}
+
+.dropdownLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--control-height-compact);
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  color: rgb(248 245 235 / 88%);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.35;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-ui),
+    color var(--duration-fast) var(--ease-ui);
+}
+
+.dropdownLink:hover,
+.dropdownLink:focus-visible {
+  background-color: var(--color-primary);
+  color: var(--color-background);
+}
+
+.dropdownLinkActive {
+  background-color: rgb(23 59 33 / 72%);
+  color: var(--color-gold);
+}
+
+.dropdownLinkHighlight {
+  color: var(--color-gold);
+}
+
+.dropdownLinkHighlight:hover,
+.dropdownLinkHighlight:focus-visible {
+  color: var(--color-gold-hover);
+}
+
+.dropdownArrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.85;
+  transition: transform var(--duration-fast) var(--ease-ui);
+}
+
+.dropdownLink:hover .dropdownArrow,
+.dropdownLink:focus-visible .dropdownArrow {
+  transform: translate(2px, -2px);
+}
+
+/* Primary desktop CTA */
+.desktopCtaWrap {
+  display: none;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .desktopCtaWrap {
+    display: flex;
+  }
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height-compact);
+  padding: 0 22px;
+  border: 1px solid var(--color-gold);
+  border-radius: 10px;
+  background-color: var(--color-gold);
+  color: var(--color-forest);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.015em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-ui) var(--ease-ui),
+    border-color var(--duration-ui) var(--ease-ui),
+    box-shadow var(--duration-ui) var(--ease-ui);
+}
+
+.ctaButton:hover {
+  background-color: var(--color-gold-hover);
+  border-color: var(--color-gold-hover);
+}
+
+.ctaButton:active {
+  background-color: var(--color-gold-active);
+  border-color: var(--color-gold-active);
+}
+
+.ctaButtonActive {
+  box-shadow: 0 0 0 2px rgb(248 245 235 / 45%);
+}
+
+/* Mobile & tablet actions */
+.mobileActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .mobileActions {
+    display: none;
+  }
+}
+
+.mobileCompactCta {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height-compact);
+  padding: 0 16px;
+  border: 1px solid var(--color-gold);
+  border-radius: 10px;
+  background-color: var(--color-gold);
+  color: var(--color-forest);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.015em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-ui) var(--ease-ui),
+    border-color var(--duration-ui) var(--ease-ui);
+}
+
+.mobileCompactCta:hover {
+  background-color: var(--color-gold-hover);
+  border-color: var(--color-gold-hover);
+}
+
+.mobileCompactCta:active {
+  background-color: var(--color-gold-active);
+  border-color: var(--color-gold-active);
+}
+
+@media (min-width: 480px) {
+  .mobileCompactCta {
+    display: inline-flex;
+  }
+}
+
+/* Hamburger / close toggle button */
+.menuButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height-compact);
+  height: var(--control-height-compact);
+  padding: 0;
+  border: 1px solid rgb(222 218 205 / 26%);
+  border-radius: var(--radius-control);
+  background-color: transparent;
+  color: var(--color-background);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-ui) var(--ease-ui),
+    border-color var(--duration-ui) var(--ease-ui);
+}
+
+.menuButton:hover {
+  background-color: var(--color-primary);
+  border-color: rgb(198 156 67 / 55%);
+}
+
+.menuButton[aria-expanded="true"] {
+  background-color: var(--color-primary);
+  border-color: var(--color-gold);
+}
+
+.menuIcon {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 14px;
+}
+
+.menuLine {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 1px;
+  background-color: currentColor;
+  transform-origin: center;
+  transition:
+    transform var(--duration-ui) var(--ease-ui),
+    opacity var(--duration-fast) var(--ease-ui),
+    top var(--duration-ui) var(--ease-ui);
+}
+
+.menuLineTop {
+  top: 1px;
+}
+
+.menuLineMid {
+  top: 6.25px;
+}
+
+.menuLineBot {
+  top: 11.5px;
+}
+
+.menuButton[aria-expanded="true"] .menuLineTop {
+  top: 6.25px;
+  transform: rotate(45deg);
+}
+
+.menuButton[aria-expanded="true"] .menuLineMid {
+  opacity: 0;
+  transform: scaleX(0.4);
+}
+
+.menuButton[aria-expanded="true"] .menuLineBot {
+  top: 6.25px;
+  transform: rotate(-45deg);
+}
+
+/* Mobile navigation drawer (below sticky header so header remains visible) */
+.backdrop {
+  position: fixed;
+  top: var(--header-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  background-color: rgb(5 16 9 / 58%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--duration-ui) var(--ease-ui),
+    visibility var(--duration-ui) var(--ease-ui);
+}
+
+.backdropOpen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.drawer {
+  position: fixed;
+  top: var(--header-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-forest);
+  color: var(--color-background);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-ui) var(--ease-ui),
+    transform var(--duration-ui) var(--ease-ui),
+    visibility var(--duration-ui) var(--ease-ui);
+}
+
+.drawerOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+@media (min-width: 768px) {
+  .drawer {
+    left: auto;
+    width: min(440px, 100vw);
+    border-left: 1px solid rgb(222 218 205 / 14%);
+    box-shadow: -16px 0 40px rgb(4 12 7 / 36%);
+    transform: translateX(18px);
+  }
+
+  .drawerOpen {
+    transform: translateX(0);
+  }
+}
+
+@media (min-width: 1024px) {
+  .backdrop,
+  .drawer {
+    display: none;
+  }
+}
+
+.drawerInner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: var(--space-8);
+  padding: var(--space-6) var(--gutter)
+    max(var(--space-8), env(safe-area-inset-bottom));
+}
+
+.drawerList {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.drawerRow {
+  border-bottom: 1px solid rgb(222 218 205 / 12%);
+}
+
+.drawerLink,
+.drawerAccordionTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 2px;
+  border: 0;
+  background: transparent;
+  color: rgb(248 245 235 / 92%);
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-ui);
+}
+
+.drawerLink:hover,
+.drawerLink:focus-visible,
+.drawerAccordionTrigger:hover,
+.drawerAccordionTrigger:focus-visible {
+  color: var(--color-gold);
+}
+
+.drawerLinkActive {
+  color: var(--color-gold);
+}
+
+/* Smooth CSS accordion for Properties sub-links */
+.accordionWrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-ui) var(--ease-ui);
+}
+
+.accordionWrapOpen {
+  grid-template-rows: 1fr;
+}
+
+.accordionInner {
+  overflow: hidden;
+}
+
+.drawerSubList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 14px 14px;
+  border-left: 1px solid rgb(198 156 67 / 42%);
+}
+
+.drawerSubLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--control-height-compact);
+  padding: 8px 10px;
+  border-radius: var(--radius-control);
+  color: var(--color-text-on-forest-muted);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.35;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-ui),
+    color var(--duration-fast) var(--ease-ui);
+}
+
+.drawerSubLink:hover,
+.drawerSubLink:focus-visible {
+  background-color: var(--color-primary);
+  color: var(--color-background);
+}
+
+.drawerSubLinkActive {
+  color: var(--color-gold);
+}
+
+.drawerFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: var(--space-4);
+}
+
+.drawerPrimaryCta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 0 24px;
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-control);
+  background-color: var(--color-gold);
+  color: var(--color-forest);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-ui) var(--ease-ui),
+    border-color var(--duration-ui) var(--ease-ui);
+}
+
+.drawerPrimaryCta:hover {
+  background-color: var(--color-gold-hover);
+  border-color: var(--color-gold-hover);
+}
+
+.drawerSecondaryLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height-compact);
+  padding: 8px 12px;
+  border: 1px solid rgb(222 218 205 / 24%);
+  border-radius: var(--radius-control);
+  color: var(--color-background);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-ui) var(--ease-ui),
+    border-color var(--duration-ui) var(--ease-ui);
+}
+
+.drawerSecondaryLink:hover,
+.drawerSecondaryLink:focus-visible {
+  background-color: var(--color-primary);
+  border-color: rgb(198 156 67 / 55%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .brandLink,
+  .navLink,
+  .navLink::after,
+  .chevron,
+  .dropdownPanel,
+  .dropdownLink,
+  .dropdownArrow,
+  .ctaButton,
+  .mobileCompactCta,
+  .menuButton,
+  .menuLine,
+  .backdrop,
+  .drawer,
+  .drawerLink,
+  .drawerAccordionTrigger,
+  .accordionWrap,
+  .drawerSubLink,
+  .drawerPrimaryCta,
+  .drawerSecondaryLink {
+    transition: none;
+  }
+}

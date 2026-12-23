@@ -1,0 +1,310 @@
+.hero {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-forest);
+  color: var(--color-background);
+  overflow-x: clip;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  width: 100%;
+  padding-top: clamp(28px, 5vw, 48px);
+  padding-bottom: clamp(32px, 5vw, 56px);
+}
+
+/* Left editorial column */
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-inline: var(--gutter);
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 10.5vw, 3.75rem);
+  font-weight: var(--weight-medium);
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  color: var(--color-background);
+  margin: 0;
+}
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.lineInner {
+  display: block;
+  will-change: transform;
+}
+
+.headlineAccent {
+  font-style: italic;
+  font-weight: var(--weight-medium);
+  color: var(--color-gold);
+}
+
+.supportingText {
+  margin-top: clamp(20px, 3vw, 28px);
+  max-width: 36ch;
+  font-family: var(--font-body);
+  font-size: clamp(0.96875rem, 1.35vw, 1.0625rem);
+  font-weight: var(--weight-regular);
+  line-height: 1.65;
+  color: var(--color-text-on-forest-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: clamp(28px, 3.8vw, 40px);
+}
+
+.primaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 26px;
+  border: 1px solid var(--color-gold);
+  border-radius: 10px;
+  background-color: var(--color-gold);
+  color: var(--color-forest);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.015em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-ui) var(--ease-ui),
+    border-color var(--duration-ui) var(--ease-ui);
+}
+
+.primaryCta:hover {
+  background-color: var(--color-gold-hover);
+  border-color: var(--color-gold-hover);
+}
+
+.primaryCta:active {
+  background-color: var(--color-gold-active);
+  border-color: var(--color-gold-active);
+}
+
+.ctaArrow {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  transition: transform var(--duration-ui) var(--ease-ui);
+}
+
+.primaryCta:hover .ctaArrow,
+.primaryCta:focus-visible .ctaArrow {
+  transform: translateX(4px);
+}
+
+.secondaryLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height-compact);
+  padding-block: 4px;
+  color: rgb(248 245 235 / 92%);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--duration-ui) var(--ease-ui);
+}
+
+.secondaryLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 1px;
+  background-color: rgb(198 156 67 / 72%);
+  transition: background-color var(--duration-ui) var(--ease-ui);
+}
+
+.secondaryLink:hover,
+.secondaryLink:focus-visible {
+  color: var(--color-gold);
+}
+
+.secondaryLink:hover::after,
+.secondaryLink:focus-visible::after {
+  background-color: var(--color-gold);
+}
+
+/* Right media column */
+.mediaColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding-inline: var(--gutter);
+}
+
+.mediaFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: var(--color-primary);
+}
+
+.mediaReveal {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.mediaParallax {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.mediaScale {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.mediaImage {
+  object-fit: cover;
+  object-position: 60% 52%;
+}
+
+.mediaCaption {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--color-text-on-forest-muted);
+  text-align: right;
+}
+
+/* Tablet refinement (768px - 1023px) */
+@media (min-width: 768px) {
+  .layout {
+    gap: 40px;
+    padding-top: 40px;
+    padding-bottom: 52px;
+  }
+
+  .headline {
+    font-size: clamp(3.375rem, 6.8vw, 4.25rem);
+  }
+
+  .mediaFrame {
+    border-radius: 24px;
+  }
+}
+
+/* Desktop asymmetrical split-screen (42% / 58%) */
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+    align-items: stretch;
+    gap: 0;
+    min-height: clamp(580px, calc(100svh - var(--header-height)), 820px);
+    padding-top: clamp(20px, 2.8vh, 36px);
+    padding-bottom: clamp(24px, 3.6vh, 44px);
+  }
+
+  /* Align left edge cleanly to the navbar content grid across 1024–1920+ */
+  .content {
+    padding-left: max(
+      var(--gutter),
+      calc((100vw - var(--container-max)) / 2 + var(--gutter))
+    );
+    padding-right: clamp(28px, 3.6vw, 64px);
+  }
+
+  .headline {
+    font-size: clamp(2.5rem, 3.95vw, 4.65rem);
+    line-height: 1.03;
+  }
+
+  .mediaColumn {
+    padding-left: 0;
+    padding-right: 0;
+    justify-content: center;
+  }
+
+  /* Full-bleed right edge with selectively rounded left architectural corners */
+  .mediaFrame {
+    aspect-ratio: auto;
+    flex: 1;
+    min-height: 500px;
+    border-radius: 28px 0 0 28px;
+  }
+
+  .mediaParallax {
+    position: absolute;
+    inset: -8% 0;
+    width: 100%;
+    height: 116%;
+  }
+
+  .mediaCaption {
+    padding-right: max(
+      var(--gutter),
+      calc((100vw - var(--container-max)) / 2 + var(--gutter))
+    );
+  }
+}
+
+/* Slight breathing margin on mobile buttons at very narrow 360px widths */
+@media (max-width: 420px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .primaryCta {
+    width: 100%;
+  }
+
+  .secondaryLink {
+    align-self: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryCta,
+  .ctaArrow,
+  .secondaryLink,
+  .secondaryLink::after {
+    transition: none;
+  }
+
+  .lineInner,
+  .mediaParallax,
+  .mediaScale {
+    will-change: auto;
+  }
+}

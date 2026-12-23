@@ -1,0 +1,279 @@
+.section {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-forest);
+  color: var(--color-background);
+  padding-block: clamp(56px, 7vw, 104px);
+  overflow-x: clip;
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.8vw, 4rem);
+  font-weight: var(--weight-medium);
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+  color: var(--color-background);
+  max-width: 18ch;
+  margin: 0;
+}
+
+.headingAccent {
+  font-style: italic;
+  font-weight: var(--weight-medium);
+  color: var(--color-gold);
+}
+
+/* Immersive panoramic photograph */
+.panoramaFigure {
+  margin: clamp(28px, 4vw, 44px) 0 0;
+}
+
+.panoramaFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 18px;
+  background-color: var(--color-primary);
+}
+
+.panoramaMask {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.panoramaParallax {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.panoramaImage {
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+.panoramaCaption {
+  margin-top: 10px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--color-text-on-forest-muted);
+  text-align: right;
+}
+
+/* Compact interactive service cards */
+.cardGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+  list-style: none;
+  margin: clamp(24px, 3vw, 36px) 0 0;
+  padding: 0;
+}
+
+.cardItem {
+  display: flex;
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  height: 100%;
+  min-height: 148px;
+  padding: 20px;
+  border: 1px solid rgb(222 218 205 / 16%);
+  border-radius: 14px;
+  background-color: #122e1a;
+  color: var(--color-background);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-ui) var(--ease-ui),
+    border-color var(--duration-ui) var(--ease-ui),
+    transform var(--duration-ui) var(--ease-ui);
+}
+
+.card:focus-visible {
+  background-color: var(--color-primary);
+  border-color: rgb(198 156 67 / 64%);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    background-color: var(--color-primary);
+    border-color: rgb(198 156 67 / 50%);
+    transform: translateY(-2px);
+  }
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.iconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: rgb(198 156 67 / 12%);
+  border: 1px solid rgb(198 156 67 / 24%);
+  color: var(--color-gold);
+  flex-shrink: 0;
+  transition:
+    background-color var(--duration-ui) var(--ease-ui),
+    border-color var(--duration-ui) var(--ease-ui);
+}
+
+.card:focus-visible .iconWrap {
+  background-color: rgb(198 156 67 / 18%);
+  border-color: rgb(198 156 67 / 46%);
+}
+
+@media (hover: hover) {
+  .card:hover .iconWrap {
+    background-color: rgb(198 156 67 / 18%);
+    border-color: rgb(198 156 67 / 46%);
+  }
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+}
+
+.arrow {
+  width: 17px;
+  height: 17px;
+  color: rgb(208 217 206 / 72%);
+  flex-shrink: 0;
+  transition:
+    color var(--duration-ui) var(--ease-ui),
+    transform var(--duration-ui) var(--ease-ui);
+}
+
+.card:focus-visible .arrow {
+  color: var(--color-gold);
+  transform: translate(2px, -2px);
+}
+
+@media (hover: hover) {
+  .card:hover .arrow {
+    color: var(--color-gold);
+    transform: translate(2px, -2px);
+  }
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.2vw, 1.625rem);
+  font-weight: var(--weight-medium);
+  line-height: 1.15;
+  letter-spacing: -0.014em;
+  color: var(--color-background);
+}
+
+.cardDescriptor {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: var(--weight-regular);
+  line-height: 1.5;
+  color: var(--color-text-on-forest-muted);
+}
+
+/* Large mobile & tablet: 2 balanced columns */
+@media (min-width: 560px) {
+  .cardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    padding: 22px;
+    min-height: 162px;
+  }
+}
+
+@media (min-width: 768px) {
+  .panoramaFrame {
+    border-radius: 20px;
+  }
+
+  .cardGrid {
+    gap: 20px;
+  }
+}
+
+/* Desktop (>= 1024px): panoramic photo + 4 equal-height cards */
+@media (min-width: 1024px) {
+  .panoramaFrame {
+    aspect-ratio: 21 / 9;
+    border-radius: 22px;
+  }
+
+  .panoramaParallax {
+    position: absolute;
+    inset: -8% 0;
+    width: 100%;
+    height: 116%;
+  }
+
+  .cardGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(16px, 1.8vw, 24px);
+  }
+
+  .card {
+    padding: 24px;
+    gap: 28px;
+    min-height: 176px;
+  }
+
+  .cardTitle {
+    font-size: clamp(1.4375rem, 1.65vw, 1.6875rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .iconWrap,
+  .arrow {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  .panoramaParallax {
+    will-change: auto;
+  }
+}
