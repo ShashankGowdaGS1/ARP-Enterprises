@@ -65,9 +65,9 @@ export function ServicesMotion({ children, className }: ServicesMotionProps) {
             );
           });
 
-          blocks.forEach((block) => {
+          blocks.forEach((block, index) => {
             gsap.from(block, {
-              y: 16,
+              x: index % 2 === 0 ? 16 : -16,
               duration: 0.6,
               ease: "power2.out",
               clearProps: "transform",

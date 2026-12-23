@@ -2,7 +2,8 @@
   width: 100%;
   background-color: var(--color-background);
   color: var(--color-text);
-  padding-block: clamp(52px, 6.5vw, 96px);
+  padding-top: clamp(24px, 3.2vw, 40px);
+  padding-bottom: clamp(44px, 5.5vw, 76px);
 }
 
 .inner {
@@ -241,7 +242,11 @@
 
 /* Category discovery block */
 .categoriesBlock {
-  margin-top: clamp(40px, 5vw, 56px);
+  margin-top: 0;
+}
+
+.categoriesBlock > .heading {
+  margin-bottom: clamp(20px, 2.8vw, 28px);
 }
 
 .categoriesHeading {
@@ -514,6 +519,13 @@
   color: var(--color-text);
   border-radius: 6px;
   transition: color var(--duration-ui) var(--ease-ui);
+}
+
+@media (max-width: 390px) {
+  .categoryRowLink {
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+    gap: 12px;
+  }
 }
 
 .categoryRowLink:hover,

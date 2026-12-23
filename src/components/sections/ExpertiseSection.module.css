@@ -3,7 +3,7 @@
   width: 100%;
   background-color: var(--color-forest);
   color: var(--color-background);
-  padding-block: clamp(56px, 7vw, 104px);
+  padding-block: clamp(48px, 6vw, 84px);
   overflow-x: clip;
 }
 

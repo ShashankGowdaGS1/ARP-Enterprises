@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { PropertySearchBar } from "@/components/sections/PropertySearchBar";
 import { PROPERTY_CATEGORIES, PROPERTY_INVENTORY } from "@/data/properties";
@@ -123,11 +124,29 @@ export function PropertiesListingView({
           </nav>
 
           <div className={styles.headingRow}>
-            <h1 id="properties-heading" className={styles.heading}>
-              {heading}
-            </h1>
-            {description && (
-              <p className={styles.headingSubtle}>{description}</p>
+            <div className="min-w-0">
+              <h1 id="properties-heading" className={styles.heading}>
+                {heading}
+              </h1>
+              {description && (
+                <p className={styles.headingSubtle}>{description}</p>
+              )}
+            </div>
+            {category && (
+              <figure className="hidden sm:flex shrink-0 flex-col items-end gap-1.5 m-0">
+                <div className="relative h-20 w-32 overflow-hidden rounded-[12px] border border-border bg-ivory-soft">
+                  <Image
+                    src={category.image.src}
+                    alt={category.image.alt}
+                    fill
+                    sizes="128px"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="text-[11px] text-muted">
+                  Illustrative image
+                </figcaption>
+              </figure>
             )}
           </div>
 

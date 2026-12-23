@@ -176,21 +176,22 @@
 .storyLayout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(28px, 4.5vw, 56px);
-  align-items: start;
+  gap: clamp(28px, 4vw, 48px);
+  align-items: center;
 }
 
 @media (min-width: 1024px) {
   .storyLayout {
-    grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr);
-    gap: clamp(48px, 6vw, 96px);
+    grid-template-columns: minmax(0, 6.2fr) minmax(0, 5.8fr);
+    gap: clamp(40px, 5vw, 72px);
   }
 }
 
 .storyVisualCol {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
+  min-width: 0;
 }
 
 .sectionHeading {
@@ -203,25 +204,108 @@
   color: var(--color-forest);
 }
 
-.storyFigure {
+/* Unmodified 3:2 original brand artwork (no crop, no overlay, no filters) */
+.artworkFigure {
   margin: 0;
-  max-width: 360px;
-}
-
-.storyFrame {
-  position: relative;
   width: 100%;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  border-radius: 16px;
-  background-color: var(--color-surface-soft);
 }
 
-.storyCaption {
+.artworkTrigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: var(--color-forest);
+  cursor: zoom-in;
+  transition: border-color var(--duration-ui) var(--ease-ui);
+}
+
+.artworkTrigger:hover,
+.artworkTrigger:focus-visible {
+  border-color: var(--color-gold);
+}
+
+.artworkImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1024 / 682;
+}
+
+.artworkCaptionRow {
   margin-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.enlargeButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
   font-family: var(--font-body);
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+  .enlargeButton {
+    min-height: 32px;
+  }
+}
+
+.artworkModalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  background-color: rgb(10 32 18 / 95%);
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.artworkModalHeader {
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 12px;
+}
+
+.artworkModalClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(248 245 235 / 35%);
+  border-radius: 10px;
+  background-color: rgb(255 255 255 / 10%);
+  color: var(--color-background);
+  cursor: pointer;
+}
+
+.artworkModalBody {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+
+.artworkModalImage {
+  display: block;
+  width: min(100%, 1180px);
+  height: auto;
+  max-height: 85dvh;
+  object-fit: contain;
+  border-radius: 8px;
 }
 
 .storyNarrative {
@@ -273,6 +357,24 @@
   .founderRow {
     grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr);
   }
+}
+
+.inlineLeadership {
+  margin-top: 14px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.principleAccent {
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin-bottom: 6px;
+  background-color: var(--color-gold);
 }
 
 .founderLabel {

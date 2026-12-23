@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import { SellPropertyForm } from "@/components/sell-property/SellPropertyForm";
 import { SellPropertyMotion } from "@/components/sell-property/SellPropertyMotion";
 import styles from "@/components/sell-property/SellProperty.module.css";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { isEnquiryDeliveryConfigured } from "@/lib/enquiry-config";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Sell Your Property",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Sell Your Property in Karnataka",
   description:
-    "Share your property details with ARP Enterprises to discuss selling assistance across Karnataka.",
-  alternates: {
-    canonical: "/sell-property",
-  },
-};
+    "Submit a property selling enquiry with ARP Enterprises for estates, agricultural land, residential, hospitality, commercial, or development property across Karnataka.",
+  path: "/sell-property",
+});
 
 const PROCESS_STEPS = [
   "Share your property details",
@@ -19,11 +22,21 @@ const PROCESS_STEPS = [
   "Discuss the next steps",
 ] as const;
 
-export default function SellPropertyPage() {
-  const submissionEnabled = Boolean(process.env.ENQUIRY_WEBHOOK_URL?.trim());
+async function SellPropertyFormLoader() {
+  await connection();
+  const submissionEnabled = isEnquiryDeliveryConfigured();
+  return <SellPropertyForm submissionEnabled={submissionEnabled} />;
+}
 
+export default function SellPropertyPage() {
   return (
     <main id="main-content" className={styles.page}>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Sell Your Property", path: "/sell-property" },
+        ])}
+      />
       <div className={styles.inner}>
         <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
           <ol className={styles.breadcrumbList}>
@@ -73,7 +86,9 @@ export default function SellPropertyPage() {
             </p>
           </SellPropertyMotion>
 
-          <SellPropertyForm submissionEnabled={submissionEnabled} />
+          <Suspense fallback={<SellPropertyForm submissionEnabled={false} />}>
+            <SellPropertyFormLoader />
+          </Suspense>
         </div>
       </div>
     </main>

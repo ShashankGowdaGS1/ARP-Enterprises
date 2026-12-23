@@ -273,48 +273,49 @@ export function PropertyFilterControls({
             )}
           </button>
 
-          <div className={styles.sortGroup}>
-            <label htmlFor={sortId} className={styles.sortLabel}>
-              Sort
-            </label>
-            <div className={styles.sortSelectWrap}>
-              <select
-                id={sortId}
-                value={priceSortEnabled ? queryState.sort : "newest"}
-                disabled={capabilities.totalPublished < 2}
-                onChange={(event) =>
-                  handleSortChange(event.target.value as PropertySortOption)
-                }
-                className={styles.sortSelect}
-              >
-                <option value="newest">{SORT_OPTION_LABELS.newest}</option>
-                {priceSortEnabled && (
-                  <>
-                    <option value="price-asc">
-                      {SORT_OPTION_LABELS["price-asc"]}
-                    </option>
-                    <option value="price-desc">
-                      {SORT_OPTION_LABELS["price-desc"]}
-                    </option>
-                  </>
-                )}
-              </select>
-              <svg
-                viewBox="0 0 16 16"
-                fill="none"
-                aria-hidden="true"
-                className={styles.selectChevron}
-              >
-                <path
-                  d="M4 6l4 4 4-4"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+          {capabilities.totalPublished >= 2 && (
+            <div className={styles.sortGroup}>
+              <label htmlFor={sortId} className={styles.sortLabel}>
+                Sort
+              </label>
+              <div className={styles.sortSelectWrap}>
+                <select
+                  id={sortId}
+                  value={priceSortEnabled ? queryState.sort : "newest"}
+                  onChange={(event) =>
+                    handleSortChange(event.target.value as PropertySortOption)
+                  }
+                  className={styles.sortSelect}
+                >
+                  <option value="newest">{SORT_OPTION_LABELS.newest}</option>
+                  {priceSortEnabled && (
+                    <>
+                      <option value="price-asc">
+                        {SORT_OPTION_LABELS["price-asc"]}
+                      </option>
+                      <option value="price-desc">
+                        {SORT_OPTION_LABELS["price-desc"]}
+                      </option>
+                    </>
+                  )}
+                </select>
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                  className={styles.selectChevron}
+                >
+                  <path
+                    d="M4 6l4 4 4-4"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
 

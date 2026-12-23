@@ -1,27 +1,30 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactMotion } from "@/components/contact/ContactMotion";
 import styles from "@/components/contact/Contact.module.css";
 import { ARP_CONTACT } from "@/data/contact";
-import { parseContactEnquiryParams } from "@/lib/enquiries";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { cn } from "@/lib/cn";
+import { isEnquiryDeliveryConfigured } from "@/lib/enquiry-config";
+import { parseContactEnquiryParams } from "@/lib/enquiries";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact ARP Enterprises",
   description:
-    "Contact ARP Enterprises to discuss properties, land development, construction, and property management across Karnataka.",
-  alternates: {
-    canonical: "/contact",
-  },
-};
+    "Contact ARP Enterprises for real estate, land development, construction, and property management enquiries across Karnataka, including Mudigere and Bengaluru.",
+  path: "/contact",
+});
 
 type RawContactParams = Record<string, string | string[] | undefined>;
 
 function ContactLoadingFallback() {
   return (
-    <div className={styles.formPanel}>
+    <div className={styles.formWrap}>
       <div className={styles.statusBox} role="status" aria-live="polite">
         <span className={styles.spinner} aria-hidden="true" />
         <span>Loading enquiry form…</span>
@@ -32,11 +35,11 @@ function ContactLoadingFallback() {
 
 async function ContactFormLoader({
   searchParams,
-  submissionEnabled,
 }: {
   searchParams: Promise<RawContactParams>;
-  submissionEnabled: boolean;
 }) {
+  await connection();
+  const submissionEnabled = isEnquiryDeliveryConfigured();
   const params = await searchParams;
   const context = parseContactEnquiryParams(params);
   const key = `${context.enquiryType}|${context.propertyId}|${context.serviceId}`;
@@ -55,42 +58,71 @@ export default function ContactPage({
 }: {
   searchParams: Promise<RawContactParams>;
 }) {
-  const submissionEnabled = Boolean(process.env.ENQUIRY_WEBHOOK_URL?.trim());
   const hasDirectContact = Boolean(
     ARP_CONTACT.phone || ARP_CONTACT.email || ARP_CONTACT.whatsapp,
   );
 
   return (
     <main id="main-content" className={styles.page}>
-      <div className={styles.inner}>
-        <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
-          <ol className={styles.breadcrumbList}>
-            <li>
-              <Link href="/" className={styles.breadcrumbLink}>
-                Home
-              </Link>
-            </li>
-            <li className={styles.breadcrumbSep} aria-hidden="true">
-              /
-            </li>
-            <li className={styles.breadcrumbCurrent} aria-current="page">
-              Contact Us
-            </li>
-          </ol>
-        </nav>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Contact Us", path: "/contact" },
+        ])}
+      />
+      <div className={styles.split}>
+        <section
+          data-surface="forest"
+          aria-labelledby="contact-heading"
+          className={styles.leftPanel}
+        >
+          <div className={styles.leftInner}>
+            <nav aria-label="Breadcrumb">
+              <ol className={styles.breadcrumbList}>
+                <li>
+                  <Link href="/" className={styles.breadcrumbLink}>
+                    Home
+                  </Link>
+                </li>
+                <li className={styles.breadcrumbSep} aria-hidden="true">
+                  /
+                </li>
+                <li className={styles.breadcrumbCurrent} aria-current="page">
+                  Contact Us
+                </li>
+              </ol>
+            </nav>
 
-        <div className={styles.layout}>
-          <div className={styles.infoColumn}>
             <ContactMotion>
-              <h1 className={styles.heading} data-contact-intro>
+              <h1
+                id="contact-heading"
+                className={styles.heading}
+                data-contact-intro
+              >
                 Let&apos;s start a{" "}
                 <span className={styles.headingAccent}>conversation.</span>
               </h1>
               <p className={styles.lead} data-contact-intro>
-                Share your requirement for properties, land development,
-                construction or ongoing property management across Karnataka.
+                Reach out to discuss properties, land development, construction
+                or estate management across Karnataka.
               </p>
             </ContactMotion>
+
+            <figure className={styles.visualFigure}>
+              <div className={styles.visualFrame}>
+                <Image
+                  src="/images/about/karnataka-stone-timber-detail.webp"
+                  alt="Illustrative architectural detail of dressed granite masonry, oiled teak louvres, and estate greenery in Karnataka"
+                  fill
+                  preload
+                  sizes="(min-width: 1024px) 38vw, 100vw"
+                  className={styles.visualImage}
+                />
+              </div>
+              <figcaption className={styles.visualCaption}>
+                Illustrative architectural imagery.
+              </figcaption>
+            </figure>
 
             {(ARP_CONTACT.phoneHref || ARP_CONTACT.whatsappHref) && (
               <div className={styles.directActions}>
@@ -159,14 +191,14 @@ export default function ContactPage({
                 </ul>
               ) : (
                 <p className={styles.contactNote}>
-                  Verified phone, email, WhatsApp and business hours details are
-                  pending publication prior to launch.
+                  Verified phone, email, WhatsApp and business hours are pending
+                  publication prior to launch.
                 </p>
               )}
             </div>
 
             <div className={styles.detailsBlock}>
-              <h2 className={styles.blockHeading}>Office Locations</h2>
+              <h2 className={styles.blockHeading}>Regional Presence</h2>
               <ul className={styles.officesGrid}>
                 {ARP_CONTACT.offices.map((office) => (
                   <li key={office.city} className={styles.officeItem}>
@@ -180,7 +212,7 @@ export default function ContactPage({
                         href={office.mapUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={styles.inlineLink}
+                        className={styles.officeMapLink}
                       >
                         View location
                       </a>
@@ -190,14 +222,16 @@ export default function ContactPage({
               </ul>
             </div>
           </div>
+        </section>
 
+        <section
+          aria-label="Enquiry form"
+          className={styles.rightPanel}
+        >
           <Suspense fallback={<ContactLoadingFallback />}>
-            <ContactFormLoader
-              searchParams={searchParams}
-              submissionEnabled={submissionEnabled}
-            />
+            <ContactFormLoader searchParams={searchParams} />
           </Suspense>
-        </div>
+        </section>
       </div>
     </main>
   );

@@ -78,7 +78,7 @@ export function SellPropertyForm({ submissionEnabled }: SellPropertyFormProps) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (submittingRef.current) return;
+    if (!submissionEnabled || submittingRef.current) return;
 
     const { errors: validationErrors, payload } =
       validateSellPropertyForm(values);
@@ -516,7 +516,7 @@ export function SellPropertyForm({ submissionEnabled }: SellPropertyFormProps) {
         <div className={styles.submitBlock}>
           <button
             type="submit"
-            disabled={submitting}
+            disabled={!submissionEnabled || submitting}
             className={styles.submitButton}
           >
             {submitting && (

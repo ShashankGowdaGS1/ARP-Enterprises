@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ServicesMotion } from "@/components/services/ServicesMotion";
 import styles from "@/components/services/ServicesPage.module.css";
 import {
@@ -9,15 +10,18 @@ import {
   type ServiceGroup,
 } from "@/data/services";
 import { cn } from "@/lib/cn";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildServicesListJsonLd,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Property Inspection & Management Services",
   description:
-    "Property inspection, documentation and transaction assistance, property management, and staffing support across Karnataka.",
-  alternates: {
-    canonical: "/services",
-  },
-};
+    "Property inspection, documentation and transaction coordination, estate management, maintenance, and staffing support across Karnataka.",
+  path: "/services",
+});
 
 function ArrowRight({ className }: { className?: string }) {
   return (
@@ -216,6 +220,21 @@ function ServiceBand({ group }: { group: ServiceGroup }) {
 export default function ServicesPage() {
   return (
     <ServicesMotion className={styles.page}>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ])}
+      />
+      <JsonLd
+        data={buildServicesListJsonLd(
+          SERVICE_GROUPS.map((group) => ({
+            name: group.title,
+            description: group.summary,
+          })),
+          "/services",
+        )}
+      />
       <section
         data-surface="forest"
         aria-labelledby="services-heading"
@@ -238,29 +257,49 @@ export default function ServicesPage() {
             </ol>
           </nav>
 
-          <h1 id="services-heading" className={styles.heading}>
-            Property services,{" "}
-            <span className={styles.headingAccent}>
-              beyond the transaction.
-            </span>
-          </h1>
+          <div className={styles.heroGrid}>
+            <div>
+              <h1 id="services-heading" className={styles.heading}>
+                Property services,{" "}
+                <span className={styles.headingAccent}>
+                  beyond the transaction.
+                </span>
+              </h1>
 
-          <p className={styles.lead}>
-            Practical assistance for property buyers, sellers and owners across
-            Karnataka.
-          </p>
+              <p className={styles.lead}>
+                Practical assistance for property buyers, sellers and owners
+                across Karnataka.
+              </p>
 
-          <nav aria-label="Service groups" className={styles.jumpNav}>
-            <ul className={styles.jumpList}>
-              {SERVICE_GROUPS.map((group) => (
-                <li key={group.id}>
-                  <a href={`#${group.anchor}`} className={styles.jumpLink}>
-                    {group.shortLabel}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+              <nav aria-label="Service groups" className={styles.jumpNav}>
+                <ul className={styles.jumpList}>
+                  {SERVICE_GROUPS.map((group) => (
+                    <li key={group.id}>
+                      <a href={`#${group.anchor}`} className={styles.jumpLink}>
+                        {group.shortLabel}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+
+            <figure className={styles.heroVisual}>
+              <div className={styles.heroVisualFrame}>
+                <Image
+                  src="/images/services/property-expertise.webp"
+                  alt="Illustrative hillside estate development in Karnataka with stone retaining walls, terraced lawns, and timber-framed pavilions"
+                  fill
+                  preload
+                  sizes="(min-width: 1024px) 440px, 100vw"
+                  className={styles.mediaImage}
+                />
+              </div>
+              <figcaption className={styles.heroVisualCaption}>
+                Illustrative Karnataka estate imagery.
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 

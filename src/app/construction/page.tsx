@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ConstructionMotion } from "@/components/construction/ConstructionMotion";
 import styles from "@/components/construction/ConstructionPage.module.css";
+import { JsonLd } from "@/components/seo/JsonLd";
 import {
   CONSTRUCTION_CAPABILITIES,
   CONSTRUCTION_ENQUIRY_HREF,
@@ -11,15 +12,18 @@ import {
   type ConstructionCapability,
 } from "@/data/construction";
 import { cn } from "@/lib/cn";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildServicesListJsonLd,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Construction & Development",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Construction & Land Development",
   description:
-    "Construction and development support for residential, hospitality, commercial, and estate infrastructure projects across Karnataka.",
-  alternates: {
-    canonical: "/construction",
-  },
-};
+    "Residential, hospitality, commercial, and estate infrastructure construction and land development support across Karnataka.",
+  path: "/construction",
+});
 
 function ArrowRight({ className }: { className?: string }) {
   return (
@@ -78,6 +82,21 @@ export default function ConstructionPage() {
 
   return (
     <ConstructionMotion className={styles.page}>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Construction & Development", path: "/construction" },
+        ])}
+      />
+      <JsonLd
+        data={buildServicesListJsonLd(
+          CONSTRUCTION_CAPABILITIES.map((cap) => ({
+            name: `${cap.title} Construction & Development`,
+            description: cap.description,
+          })),
+          "/construction",
+        )}
+      />
       <section
         data-surface="forest"
         data-construction-hero

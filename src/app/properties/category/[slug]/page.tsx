@@ -8,7 +8,13 @@ import {
   PROPERTY_CATEGORIES,
   type PropertyCategoryInfo,
 } from "@/data/properties";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { parsePropertyQuery, type RawSearchParams } from "@/lib/properties";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  hasPublishedProperties,
+} from "@/lib/seo";
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>;
@@ -39,15 +45,14 @@ export async function generateMetadata({
   const category = getCategoryBySlug(slug);
   if (!category) return { title: "Category not found" };
 
-  return {
+  return buildPageMetadata({
     title: category.label,
     description:
       CATEGORY_DESCRIPTIONS[category.slug] ??
       `Browse ${category.label} listings across Karnataka.`,
-    alternates: {
-      canonical: category.href,
-    },
-  };
+    path: category.href,
+    allowIndex: hasPublishedProperties(category.slug),
+  });
 }
 
 async function CategoryContent({
@@ -83,8 +88,17 @@ export default async function PropertyCategoryPage({
   }
 
   return (
-    <Suspense fallback={<PropertiesLoadingView heading={category.label} />}>
-      <CategoryContent category={category} searchParams={searchParams} />
-    </Suspense>
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Properties", path: "/properties" },
+          { name: category.label, path: category.href },
+        ])}
+      />
+      <Suspense fallback={<PropertiesLoadingView heading={category.label} />}>
+        <CategoryContent category={category} searchParams={searchParams} />
+      </Suspense>
+    </>
   );
 }

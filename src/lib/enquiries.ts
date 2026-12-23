@@ -309,12 +309,17 @@ export function validateGeneralEnquiryForm(values: GeneralEnquiryFormValues): {
 export async function submitEnquiry(
   payload: (EnquiryPayload | SellPropertyEnquiryPayload) & { website?: string },
 ): Promise<EnquiryApiResponse> {
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    headers["Idempotency-Key"] = crypto.randomUUID();
+  }
+
   try {
     const response = await fetch("/api/enquiries", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers,
       body: JSON.stringify(payload),
     });
 

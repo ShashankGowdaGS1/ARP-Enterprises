@@ -28,9 +28,7 @@ export function PropertiesDropdown({ pathname }: PropertiesDropdownProps) {
   const panelId = useId();
 
   const isPropertiesRoute =
-    pathname === "/properties" ||
-    pathname.startsWith("/properties/") ||
-    pathname === "/sell-property";
+    pathname === "/properties" || pathname.startsWith("/properties/");
 
   // Close on outside click or Escape
   useEffect(() => {

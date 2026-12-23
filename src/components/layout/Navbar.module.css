@@ -234,7 +234,7 @@
   min-height: var(--control-height-compact);
   padding: 10px 12px;
   border-radius: var(--radius-control);
-  color: rgb(248 245 235 / 88%);
+  color: rgb(248 245 235 / 94%);
   font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: var(--weight-medium);

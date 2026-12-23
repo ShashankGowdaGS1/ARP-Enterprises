@@ -134,7 +134,7 @@ export function NavbarClient({ brand }: NavbarClientProps) {
     };
   }, [isDrawerOpen, closeDrawer]);
 
-  function isActiveRoute(href: string, matchPrefixes?: string[]) {
+  function isActiveRoute(href: string, matchPrefixes?: readonly string[]) {
     if (pathname === href) return true;
     return Boolean(
       matchPrefixes?.some(

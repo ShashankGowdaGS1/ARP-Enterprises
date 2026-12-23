@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { AboutPageMotion } from "@/components/about/AboutPageMotion";
 import styles from "@/components/about/AboutPage.module.css";
+import { BrandArtworkViewer } from "@/components/about/BrandArtworkViewer";
+import { JsonLd } from "@/components/seo/JsonLd";
 import {
   ABOUT_HERO_MEDIA,
   ABOUT_LEADERSHIP,
@@ -12,15 +14,14 @@ import {
   ABOUT_STORY_PARAGRAPHS,
 } from "@/data/about-page";
 import { cn } from "@/lib/cn";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Us",
+export const metadata: Metadata = buildPageMetadata({
+  title: "About ARP Enterprises",
   description:
-    "ARP Enterprises brings together real estate, land development, construction, and property management services across Karnataka.",
-  alternates: {
-    canonical: "/about",
-  },
-};
+    "Learn about ARP Enterprises — real estate, land development, construction, and property management across Karnataka, with presence in Mudigere and Bengaluru.",
+  path: "/about",
+});
 
 function ArrowRight({ className }: { className?: string }) {
   return (
@@ -44,6 +45,12 @@ function ArrowRight({ className }: { className?: string }) {
 export default function AboutPage() {
   return (
     <AboutPageMotion className={styles.page}>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About Us", path: "/about" },
+        ])}
+      />
       <section
         aria-labelledby="about-hero-heading"
         className={styles.heroSection}
@@ -121,22 +128,12 @@ export default function AboutPage() {
               <h2 id="story-heading" className={styles.sectionHeading}>
                 About ARP Enterprises
               </h2>
-              <figure className={styles.storyFigure}>
-                <div className={styles.storyFrame}>
-                  <div className={styles.mediaMask} data-about-page-mask>
-                    <Image
-                      src={ABOUT_STORY_MEDIA.src}
-                      alt={ABOUT_STORY_MEDIA.alt}
-                      fill
-                      sizes="(min-width: 1024px) 360px, 100vw"
-                      className={styles.mediaImage}
-                    />
-                  </div>
-                </div>
-                <figcaption className={styles.storyCaption}>
-                  {ABOUT_STORY_MEDIA.caption}
-                </figcaption>
-              </figure>
+              <BrandArtworkViewer
+                src={ABOUT_STORY_MEDIA.src}
+                alt={ABOUT_STORY_MEDIA.alt}
+                width={ABOUT_STORY_MEDIA.width}
+                height={ABOUT_STORY_MEDIA.height}
+              />
             </div>
 
             <div className={styles.storyNarrative} data-about-page-block>
@@ -152,27 +149,21 @@ export default function AboutPage() {
                   {paragraph}
                 </p>
               ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <section
-        id="leadership"
-        aria-labelledby="leadership-heading"
-        className={styles.founderSection}
-      >
-        <div className={styles.inner}>
-          <div className={styles.founderRow} data-about-page-block>
-            <h2 id="leadership-heading" className={styles.founderLabel}>
-              Leadership
-            </h2>
-            <div className={styles.founderDetails}>
-              <span className={styles.founderRule} aria-hidden="true" />
-              <p className={styles.founderName}>{ABOUT_LEADERSHIP.name}</p>
-              <p className={styles.founderMeta}>
-                {ABOUT_LEADERSHIP.role} — {ABOUT_LEADERSHIP.organization}
-              </p>
+              <div
+                id="leadership"
+                className={styles.inlineLeadership}
+                aria-labelledby="leadership-heading"
+              >
+                <span className={styles.founderRule} aria-hidden="true" />
+                <p id="leadership-heading" className={styles.founderLabel}>
+                  Leadership
+                </p>
+                <p className={styles.founderName}>{ABOUT_LEADERSHIP.name}</p>
+                <p className={styles.founderMeta}>
+                  {ABOUT_LEADERSHIP.role} — {ABOUT_LEADERSHIP.organization}
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -189,21 +180,21 @@ export default function AboutPage() {
             Our <span className={styles.approachAccent}>approach.</span>
           </h2>
 
-          <ol className={styles.principlesGrid}>
+          <ul className={styles.principlesGrid}>
             {ABOUT_PRINCIPLES.map((principle) => (
               <li
                 key={principle.id}
                 className={styles.principleItem}
                 data-about-page-block
               >
-                <span className={styles.principleStep}>{principle.step}</span>
+                <span className={styles.principleAccent} aria-hidden="true" />
                 <h3 className={styles.principleTitle}>{principle.title}</h3>
                 <p className={styles.principleDescription}>
                   {principle.description}
                 </p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
@@ -227,17 +218,6 @@ export default function AboutPage() {
             </div>
 
             <div className={styles.corridorWrap} data-about-page-block>
-              <div className={styles.corridorBar} aria-hidden="true">
-                <div className={styles.corridorTrack}>
-                  <div
-                    className={styles.corridorProgress}
-                    data-corridor-line
-                  />
-                </div>
-                <span className={styles.corridorNode} />
-                <span className={styles.corridorNode} />
-              </div>
-
               <ul className={styles.officesGrid}>
                 {ABOUT_OFFICES.map((office) => (
                   <li key={office.city} className={styles.officeItem}>

@@ -89,15 +89,15 @@ export function HeroMotion({ children, className }: HeroMotionProps) {
               "-=0.35",
             );
 
-          // Linear scrubbed parallax inside the cropped right media frame (no pinning)
+          // Linear scrubbed parallax strictly tied to the split-screen hero stage
           gsap.fromTo(
             "[data-hero-parallax]",
-            { yPercent: -5 },
+            { yPercent: -4 },
             {
-              yPercent: 5,
+              yPercent: 4,
               ease: "none",
               scrollTrigger: {
-                trigger: scopeRef.current,
+                trigger: "[data-hero-stage]",
                 start: "top top",
                 end: "bottom top",
                 scrub: true,

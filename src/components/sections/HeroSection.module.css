@@ -9,10 +9,10 @@
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 32px;
+  gap: 24px;
   width: 100%;
-  padding-top: clamp(28px, 5vw, 48px);
-  padding-bottom: clamp(32px, 5vw, 56px);
+  padding-top: clamp(22px, 3.8vw, 36px);
+  padding-bottom: clamp(22px, 3.2vw, 28px);
 }
 
 /* Left editorial column */
@@ -26,9 +26,9 @@
 
 .headline {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 10.5vw, 3.75rem);
+  font-size: clamp(2.375rem, 9.6vw, 3.4rem);
   font-weight: var(--weight-medium);
-  line-height: 1.04;
+  line-height: 1.03;
   letter-spacing: -0.022em;
   color: var(--color-background);
   margin: 0;
@@ -53,12 +53,12 @@
 }
 
 .supportingText {
-  margin-top: clamp(20px, 3vw, 28px);
+  margin-top: clamp(14px, 2.2vw, 20px);
   max-width: 36ch;
   font-family: var(--font-body);
-  font-size: clamp(0.96875rem, 1.35vw, 1.0625rem);
+  font-size: clamp(0.95rem, 1.3vw, 1.03125rem);
   font-weight: var(--weight-regular);
-  line-height: 1.65;
+  line-height: 1.58;
   color: var(--color-text-on-forest-muted);
 }
 
@@ -66,8 +66,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 28px;
-  margin-top: clamp(28px, 3.8vw, 40px);
+  gap: 12px 26px;
+  margin-top: clamp(20px, 2.8vw, 28px);
 }
 
 .primaryCta {
@@ -75,8 +75,8 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 50px;
-  padding: 0 26px;
+  min-height: 48px;
+  padding: 0 24px;
   border: 1px solid var(--color-gold);
   border-radius: 10px;
   background-color: var(--color-gold);
@@ -156,7 +156,7 @@
 .mediaColumn {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
   margin: 0;
   padding-inline: var(--gutter);
@@ -167,7 +167,7 @@
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: 18px;
   background-color: var(--color-primary);
 }
 
@@ -193,44 +193,96 @@
 
 .mediaImage {
   object-fit: cover;
-  object-position: 60% 52%;
+  object-position: 60% 50%;
 }
 
 .mediaCaption {
   font-family: var(--font-body);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   line-height: 1.4;
   letter-spacing: 0.02em;
   color: var(--color-text-on-forest-muted);
   text-align: right;
 }
 
+/* Coordinated property search dock bridging hero to Warm Ivory */
+.heroSearchBand {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding-top: 6px;
+  padding-bottom: clamp(18px, 2.5vw, 24px);
+  background: linear-gradient(
+    to bottom,
+    var(--color-forest) 0%,
+    var(--color-forest) 52%,
+    var(--color-background) 52%,
+    var(--color-background) 100%
+  );
+}
+
+.heroSearchInner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.searchDock {
+  --focus-ring: var(--color-focus);
+  color: var(--color-text);
+  background-color: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-panel);
+  padding: clamp(16px, 2vw, 20px) clamp(16px, 2.2vw, 24px);
+}
+
+.searchDockHeading {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2vw, 1.625rem);
+  font-weight: var(--weight-medium);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--color-forest);
+}
+
+/* Remove inner card chrome from reused PropertySearchBar so it reads as one dock */
+.searchBarSlot form {
+  margin-top: 0;
+  padding: 0;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
 /* Tablet refinement (768px - 1023px) */
 @media (min-width: 768px) {
   .layout {
-    gap: 40px;
-    padding-top: 40px;
-    padding-bottom: 52px;
+    gap: 28px;
+    padding-top: 28px;
+    padding-bottom: 24px;
   }
 
   .headline {
-    font-size: clamp(3.375rem, 6.8vw, 4.25rem);
+    font-size: clamp(3rem, 6vw, 3.85rem);
   }
 
   .mediaFrame {
-    border-radius: 24px;
+    border-radius: 22px;
   }
 }
 
-/* Desktop asymmetrical split-screen (42% / 58%) */
+/* Desktop coordinated ~70/30 first-screen composition (flexible, never clipped) */
 @media (min-width: 1024px) {
   .layout {
     grid-template-columns: minmax(0, 42%) minmax(0, 58%);
     align-items: stretch;
     gap: 0;
-    min-height: clamp(580px, calc(100svh - var(--header-height)), 820px);
-    padding-top: clamp(20px, 2.8vh, 36px);
-    padding-bottom: clamp(24px, 3.6vh, 44px);
+    min-height: clamp(360px, calc((100svh - var(--header-height)) * 0.66), 520px);
+    padding-top: clamp(14px, 2vh, 24px);
+    padding-bottom: clamp(14px, 2vh, 22px);
   }
 
   /* Align left edge cleanly to the navbar content grid across 1024–1920+ */
@@ -239,11 +291,11 @@
       var(--gutter),
       calc((100vw - var(--container-max)) / 2 + var(--gutter))
     );
-    padding-right: clamp(28px, 3.6vw, 64px);
+    padding-right: clamp(24px, 3.2vw, 56px);
   }
 
   .headline {
-    font-size: clamp(2.5rem, 3.95vw, 4.65rem);
+    font-size: clamp(2.35rem, 3.6vw, 4.1rem);
     line-height: 1.03;
   }
 
@@ -257,15 +309,15 @@
   .mediaFrame {
     aspect-ratio: auto;
     flex: 1;
-    min-height: 500px;
-    border-radius: 28px 0 0 28px;
+    min-height: clamp(290px, calc((100svh - var(--header-height)) * 0.56), 440px);
+    border-radius: 24px 0 0 24px;
   }
 
   .mediaParallax {
     position: absolute;
-    inset: -8% 0;
+    inset: -6% 0;
     width: 100%;
-    height: 116%;
+    height: 112%;
   }
 
   .mediaCaption {
@@ -274,6 +326,11 @@
       calc((100vw - var(--container-max)) / 2 + var(--gutter))
     );
   }
+
+  .heroSearchBand {
+    padding-top: 8px;
+    padding-bottom: clamp(16px, 2.2vh, 24px);
+  }
 }
 
 /* Slight breathing margin on mobile buttons at very narrow 360px widths */
@@ -281,7 +338,7 @@
   .actions {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: 10px;
     width: 100%;
   }
 

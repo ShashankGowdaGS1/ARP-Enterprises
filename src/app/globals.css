@@ -49,6 +49,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 20px);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     background-color: var(--color-background);
@@ -126,14 +127,20 @@
     color: inherit;
   }
 
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
   a {
     color: inherit;
   }
 
-  /* Accessible keyboard focus indicator (WCAG 2.2 AA) */
+  /* Accessible keyboard focus indicator (WCAG 2.2 AA — 2.4.7 & 2.4.11) */
   :focus-visible {
     outline: var(--focus-width) solid var(--focus-ring);
     outline-offset: var(--focus-offset);
+    scroll-margin-top: calc(var(--header-height) + 20px);
   }
 
   @media (prefers-reduced-motion: reduce) {

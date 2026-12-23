@@ -24,15 +24,13 @@ export function MobileNavDrawer({
   onClose,
 }: MobileNavDrawerProps) {
   const isPropertiesRoute =
-    pathname === "/properties" ||
-    pathname.startsWith("/properties/") ||
-    pathname === "/sell-property";
+    pathname === "/properties" || pathname.startsWith("/properties/");
 
   const [toggledOpen, setToggledOpen] = useState<boolean | null>(null);
   const isPropertiesOpen = toggledOpen ?? isPropertiesRoute;
   const subMenuId = useId();
 
-  function isItemActive(href: string, matchPrefixes?: string[]) {
+  function isItemActive(href: string, matchPrefixes?: readonly string[]) {
     if (pathname === href) return true;
     return Boolean(
       matchPrefixes?.some(
@@ -156,15 +154,6 @@ export function MobileNavDrawer({
               className={styles.drawerPrimaryCta}
             >
               {CONTACT_CTA.label}
-            </Link>
-            <Link
-              href="/sell-property"
-              tabIndex={isOpen ? 0 : -1}
-              aria-current={pathname === "/sell-property" ? "page" : undefined}
-              onClick={onClose}
-              className={styles.drawerSecondaryLink}
-            >
-              Sell Your Property
             </Link>
           </div>
         </div>

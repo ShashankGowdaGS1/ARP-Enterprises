@@ -21,18 +21,15 @@ export const ABOUT_HERO_MEDIA = {
 } as const;
 
 export const ABOUT_STORY_MEDIA = {
-  src: "/images/about/karnataka-stone-timber-detail.webp",
-  alt: "Illustrative architectural corner detail of dressed granite masonry, oiled teak louvres, and estate vegetation in Karnataka",
-  width: 864,
-  height: 1152,
-  caption: "Illustrative architectural imagery.",
+  src: "/brand/arp-properties-overview.jpg",
+  alt: "ARP Properties brand artwork featuring the motto Building Trust. Creating Opportunities., coffee and tea estate hills, and icons for Coffee Estates, Tea Estates, Agricultural Lands, Commercial Properties, Homestays and Resorts, Luxury Villas and Villa Projects, Land Development, and Investment Properties",
+  width: 1024,
+  height: 682,
 } as const;
 
 export const ABOUT_STORY_PARAGRAPHS: readonly string[] = [
-  "ARP Enterprises brings together real estate, land development, construction and property management under one roof for customers across Karnataka.",
-  "We work with property buyers, sellers, landowners and estate owners who need practical, grounded support — from identifying suitable land and properties to coordinating documentation, development planning and ongoing care.",
-  "Rather than treating a transaction as an isolated step, our end-to-end approach focuses on understanding the property, its setting and the owner's longer-term requirements.",
-  "Our work is anchored across Karnataka, spanning estates and agricultural regions alongside residential, hospitality, commercial and development corridors.",
+  "We work with property buyers, sellers, landowners and estate owners who value practical, grounded support across every stage of ownership.",
+  "Rather than treating a transaction as an isolated step, our team focuses on understanding each customer's goals, coordinating requirements clearly and supporting longer-term property needs across Karnataka.",
 ] as const;
 
 /**

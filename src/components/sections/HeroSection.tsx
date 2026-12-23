@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HeroMotion } from "./HeroMotion";
 import styles from "./HeroSection.module.css";
+import { PropertySearchBar } from "./PropertySearchBar";
 
 const HERO_IMAGE = {
   src: "/images/hero/western-ghats-estate.webp",
@@ -11,7 +12,7 @@ const HERO_IMAGE = {
 export function HeroSection() {
   return (
     <HeroMotion className={styles.hero}>
-      <div className={styles.layout}>
+      <div className={styles.layout} data-hero-stage>
         <div className={styles.content}>
           <h1 id="hero-heading" className={styles.headline}>
             <span className={styles.lineMask}>
@@ -36,7 +37,7 @@ export function HeroSection() {
 
           <div className={styles.actions} data-hero-actions>
             <Link href="/properties" className={styles.primaryCta}>
-              <span>Explore Properties</span>
+              <span>Browse All Properties</span>
               <svg
                 viewBox="0 0 18 18"
                 fill="none"
@@ -80,6 +81,24 @@ export function HeroSection() {
             Illustrative imagery — not an active property listing.
           </figcaption>
         </figure>
+      </div>
+
+      {/* Coordinated property search dock anchored at the base of the hero */}
+      <div className={styles.heroSearchBand}>
+        <div className={styles.heroSearchInner}>
+          <div
+            className={styles.searchDock}
+            role="region"
+            aria-labelledby="find-property-heading"
+          >
+            <h2 id="find-property-heading" className={styles.searchDockHeading}>
+              Find a Property
+            </h2>
+            <div className={styles.searchBarSlot}>
+              <PropertySearchBar compact />
+            </div>
+          </div>
+        </div>
       </div>
     </HeroMotion>
   );

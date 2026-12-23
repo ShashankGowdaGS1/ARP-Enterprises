@@ -3,21 +3,15 @@ import { Suspense } from "react";
 import { InsightsListingView } from "@/components/insights/InsightsListingView";
 import styles from "@/components/insights/Insights.module.css";
 import { parseInsightQuery, type RawInsightParams } from "@/lib/insights";
+import { buildPageMetadata, hasPublishedInsights } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Property Insights",
   description:
     "Practical information for buying, selling, developing, and managing property across Karnataka.",
-  alternates: {
-    canonical: "/insights",
-  },
-  openGraph: {
-    title: "Property Insights",
-    description:
-      "Practical information for buying, selling, developing, and managing property across Karnataka.",
-    type: "website",
-  },
-};
+  path: "/insights",
+  allowIndex: hasPublishedInsights(),
+});
 
 function InsightsLoadingFallback() {
   return (

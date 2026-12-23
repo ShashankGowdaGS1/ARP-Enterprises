@@ -30,7 +30,6 @@ export function AboutPageMotion({ children, className }: AboutPageMotionProps) {
       const lines = root.querySelectorAll("[data-about-hero-line]");
       const masks = root.querySelectorAll("[data-about-page-mask]");
       const parallaxes = root.querySelectorAll("[data-about-page-parallax]");
-      const corridorLine = root.querySelector("[data-corridor-line]");
       const blocks = root.querySelectorAll("[data-about-page-block]");
 
       const mm = gsap.matchMedia();
@@ -79,23 +78,6 @@ export function AboutPageMotion({ children, className }: AboutPageMotionProps) {
               },
             );
           });
-
-          if (corridorLine) {
-            gsap.fromTo(
-              corridorLine,
-              { scaleX: 0 },
-              {
-                scaleX: 1,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: "[data-presence-section]",
-                  start: "top 80%",
-                  end: "center 58%",
-                  scrub: true,
-                },
-              },
-            );
-          }
 
           blocks.forEach((block) => {
             gsap.from(block, {

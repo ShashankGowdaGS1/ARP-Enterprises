@@ -1,39 +1,45 @@
 import { NextResponse } from "next/server";
+import { deliverEnquiry } from "@/lib/enquiry-delivery";
 import {
   ENQUIRY_TYPE_OPTIONS,
   validateGeneralEnquiryForm,
   validateSellPropertyForm,
 } from "@/lib/enquiries";
+import {
+  checkRateLimit,
+  hashClientKey,
+  isAllowedOrigin,
+  sanitizeHeaderValue,
+} from "@/lib/enquiry-security";
 import type {
   EnquiryApiResponse,
+  EnquiryPayload,
   EnquiryType,
+  SellPropertyEnquiryPayload,
 } from "@/types/enquiry";
 
-const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX_REQUESTS = 6;
-const requestLog = new Map<string, number[]>();
-
-function isRateLimited(clientKey: string): boolean {
-  const now = Date.now();
-  const timestamps = (requestLog.get(clientKey) ?? []).filter(
-    (time) => now - time < RATE_LIMIT_WINDOW_MS,
-  );
-  if (timestamps.length >= RATE_LIMIT_MAX_REQUESTS) {
-    requestLog.set(clientKey, timestamps);
-    return true;
-  }
-  timestamps.push(now);
-  requestLog.set(clientKey, timestamps);
-  return false;
-}
+const MAX_BODY_BYTES = 16_384;
 
 export async function POST(
   request: Request,
 ): Promise<NextResponse<EnquiryApiResponse>> {
-  const forwarded = request.headers.get("x-forwarded-for") ?? "local";
-  const clientKey = forwarded.split(",")[0]?.trim() || "local";
+  if (!isAllowedOrigin(request)) {
+    return NextResponse.json(
+      {
+        ok: false,
+        code: "VALIDATION_ERROR",
+        message: "Enquiry origin is not permitted.",
+      },
+      { status: 403 },
+    );
+  }
 
-  if (isRateLimited(clientKey)) {
+  const forwarded = request.headers.get("x-forwarded-for") ?? "local";
+  const rawIp = forwarded.split(",")[0]?.trim() || "local";
+  const hashedKey = hashClientKey(rawIp);
+  const rateCheck = checkRateLimit(hashedKey);
+
+  if (rateCheck.limited) {
     return NextResponse.json(
       {
         ok: false,
@@ -41,13 +47,55 @@ export async function POST(
         message:
           "Too many enquiry attempts in a short time. Please wait a minute and try again.",
       },
-      { status: 429 },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": String(rateCheck.retryAfterSeconds),
+        },
+      },
+    );
+  }
+
+  const declaredLength = Number(request.headers.get("content-length") ?? "0");
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) {
+    return NextResponse.json(
+      {
+        ok: false,
+        code: "VALIDATION_ERROR",
+        message: "Enquiry request is too large.",
+      },
+      { status: 413 },
+    );
+  }
+
+  let rawText: string;
+  try {
+    rawText = await request.text();
+  } catch {
+    return NextResponse.json(
+      {
+        ok: false,
+        code: "VALIDATION_ERROR",
+        message: "Invalid enquiry request payload.",
+      },
+      { status: 400 },
+    );
+  }
+
+  if (Buffer.byteLength(rawText, "utf8") > MAX_BODY_BYTES) {
+    return NextResponse.json(
+      {
+        ok: false,
+        code: "VALIDATION_ERROR",
+        message: "Enquiry request is too large.",
+      },
+      { status: 413 },
     );
   }
 
   let body: unknown;
   try {
-    body = await request.json();
+    body = JSON.parse(rawText);
   } catch {
     return NextResponse.json(
       {
@@ -72,7 +120,7 @@ export async function POST(
 
   const raw = body as Record<string, unknown>;
 
-  // Honeypot spam protection — reject quietly without forwarding
+  // Honeypot spam protection — reject quietly without forwarding or storing PII
   if (typeof raw.website === "string" && raw.website.trim().length > 0) {
     return NextResponse.json(
       {
@@ -87,7 +135,7 @@ export async function POST(
   const enquiryType =
     typeof raw.enquiryType === "string" ? raw.enquiryType : "general";
 
-  let validatedPayload: Record<string, unknown> | null = null;
+  let validatedPayload: EnquiryPayload | SellPropertyEnquiryPayload;
 
   if (enquiryType === "sell-property" && "extentAmount" in raw) {
     const { errors, payload } = validateSellPropertyForm({
@@ -119,7 +167,7 @@ export async function POST(
         { status: 400 },
       );
     }
-    validatedPayload = { ...payload };
+    validatedPayload = payload;
   } else {
     const allowedType = ENQUIRY_TYPE_OPTIONS.some(
       (opt) => opt.value === enquiryType,
@@ -152,76 +200,52 @@ export async function POST(
         { status: 400 },
       );
     }
-    validatedPayload = { ...payload };
+    validatedPayload = payload;
   }
 
-  const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL?.trim();
-  if (!webhookUrl) {
-    return NextResponse.json(
-      {
-        ok: false,
-        code: "NOT_CONFIGURED",
-        message:
-          "Online enquiry submission is currently unavailable. Your details were not submitted or saved.",
-      },
-      { status: 503 },
-    );
-  }
+  const rawIdempotency = request.headers.get("idempotency-key");
+  const idempotencyKey = rawIdempotency
+    ? sanitizeHeaderValue(rawIdempotency, 128)
+    : undefined;
 
-  const headers: Record<string, string> = {
-    "Content-Type": "application/json",
-  };
-  const secret = process.env.ENQUIRY_WEBHOOK_SECRET?.trim();
-  if (secret) {
-    headers.Authorization = `Bearer ${secret}`;
-  }
+  const delivery = await deliverEnquiry(validatedPayload, { idempotencyKey });
 
-  try {
-    const upstream = await fetch(webhookUrl, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({
-        ...validatedPayload,
-        submittedAt: new Date().toISOString(),
-      }),
-      cache: "no-store",
-    });
-
-    if (!upstream.ok) {
+  if (!delivery.ok) {
+    if (delivery.code === "NOT_CONFIGURED") {
       return NextResponse.json(
         {
           ok: false,
-          code: "DELIVERY_FAILED",
+          code: "NOT_CONFIGURED",
           message:
-            "We could not deliver your enquiry at this time. Your entered details have been kept so you can try again.",
+            "Online enquiry submission is currently unavailable. Your details were not submitted or saved.",
         },
-        { status: 502 },
+        { status: 503 },
       );
     }
 
-    const successMessage =
-      validatedPayload.enquiryType === "site-visit-request"
-        ? "Your site visit request has been received. This request is not a confirmed appointment; our team will follow up to confirm availability."
-        : validatedPayload.enquiryType === "sell-property"
-          ? "Your property enquiry has been received. It has not been published as a listing."
-          : "Your enquiry has been received. Our team will review your message and follow up.";
-
-    return NextResponse.json(
-      {
-        ok: true,
-        message: successMessage,
-      },
-      { status: 200 },
-    );
-  } catch {
     return NextResponse.json(
       {
         ok: false,
         code: "DELIVERY_FAILED",
         message:
-          "A connection issue prevented delivery. Your entered details have been kept so you can try again.",
+          "We could not deliver your enquiry at this time. Your entered details have been kept so you can try again.",
       },
       { status: 502 },
     );
   }
+
+  const successMessage =
+    validatedPayload.enquiryType === "site-visit-request"
+      ? "Your site visit request has been received. This request is not a confirmed appointment; our team will follow up to confirm availability."
+      : validatedPayload.enquiryType === "sell-property"
+        ? "Your property enquiry has been received. It has not been published as a listing."
+        : "Your enquiry has been received. Our team will review your message and follow up.";
+
+  return NextResponse.json(
+    {
+      ok: true,
+      message: successMessage,
+    },
+    { status: 200 },
+  );
 }

@@ -2,10 +2,9 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef, type ReactNode } from "react";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+gsap.registerPlugin(useGSAP);
 
 interface SellPropertyMotionProps {
   children: ReactNode;
@@ -13,8 +12,8 @@ interface SellPropertyMotionProps {
 }
 
 /**
- * Subtle GSAP entrance scoped solely to the Sell Property intro copy.
- * Keeps the form immediately visible and completely free of motion interference.
+ * Subtle one-time GSAP entrance scoped solely to the Sell Property intro copy.
+ * Keeps the form immediately visible and free of motion delay.
  */
 export function SellPropertyMotion({
   children,
@@ -34,9 +33,9 @@ export function SellPropertyMotion({
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.from(items, {
-          y: 14,
-          duration: 0.55,
-          stagger: 0.08,
+          y: 12,
+          duration: 0.5,
+          stagger: 0.07,
           ease: "power2.out",
           clearProps: "transform",
         });

@@ -45,6 +45,7 @@ export function ContactForm({
 
   const submittingRef = useRef(false);
   const statusId = useId();
+  const availabilityId = useId();
 
   function updateField<K extends keyof GeneralEnquiryFormValues>(
     field: K,
@@ -63,7 +64,7 @@ export function ContactForm({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (submittingRef.current) return;
+    if (!submissionEnabled || submittingRef.current) return;
 
     const { errors: validationErrors, payload } =
       validateGeneralEnquiryForm(values);
@@ -109,7 +110,7 @@ export function ContactForm({
 
   if (submittedMessage) {
     return (
-      <div className={styles.formPanel}>
+      <div className={styles.formWrap}>
         <div className={styles.statusSuccess} role="status" aria-live="polite">
           <h2 className={styles.successTitle}>Enquiry received</h2>
           <p className={styles.successCopy}>{submittedMessage}</p>
@@ -141,7 +142,23 @@ export function ContactForm({
     values.enquiryType === "management";
 
   return (
-    <div className={styles.formPanel}>
+    <div className={styles.formWrap}>
+      <div className={styles.formHeader}>
+        <h2 id="send-enquiry-heading" className={styles.formHeading}>
+          Send an enquiry
+        </h2>
+        {!submissionEnabled && (
+          <p id={availabilityId} className={styles.availabilityNotice} role="status">
+            <span className={styles.availabilityDot} aria-hidden="true" />
+            <span>
+              Online submission is currently unavailable until enquiry delivery
+              is configured. Direct contact channels will be added once
+              verified.
+            </span>
+          </p>
+        )}
+      </div>
+
       {(initialContext.propertyId || initialContext.serviceLabel) && (
         <div className={styles.contextBanner} role="note">
           {initialContext.propertyId ? (
@@ -162,15 +179,6 @@ export function ContactForm({
         </div>
       )}
 
-      {!submissionEnabled && (
-        <div className={styles.statusNotice} role="note">
-          <strong>Online submission unavailable:</strong> Enquiry delivery is
-          not yet connected on this site. Submitting this form will validate
-          your details without sending or saving them. Verified direct contact
-          channels will be published on this page prior to launch.
-        </div>
-      )}
-
       {submitError && (
         <div
           id={statusId}
@@ -186,6 +194,7 @@ export function ContactForm({
         noValidate
         onSubmit={handleSubmit}
         className={styles.form}
+        aria-labelledby="send-enquiry-heading"
         aria-describedby={submitError ? statusId : undefined}
       >
         <div className="sr-only" aria-hidden="true">
@@ -414,14 +423,13 @@ export function ContactForm({
         {values.enquiryType === "site-visit-request" && (
           <p className={styles.visitNote}>
             Site visit requests are subject to confirmation and are not
-            confirmed appointments. Share any preferred dates or timing in your
-            message below.
+            confirmed appointments.
           </p>
         )}
 
         {values.enquiryType === "sell-property" && (
           <p className={styles.visitNote}>
-            Have full extent and property details ready? Use the dedicated{" "}
+            Ready with extent and property details? Use the dedicated{" "}
             <Link href="/sell-property" className={styles.inlineLink}>
               Sell Your Property form
             </Link>
@@ -460,7 +468,8 @@ export function ContactForm({
         <div className={styles.submitBlock}>
           <button
             type="submit"
-            disabled={submitting}
+            disabled={!submissionEnabled || submitting}
+            aria-describedby={!submissionEnabled ? availabilityId : undefined}
             className={styles.submitButton}
           >
             {submitting && (
@@ -469,8 +478,8 @@ export function ContactForm({
             <span>{submitting ? "Sending enquiry…" : "Send Enquiry"}</span>
           </button>
           <p className={styles.visitNote}>
-            Please do not share Aadhaar numbers, bank details, or private title
-            documents in this form. Fields marked * are required.
+            Do not include Aadhaar numbers, bank details, or private title
+            documents. Fields marked * are required.
           </p>
         </div>
       </form>

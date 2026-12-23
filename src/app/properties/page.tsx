@@ -3,15 +3,15 @@ import { Suspense } from "react";
 import { PropertiesListingView } from "@/components/properties/PropertiesListingView";
 import { PropertiesLoadingView } from "@/components/properties/PropertiesLoadingView";
 import { parsePropertyQuery, type RawSearchParams } from "@/lib/properties";
+import { buildPageMetadata, hasPublishedProperties } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Explore Properties",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Explore Properties in Karnataka",
   description:
-    "Search estates, agricultural land, residential, hospitality, commercial, and development properties across Karnataka.",
-  alternates: {
-    canonical: "/properties",
-  },
-};
+    "Search estates, agricultural land, residential, hospitality, commercial, and development property opportunities across Karnataka.",
+  path: "/properties",
+  allowIndex: hasPublishedProperties(),
+});
 
 async function PropertiesContent({
   searchParams,

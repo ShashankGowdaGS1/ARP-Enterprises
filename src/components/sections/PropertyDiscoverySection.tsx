@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { PROPERTY_CATEGORIES } from "@/data/properties";
 import { PropertyDiscoveryMotion } from "./PropertyDiscoveryMotion";
-import { PropertySearchBar } from "./PropertySearchBar";
 import styles from "./PropertyDiscoverySection.module.css";
 
 function ArrowUpRight({ className }: { className?: string }) {
@@ -29,20 +28,14 @@ export function PropertyDiscoverySection() {
 
   return (
     <section
-      aria-labelledby="explore-properties-heading"
+      aria-labelledby="browse-categories-heading"
       className={styles.section}
     >
       <div className={styles.inner}>
-        <h2 id="explore-properties-heading" className={styles.heading}>
-          Explore Properties
-        </h2>
-
-        <PropertySearchBar />
-
         <div className={styles.categoriesBlock}>
-          <h3 id="browse-categories-heading" className={styles.categoriesHeading}>
+          <h2 id="browse-categories-heading" className={styles.heading}>
             Browse by Property Type
-          </h3>
+          </h2>
 
           <PropertyDiscoveryMotion>
             <div className={styles.categoriesGrid}>
