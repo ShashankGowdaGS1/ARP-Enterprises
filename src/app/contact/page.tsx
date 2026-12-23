@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -77,7 +76,7 @@ export default function ContactPage({
           className={styles.leftPanel}
         >
           <div className={styles.leftInner}>
-            <nav aria-label="Breadcrumb">
+            <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
               <ol className={styles.breadcrumbList}>
                 <li>
                   <Link href="/" className={styles.breadcrumbLink}>
@@ -108,22 +107,6 @@ export default function ContactPage({
               </p>
             </ContactMotion>
 
-            <figure className={styles.visualFigure}>
-              <div className={styles.visualFrame}>
-                <Image
-                  src="/images/about/karnataka-stone-timber-detail.webp"
-                  alt="Illustrative architectural detail of dressed granite masonry, oiled teak louvres, and estate greenery in Karnataka"
-                  fill
-                  preload
-                  sizes="(min-width: 1024px) 38vw, 100vw"
-                  className={styles.visualImage}
-                />
-              </div>
-              <figcaption className={styles.visualCaption}>
-                Illustrative architectural imagery.
-              </figcaption>
-            </figure>
-
             {(ARP_CONTACT.phoneHref || ARP_CONTACT.whatsappHref) && (
               <div className={styles.directActions}>
                 {ARP_CONTACT.phoneHref && ARP_CONTACT.phone && (
@@ -144,9 +127,9 @@ export default function ContactPage({
               </div>
             )}
 
-            <div className={styles.detailsBlock}>
-              <h2 className={styles.blockHeading}>Direct Contact</h2>
-              {hasDirectContact ? (
+            {hasDirectContact && (
+              <div className={styles.detailsBlock}>
+                <h2 className={styles.blockHeading}>Direct Contact</h2>
                 <ul className={styles.contactList}>
                   {ARP_CONTACT.phone && (
                     <li className={styles.contactRow}>
@@ -189,37 +172,49 @@ export default function ContactPage({
                     </li>
                   )}
                 </ul>
-              ) : (
-                <p className={styles.contactNote}>
-                  Verified phone, email, WhatsApp and business hours are pending
-                  publication prior to launch.
-                </p>
-              )}
-            </div>
+              </div>
+            )}
 
             <div className={styles.detailsBlock}>
               <h2 className={styles.blockHeading}>Regional Presence</h2>
-              <ul className={styles.officesGrid}>
-                {ARP_CONTACT.offices.map((office) => (
-                  <li key={office.city} className={styles.officeItem}>
-                    <h3 className={styles.officeCity}>{office.city}</h3>
-                    <p className={styles.officeMeta}>{office.state}</p>
-                    <p className={styles.officeMeta}>
-                      {office.address ?? office.statusNote}
-                    </p>
-                    {office.address && office.mapUrl && (
-                      <a
-                        href={office.mapUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.officeMapLink}
-                      >
-                        View location
-                      </a>
+              <p className={styles.regionalLine}>
+                {ARP_CONTACT.offices.map((office, index) => (
+                  <span key={office.city} className={styles.regionalEntry}>
+                    {index > 0 && (
+                      <span className={styles.regionalSep} aria-hidden="true">
+                        |
+                      </span>
                     )}
-                  </li>
+                    <span>
+                      {office.city}, {office.state}
+                    </span>
+                  </span>
                 ))}
-              </ul>
+              </p>
+              {ARP_CONTACT.offices.some((office) => Boolean(office.address)) && (
+                <ul className={styles.officeAddresses}>
+                  {ARP_CONTACT.offices
+                    .filter((office) => Boolean(office.address))
+                    .map((office) => (
+                      <li key={office.city} className={styles.officeMeta}>
+                        <strong>{office.city}:</strong> {office.address}
+                        {office.mapUrl && (
+                          <>
+                            {" "}
+                            <a
+                              href={office.mapUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={styles.officeMapLink}
+                            >
+                              View location
+                            </a>
+                          </>
+                        )}
+                      </li>
+                    ))}
+                </ul>
+              )}
             </div>
           </div>
         </section>

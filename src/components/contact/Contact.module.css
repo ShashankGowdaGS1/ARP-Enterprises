@@ -1,5 +1,5 @@
 .page {
-  flex: 1 0 auto;
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
   background-color: var(--color-background);
@@ -9,7 +9,6 @@
 
 /* Asymmetric 40:60 split layout on desktop, stacked naturally on mobile */
 .split {
-  flex: 1 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   width: 100%;
@@ -18,7 +17,6 @@
 @media (min-width: 1024px) {
   .split {
     grid-template-columns: minmax(0, 40%) minmax(0, 60%);
-    min-height: calc(100svh - var(--header-height));
   }
 }
 
@@ -26,27 +24,37 @@
 .leftPanel {
   background-color: var(--color-forest);
   color: var(--color-background);
-  padding-block: clamp(28px, 4vw, 48px);
+  padding-block: clamp(28px, 3.6vw, 40px);
   padding-inline: var(--gutter);
 }
 
 @media (min-width: 1024px) {
   .leftPanel {
-    padding-top: clamp(36px, 4.5vw, 56px);
-    padding-bottom: clamp(36px, 4.5vw, 56px);
+    padding-top: clamp(32px, 3.8vw, 48px);
+    padding-bottom: clamp(36px, 4vw, 52px);
     padding-left: max(
       var(--gutter),
       calc((100vw - var(--container-max)) / 2 + var(--gutter))
     );
     padding-right: clamp(28px, 3.6vw, 56px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
   }
 }
 
 .leftInner {
   display: flex;
   flex-direction: column;
-  gap: clamp(20px, 2.6vw, 28px);
-  max-width: 460px;
+  gap: 0;
+  max-width: 440px;
+}
+
+.breadcrumb {
+  margin-bottom: 14px;
+  min-height: 20px;
+  display: flex;
+  align-items: center;
 }
 
 .breadcrumbList {
@@ -89,9 +97,9 @@
 .heading {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+  font-size: clamp(2.25rem, 4.2vw, 3.35rem);
   font-weight: var(--weight-medium);
-  line-height: 1.03;
+  line-height: 1.05;
   letter-spacing: -0.022em;
   color: var(--color-background);
 }
@@ -103,42 +111,16 @@
 }
 
 .lead {
-  margin: 12px 0 0;
-  max-width: 38ch;
+  margin: 14px 0 0;
+  max-width: 36ch;
   font-family: var(--font-body);
-  font-size: clamp(0.95rem, 1.25vw, 1.03125rem);
-  line-height: 1.6;
-  color: var(--color-text-on-forest-muted);
-}
-
-.visualFigure {
-  margin: 0;
-  width: 100%;
-}
-
-.visualFrame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: 14px;
-  border: 1px solid rgb(198 156 67 / 24%);
-  background-color: var(--color-primary);
-}
-
-.visualImage {
-  object-fit: cover;
-  object-position: center 45%;
-}
-
-.visualCaption {
-  margin-top: 7px;
-  font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.0125rem);
+  line-height: 1.58;
   color: var(--color-text-on-forest-muted);
 }
 
 .directActions {
+  margin-top: 22px;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -167,11 +149,12 @@
 }
 
 .detailsBlock {
+  margin-top: 24px;
   padding-top: 18px;
   border-top: 1px solid rgb(222 218 205 / 16%);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .blockHeading {
@@ -184,18 +167,10 @@
   color: var(--color-gold);
 }
 
-.contactNote {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  line-height: 1.55;
-  color: var(--color-text-on-forest-muted);
-}
-
 .contactList {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -227,35 +202,37 @@
   text-underline-offset: 3px;
 }
 
-.officesGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
-  list-style: none;
+.regionalLine {
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.5;
+  color: var(--color-background);
+}
+
+.regionalEntry {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.regionalSep {
+  color: rgb(198 156 67 / 65%);
+  user-select: none;
+}
+
+.officeAddresses {
+  list-style: none;
+  margin: 4px 0 0;
   padding: 0;
-}
-
-@media (min-width: 400px) {
-  .officesGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-}
-
-.officeItem {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-}
-
-.officeCity {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.375rem;
-  font-weight: var(--weight-medium);
-  line-height: 1.15;
-  color: var(--color-background);
+  gap: 6px;
 }
 
 .officeMeta {
@@ -267,7 +244,6 @@
 }
 
 .officeMapLink {
-  margin-top: 4px;
   font-size: 0.8125rem;
   font-weight: var(--weight-semibold);
   color: var(--color-gold);
@@ -279,7 +255,7 @@
 .rightPanel {
   background-color: var(--color-background);
   color: var(--color-text);
-  padding-block: clamp(28px, 4vw, 52px);
+  padding-block: clamp(28px, 3.6vw, 44px);
   padding-inline: var(--gutter);
   display: flex;
   align-items: flex-start;
@@ -287,9 +263,10 @@
 
 @media (min-width: 1024px) {
   .rightPanel {
-    padding-top: clamp(40px, 4.8vw, 60px);
-    padding-bottom: clamp(40px, 4.8vw, 60px);
-    padding-left: clamp(36px, 4.8vw, 72px);
+    /* Match left panel top padding + breadcrumb row (20px + 14px) so both headings align visually */
+    padding-top: calc(clamp(32px, 3.8vw, 48px) + 34px);
+    padding-bottom: clamp(36px, 4vw, 52px);
+    padding-left: clamp(36px, 4.6vw, 72px);
     padding-right: max(
       var(--gutter),
       calc((100vw - var(--container-max)) / 2 + var(--gutter))
@@ -303,27 +280,27 @@
 }
 
 .formHeader {
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 .formHeading {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.875rem, 3vw, 2.5rem);
+  font-size: clamp(1.875rem, 3vw, 2.375rem);
   font-weight: var(--weight-medium);
-  line-height: 1.1;
+  line-height: 1.05;
   letter-spacing: -0.018em;
   color: var(--color-forest);
 }
 
 .availabilityNotice {
-  margin-top: 10px;
+  margin-top: 8px;
   display: inline-flex;
   align-items: flex-start;
   gap: 8px;
   font-family: var(--font-body);
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: 0.84375rem;
+  line-height: 1.45;
   color: var(--color-text-muted);
 }
 
@@ -392,26 +369,26 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .fieldRow {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 12px;
 }
 
 @media (min-width: 640px) {
   .fieldRowTwo {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: 14px;
   }
 }
 
 .fieldGroup {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
 }
 
@@ -459,7 +436,7 @@
 
 .input,
 .select {
-  height: 50px;
+  height: 48px;
   padding: 0 14px;
 }
 
@@ -479,8 +456,8 @@
 }
 
 .textarea {
-  min-height: 112px;
-  padding: 12px 14px;
+  min-height: 96px;
+  padding: 10px 14px;
   resize: vertical;
 }
 
@@ -521,8 +498,8 @@
 .submitBlock {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-top: 6px;
+  gap: 8px;
+  padding-top: 2px;
 }
 
 .submitButton {
@@ -531,7 +508,7 @@
   justify-content: center;
   gap: 10px;
   width: 100%;
-  min-height: 50px;
+  min-height: 48px;
   padding: 0 28px;
   border: 1px solid var(--color-primary);
   border-radius: 10px;

@@ -41,10 +41,10 @@ export const ABOUT_CONTENT: AboutSectionContent = {
     href: "/about",
   },
   media: {
-    src: "/images/about/karnataka-stone-timber-detail.webp",
-    alt: "Architectural corner detail of a Karnataka estate pavilion with hand-dressed granite masonry, oiled teak columns, vertical timber louvres, sunlight across a stone threshold, and coffee plantation foliage beyond",
+    src: "/images/about/home-about-estate.webp",
+    alt: "Illustrative Malnad heritage estate bungalow with traditional Mangalore terracotta-tiled roofs, natural stone plinth, and timber verandas nestled within a lush Karnataka coffee plantation in morning light",
     width: 864,
-    height: 1152,
-    caption: "Illustrative architectural imagery.",
+    height: 1080,
+    caption: "Illustrative estate imagery — not an active listing.",
   },
 };

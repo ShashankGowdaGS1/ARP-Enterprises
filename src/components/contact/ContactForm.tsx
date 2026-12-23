@@ -152,8 +152,7 @@ export function ContactForm({
             <span className={styles.availabilityDot} aria-hidden="true" />
             <span>
               Online submission is currently unavailable until enquiry delivery
-              is configured. Direct contact channels will be added once
-              verified.
+              is configured.
             </span>
           </p>
         )}
@@ -447,7 +446,7 @@ export function ContactForm({
           <textarea
             id="contact-message"
             name="message"
-            rows={4}
+            rows={3}
             required
             value={values.message}
             onChange={(event) => updateField("message", event.target.value)}
