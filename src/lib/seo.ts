@@ -73,10 +73,13 @@ export const DEFAULT_SOCIAL_TITLE =
   "ARP Properties | Building Trust. Creating Opportunities.";
 
 export const DEFAULT_SOCIAL_DESCRIPTION =
-  "Discover properties, coffee estates, agricultural land, real estate and development services across Karnataka.";
+  "Real estate, estate development and property management services across Karnataka.";
+
+const DEFAULT_OG_IMAGE_URL = `${getMetadataBaseUrl()}/brand/arp-social-preview-v2.jpg`;
 
 export const DEFAULT_OG_IMAGE = {
-  url: `${getMetadataBaseUrl()}/brand/og-image.jpg`,
+  url: DEFAULT_OG_IMAGE_URL,
+  secureUrl: DEFAULT_OG_IMAGE_URL,
   width: 1200,
   height: 630,
   type: "image/jpeg",
