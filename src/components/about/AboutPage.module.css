@@ -155,7 +155,7 @@
 
 .mediaImage {
   object-fit: cover;
-  object-position: center 52%;
+  object-position: 42% 30%;
 }
 
 .mediaCaption {

@@ -12,12 +12,11 @@ export interface OfficeLocationInfo {
 }
 
 export const ABOUT_HERO_MEDIA = {
-  src: "/images/services/property-inspection.webp",
-  alt: "Illustrative morning landscape of a shade-grown coffee estate and graded laterite track in the Western Ghats, Karnataka",
-  width: 1152,
-  height: 864,
-  caption:
-    "Illustrative Karnataka landscape imagery — not an ARP office or client property.",
+  src: "/images/about/arp-estate-consultation.webp",
+  alt: "Illustrative scene of two people in profile reviewing a land development plan overlooking a coffee estate and misty hills in Karnataka",
+  width: 1024,
+  height: 436,
+  caption: "Illustrative property consultation in Karnataka.",
 } as const;
 
 export const ABOUT_STORY_MEDIA = {
