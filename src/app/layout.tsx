@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant, Montserrat } from "next/font/google";
+import { Suspense } from "react";
+import { RouteScrollManager } from "@/components/layout/RouteScrollManager";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { PwaManager } from "@/components/pwa/PwaManager";
@@ -90,6 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${cormorant.variable} ${montserrat.variable}`}
     >
       <body className="antialiased flex flex-col min-h-dvh">
@@ -98,6 +101,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to main content
         </a>
         <SiteHeader />
+        <Suspense fallback={null}>
+          <RouteScrollManager />
+        </Suspense>
         <PwaManager />
         {children}
         <SiteFooter />

@@ -24,7 +24,7 @@ export function InsightsSearchBar({
     if (trimmed) params.set("q", trimmed);
     if (activeCategory) params.set("category", activeCategory);
     const qs = params.toString();
-    router.push(qs ? `/insights?${qs}` : "/insights");
+    router.push(qs ? `/insights?${qs}` : "/insights", { scroll: false });
   }
 
   return (

@@ -67,7 +67,10 @@ export function PropertySearchBar({
     if (location) params.set("location", location);
 
     const query = params.toString();
-    router.push(query ? `${targetPath}?${query}` : targetPath);
+    const isSameRoute = window.location.pathname === targetPath;
+    router.push(query ? `${targetPath}?${query}` : targetPath, {
+      scroll: !isSameRoute,
+    });
   }
 
   return (

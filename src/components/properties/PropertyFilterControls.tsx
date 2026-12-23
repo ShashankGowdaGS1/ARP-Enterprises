@@ -177,7 +177,7 @@ export function PropertyFilterControls({
       { sort: nextSort, page: "1" },
       { omitCategory: Boolean(lockedCategory) },
     );
-    router.push(href);
+    router.push(href, { scroll: false });
   }
 
   function applyFilters(fromDrawer: boolean) {
@@ -208,12 +208,12 @@ export function PropertyFilterControls({
     });
 
     if (fromDrawer) setDrawerOpen(false);
-    router.push(href);
+    router.push(href, { scroll: false });
   }
 
   function resetAllFilters(closeAfter: boolean) {
     if (closeAfter) setDrawerOpen(false);
-    router.push(basePath);
+    router.push(basePath, { scroll: false });
   }
 
   const availableTypeOptions = lockedCategory
