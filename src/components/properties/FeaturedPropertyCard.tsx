@@ -75,8 +75,14 @@ export function FeaturedPropertyCard({
   const fallbackThumb = !coverImage ? property.illustrativeThumbnail : undefined;
   const displayImage = coverImage ?? fallbackThumb;
   const isIllustrative = Boolean(!coverImage && fallbackThumb);
+  const isIllustrativeConcept = Boolean(
+    coverImage?.src.includes("/illustrative-concepts/") ||
+      coverImage?.src.includes("/illustrative/"),
+  );
   const isPendingMedia = Boolean(
-    coverImage?.src.startsWith("/api/private-review/"),
+    (coverImage?.src.startsWith("/api/private-review/") ||
+      coverImage?.src.includes("/arp-prop-015/")) &&
+      !isIllustrativeConcept,
   );
   const priceLabel =
     price.primary === "Price on request" &&
@@ -106,6 +112,11 @@ export function FeaturedPropertyCard({
             />
             {isIllustrative && (
               <span className={styles.mediaTag}>Illustrative category image</span>
+            )}
+            {isIllustrativeConcept && (
+              <span className={styles.mediaTag}>
+                AI illustration — not actual property
+              </span>
             )}
             {isPendingMedia && (
               <span className={styles.mediaTag}>

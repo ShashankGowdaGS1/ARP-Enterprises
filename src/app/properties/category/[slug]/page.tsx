@@ -72,6 +72,7 @@ async function CategoryContent({
       basePath={category.href}
       queryState={queryState}
       category={category}
+      compactNoPhotoCards
     />
   );
 }

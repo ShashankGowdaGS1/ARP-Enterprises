@@ -29,9 +29,10 @@ async function PropertiesContent({
   return (
     <PropertiesListingView
       heading="Explore Properties"
-      description="Search estates, land, residential, hospitality, commercial and development opportunities across Karnataka."
+      description="Search estates, land, residential, hospitality, commercial and development opportunities across Karnataka. Unconfirmed prices and areas are clearly marked pending verification."
       basePath="/properties"
       queryState={queryState}
+      compactNoPhotoCards
     />
   );
 }
