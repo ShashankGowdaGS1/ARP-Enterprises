@@ -229,18 +229,26 @@
   padding-right: max(var(--gutter), env(safe-area-inset-right));
 }
 
-.searchDock {
+.categoryDock {
   --focus-ring: var(--color-focus);
   color: var(--color-text);
   background-color: var(--color-surface-soft);
   border: 1px solid var(--color-border);
-  border-radius: 16px;
-  box-shadow: var(--shadow-panel);
-  padding: clamp(16px, 2vw, 20px) clamp(16px, 2.2vw, 24px);
+  border-radius: 14px;
+  padding: clamp(16px, 2vw, 20px) clamp(16px, 2.2vw, 22px);
 }
 
-.searchDockHeading {
-  margin: 0 0 12px;
+.categoryDockHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+
+.categoryDockHeading {
+  margin: 0;
   font-family: var(--font-display);
   font-size: clamp(1.375rem, 2vw, 1.625rem);
   font-weight: var(--weight-medium);
@@ -249,13 +257,158 @@
   color: var(--color-forest);
 }
 
-/* Remove inner card chrome from reused PropertySearchBar so it reads as one dock */
-.searchBarSlot form {
-  margin-top: 0;
+.categoryDockAllLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-ui);
+}
+
+.categoryDockAllLink:hover,
+.categoryDockAllLink:focus-visible {
+  color: var(--color-gold-text);
+}
+
+.categoryDockAllLink:hover .tileArrow,
+.categoryDockAllLink:focus-visible .tileArrow {
+  transform: translateX(3px);
+}
+
+.categoryTileGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  list-style: none;
+  margin: 0;
   padding: 0;
-  background-color: transparent;
-  border: 0;
-  border-radius: 0;
+}
+
+@media (min-width: 640px) {
+  .categoryTileGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .categoryTileGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .categoryTileGrid {
+    gap: 14px;
+  }
+}
+
+.categoryTileItem {
+  display: flex;
+  min-width: 0;
+}
+
+.categoryTile {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 76px;
+  padding: 8px 14px 8px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  color: var(--color-forest);
+  text-decoration: none;
+  transition:
+    border-color var(--duration-ui) var(--ease-ui),
+    background-color var(--duration-ui) var(--ease-ui);
+}
+
+.categoryTile:hover,
+.categoryTile:focus-visible {
+  border-color: var(--color-gold);
+  background-color: var(--color-surface);
+}
+
+.tileThumb {
+  position: relative;
+  display: block;
+  width: 72px;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: var(--color-surface-soft);
+  flex-shrink: 0;
+}
+
+.tileThumbImage {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 360ms var(--ease-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .categoryTile:hover .tileThumbImage {
+    transform: scale(1.06);
+  }
+}
+
+.categoryTile:focus-visible .tileThumbImage {
+  transform: scale(1.06);
+}
+
+.tileTitle {
+  font-family: var(--font-body);
+  font-size: 0.90625rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  color: var(--color-forest);
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .categoryTile {
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    gap: 10px;
+    min-height: 70px;
+    padding: 7px 12px 7px 7px;
+  }
+
+  .tileThumb {
+    width: 56px;
+  }
+
+  .tileTitle {
+    font-size: 0.84375rem;
+  }
+}
+
+.tileArrow {
+  flex-shrink: 0;
+  color: var(--color-gold-text);
+  transition:
+    transform var(--duration-ui) var(--ease-ui),
+    color var(--duration-fast) var(--ease-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .categoryTile:hover .tileArrow {
+    transform: translateX(3px);
+    color: var(--color-primary);
+  }
+}
+
+.categoryTile:focus-visible .tileArrow {
+  transform: translateX(3px);
+  color: var(--color-primary);
 }
 
 /* Tablet refinement (768px - 1023px) */
@@ -356,7 +509,11 @@
   .primaryCta,
   .ctaArrow,
   .secondaryLink,
-  .secondaryLink::after {
+  .secondaryLink::after,
+  .categoryDockAllLink,
+  .categoryTile,
+  .tileThumbImage,
+  .tileArrow {
     transition: none;
   }
 }

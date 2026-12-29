@@ -55,7 +55,7 @@ export function InsightCard({
           <h3 className={styles.cardTitle}>{article.title}</h3>
           <p className={styles.cardSummary}>{article.summary}</p>
           <span className={styles.readMoreLink}>
-            <span>Read article</span>
+            <span>Read post</span>
             <span aria-hidden="true" className={styles.readMoreArrow}>
               →
             </span>

@@ -59,7 +59,7 @@ export function ShareArticleButton({ title }: ShareArticleButtonProps) {
           ? "Link copied"
           : status === "failed"
             ? "Copy unavailable"
-            : "Share article"}
+            : "Share post"}
       </span>
     </button>
   );

@@ -16,11 +16,11 @@ interface FooterLink {
 const PROPERTY_LINKS: readonly FooterLink[] = [
   { label: "Browse All Properties", href: "/properties", emphasis: true },
   {
-    label: "Estates & Agricultural Land",
+    label: "Estates & Farmland",
     href: "/properties/category/estates-agricultural",
   },
   {
-    label: "Residential & Hospitality",
+    label: "Homes & Resorts",
     href: "/properties/category/residential-hospitality",
   },
   {
@@ -28,7 +28,7 @@ const PROPERTY_LINKS: readonly FooterLink[] = [
     href: "/properties/category/commercial-institutional",
   },
   {
-    label: "Development Land",
+    label: "Land for Development",
     href: "/properties/category/development-investment",
   },
   { label: "Sell Your Property", href: "/sell-property", emphasis: true },
@@ -44,7 +44,7 @@ const SERVICES_LINKS: readonly FooterLink[] = [
 
 const COMPANY_LINKS: readonly FooterLink[] = [
   { label: "About Us", href: "/about" },
-  { label: "Property Insights", href: "/insights" },
+  { label: "Property Blog", href: "/insights" },
   { label: "Contact Us", href: "/contact", emphasis: true },
 ];
 

@@ -48,10 +48,10 @@ export function InsightsListingView({
 
   const countLabel =
     result.totalPublished === 0
-      ? "0 published articles"
+      ? "0 published posts"
       : result.totalCount === 1
-        ? "1 article"
-        : `${result.totalCount} articles`;
+        ? "1 post"
+        : `${result.totalCount} posts`;
 
   return (
     <InsightsMotion className={styles.page}>
@@ -68,13 +68,13 @@ export function InsightsListingView({
                 /
               </li>
               <li className={styles.breadcrumbCurrent} aria-current="page">
-                Insights
+                Blog
               </li>
             </ol>
           </nav>
 
           <h1 id="insights-heading" className={styles.heading} data-insights-reveal>
-            Property Insights
+            Property Blog
           </h1>
           <p className={styles.lead} data-insights-reveal>
             Practical information for buying, selling, developing and managing
@@ -90,7 +90,7 @@ export function InsightsListingView({
               />
 
               {result.availableCategories.length > 0 && (
-                <nav aria-label="Insight categories">
+                <nav aria-label="Blog categories">
                   <ul className={styles.filterList}>
                     <li>
                       <Link
@@ -141,13 +141,13 @@ export function InsightsListingView({
         </div>
       </section>
 
-      <section className={styles.bodySection} aria-label="Published articles">
+      <section className={styles.bodySection} aria-label="Published posts">
         <div className={styles.inner}>
           {result.totalPublished === 0 ? (
             <div className={styles.emptyState} data-insights-reveal>
               <span className={styles.emptyRule} aria-hidden="true" />
               <h2 className={styles.emptyTitle}>
-                No articles are published yet
+                No posts are published yet
               </h2>
               <p className={styles.emptyCopy}>
                 Reviewed guides on buying and selling, estates and agricultural
@@ -213,7 +213,7 @@ export function InsightsListingView({
                       {result.leadArticle.summary}
                     </p>
                     <span className={styles.readMoreLink}>
-                      <span>Read article</span>
+                      <span>Read post</span>
                       <span aria-hidden="true" className={styles.readMoreArrow}>
                         →
                       </span>
@@ -225,7 +225,7 @@ export function InsightsListingView({
               {result.items.length > 0 ? (
                 <>
                   {result.leadArticle && (
-                    <h2 className={styles.latestHeading}>Latest Insights</h2>
+                    <h2 className={styles.latestHeading}>Latest Posts</h2>
                   )}
                   <ul className={styles.articleGrid}>
                     {result.items.map((article) => (
@@ -243,7 +243,7 @@ export function InsightsListingView({
                 <div className={styles.emptyState}>
                   <span className={styles.emptyRule} aria-hidden="true" />
                   <h2 className={styles.emptyTitle}>
-                    No articles match your search
+                    No posts match your search
                   </h2>
                   <p className={styles.emptyCopy}>
                     Try another keyword or clear the active category filter.

@@ -24,7 +24,7 @@ export async function generateMetadata({
 
   if (!article) {
     return {
-      title: "Article Not Found",
+      title: "Post Not Found",
       robots: { index: false, follow: false },
     };
   }
@@ -75,7 +75,7 @@ function ArticleLoadingFallback() {
         <div className={styles.inner}>
           <div className={styles.statusBox} role="status" aria-live="polite">
             <span className={styles.spinner} aria-hidden="true" />
-            <span>Loading article…</span>
+            <span>Loading post…</span>
           </div>
         </div>
       </section>

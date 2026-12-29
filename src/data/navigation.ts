@@ -41,7 +41,7 @@ export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
   ...(HAS_PUBLISHED_INSIGHTS
     ? ([
         {
-          label: "Insights",
+          label: "Blog",
           href: "/insights",
           matchPrefixes: ["/insights"],
         },
@@ -52,11 +52,11 @@ export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
 export const PROPERTIES_DROPDOWN_ITEMS: readonly PropertyDropdownItem[] = [
   { label: "Browse All Properties", href: "/properties" },
   {
-    label: "Estates & Agricultural Land",
+    label: "Estates & Farmland",
     href: "/properties/category/estates-agricultural",
   },
   {
-    label: "Residential & Hospitality",
+    label: "Homes & Resorts",
     href: "/properties/category/residential-hospitality",
   },
   {
@@ -64,7 +64,7 @@ export const PROPERTIES_DROPDOWN_ITEMS: readonly PropertyDropdownItem[] = [
     href: "/properties/category/commercial-institutional",
   },
   {
-    label: "Development Land",
+    label: "Land for Development",
     href: "/properties/category/development-investment",
   },
 ] as const;

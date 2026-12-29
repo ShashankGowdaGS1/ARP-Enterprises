@@ -122,7 +122,7 @@ export function ArticleDetailView({
                 </li>
                 <li>
                   <Link href={baseHref} className={styles.breadcrumbLink}>
-                    Insights
+                    Blog
                   </Link>
                 </li>
                 <li className={styles.breadcrumbSep} aria-hidden="true">
@@ -197,7 +197,7 @@ export function ArticleDetailView({
           >
             {toc.length > 0 && (
               <nav aria-label="Table of contents" className={styles.tocNav}>
-                <p className={styles.tocTitle}>In this article</p>
+                <p className={styles.tocTitle}>In this post</p>
                 <ol className={styles.tocList}>
                   {toc.map((entry) => (
                     <li key={entry.id}>
@@ -283,7 +283,7 @@ export function ArticleDetailView({
             className={styles.relatedSection}
           >
             <h2 id="related-insights-heading" className={styles.relatedHeading}>
-              Related Insights
+              Related Posts
             </h2>
             <ul className={styles.articleGrid}>
               {relatedArticles.map((item) => (

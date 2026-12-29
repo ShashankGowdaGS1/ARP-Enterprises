@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { PROPERTY_CATEGORIES } from "@/data/properties";
 import { HeroMotion } from "./HeroMotion";
 import styles from "./HeroSection.module.css";
-import { PropertySearchBar } from "./PropertySearchBar";
 
 const HERO_IMAGE = {
   src: "/images/hero/western-ghats-estate.webp",
@@ -11,12 +11,12 @@ const HERO_IMAGE = {
 
 interface HeroSectionProps {
   propertiesHref?: string;
-  searchTargetPath?: string;
+  categoryBasePath?: string;
 }
 
 export function HeroSection({
   propertiesHref = "/properties",
-  searchTargetPath = "/properties",
+  categoryBasePath = "/properties/category",
 }: HeroSectionProps = {}) {
   return (
     <HeroMotion className={styles.hero}>
@@ -91,20 +91,79 @@ export function HeroSection({
         </figure>
       </div>
 
-      {/* Coordinated property search dock anchored at the base of the hero */}
+      {/* Compact category navigation panel bridging hero to Warm Ivory */}
       <div className={styles.heroSearchBand}>
         <div className={styles.heroSearchInner}>
           <div
-            className={styles.searchDock}
+            className={styles.categoryDock}
             role="region"
-            aria-labelledby="find-property-heading"
+            aria-labelledby="browse-property-types-heading"
           >
-            <h2 id="find-property-heading" className={styles.searchDockHeading}>
-              Find a Property
-            </h2>
-            <div className={styles.searchBarSlot}>
-              <PropertySearchBar compact targetPath={searchTargetPath} />
+            <div className={styles.categoryDockHeader}>
+              <h2
+                id="browse-property-types-heading"
+                className={styles.categoryDockHeading}
+              >
+                Browse by Property Type
+              </h2>
+              <Link href={propertiesHref} className={styles.categoryDockAllLink}>
+                <span>All Properties</span>
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                  width={14}
+                  height={14}
+                  className={styles.tileArrow}
+                >
+                  <path
+                    d="M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
             </div>
+
+            <ul className={styles.categoryTileGrid}>
+              {PROPERTY_CATEGORIES.map((category) => (
+                <li key={category.slug} className={styles.categoryTileItem}>
+                  <Link
+                    href={`${categoryBasePath}/${category.slug}`}
+                    className={styles.categoryTile}
+                  >
+                    <span className={styles.tileThumb}>
+                      <Image
+                        src={category.image.src}
+                        alt=""
+                        fill
+                        sizes="(min-width: 1024px) 84px, 72px"
+                        className={styles.tileThumbImage}
+                      />
+                    </span>
+                    <span className={styles.tileTitle}>{category.label}</span>
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                      width={16}
+                      height={16}
+                      className={styles.tileArrow}
+                    >
+                      <path
+                        d="M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

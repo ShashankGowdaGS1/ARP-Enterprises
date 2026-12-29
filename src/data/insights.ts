@@ -12,8 +12,8 @@ export const INSIGHT_CATEGORIES: readonly InsightCategoryInfo[] = [
   },
   {
     slug: "estates-agricultural",
-    label: "Estates & Agricultural Land",
-    description: "Insights on plantation holdings, access, and agricultural land.",
+    label: "Estates & Farmland",
+    description: "Posts on plantation holdings, access, and agricultural land.",
   },
   {
     slug: "property-documentation",

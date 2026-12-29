@@ -29,7 +29,7 @@ export interface LocationOption {
 export const PROPERTY_CATEGORIES: readonly PropertyCategoryInfo[] = [
   {
     slug: "estates-agricultural",
-    label: "Estates & Agricultural Land",
+    label: "Estates & Farmland",
     href: "/properties/category/estates-agricultural",
     featured: true,
     image: {
@@ -41,7 +41,7 @@ export const PROPERTY_CATEGORIES: readonly PropertyCategoryInfo[] = [
   },
   {
     slug: "residential-hospitality",
-    label: "Residential & Hospitality",
+    label: "Homes & Resorts",
     href: "/properties/category/residential-hospitality",
     image: {
       src: "/images/properties/residential-hospitality.webp",
@@ -63,7 +63,7 @@ export const PROPERTY_CATEGORIES: readonly PropertyCategoryInfo[] = [
   },
   {
     slug: "development-investment",
-    label: "Development Land",
+    label: "Land for Development",
     href: "/properties/category/development-investment",
     image: {
       src: "/images/properties/development-land.webp",

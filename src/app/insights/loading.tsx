@@ -5,10 +5,10 @@ export default function InsightsLoading() {
     <main id="main-content" className={styles.page}>
       <section className={styles.headerBand}>
         <div className={styles.inner}>
-          <h1 className={styles.heading}>Property Insights</h1>
+          <h1 className={styles.heading}>Property Blog</h1>
           <div className={styles.statusBox} role="status" aria-live="polite">
             <span className={styles.spinner} aria-hidden="true" />
-            <span>Loading insights…</span>
+            <span>Loading posts…</span>
           </div>
         </div>
       </section>

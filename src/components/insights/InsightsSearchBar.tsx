@@ -32,12 +32,12 @@ export function InsightsSearchBar({
       action="/insights"
       method="get"
       role="search"
-      aria-label="Search insights"
+      aria-label="Search blog posts"
       onSubmit={handleSubmit}
       className={styles.searchForm}
     >
       <label htmlFor="insights-search-input" className="sr-only">
-        Search articles
+        Search posts
       </label>
       <input
         id="insights-search-input"
@@ -45,7 +45,7 @@ export function InsightsSearchBar({
         type="search"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder="Search property insights"
+        placeholder="Search blog posts"
         className={styles.searchInput}
       />
       <button type="submit" className={styles.searchSubmit}>

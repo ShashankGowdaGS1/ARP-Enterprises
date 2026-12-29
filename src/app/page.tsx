@@ -2,7 +2,6 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { ExpertiseSection } from "@/components/sections/ExpertiseSection";
 import { FeaturedPropertiesSection } from "@/components/sections/FeaturedPropertiesSection";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { PropertyDiscoverySection } from "@/components/sections/PropertyDiscoverySection";
 import { PROPERTY_INVENTORY } from "@/data/properties";
 import { getFeaturedProperties } from "@/lib/properties";
 import {
@@ -25,7 +24,6 @@ export default function HomePage() {
     <main id="main-content" className="flex flex-1 flex-col bg-ivory">
       <HeroSection />
       <FeaturedPropertiesSection properties={featuredProperties} />
-      <PropertyDiscoverySection />
       <ExpertiseSection />
       <AboutSection />
     </main>

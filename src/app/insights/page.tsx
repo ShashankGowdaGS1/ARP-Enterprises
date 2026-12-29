@@ -11,7 +11,7 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Property Insights",
+  title: "Property Blog",
   description:
     "Practical information for buying, selling, developing, and managing property across Karnataka.",
   path: "/insights",
@@ -24,11 +24,11 @@ function InsightsLoadingFallback() {
       <section className={styles.headerBand}>
         <div className={styles.inner}>
           <p className={styles.heading} aria-hidden="true">
-            Property Insights
+            Property Blog
           </p>
           <div className={styles.statusBox} role="status" aria-live="polite">
             <span className={styles.spinner} aria-hidden="true" />
-            <span>Loading insights…</span>
+            <span>Loading posts…</span>
           </div>
         </div>
       </section>
@@ -56,7 +56,7 @@ export default function InsightsPage({
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Property Insights", path: "/insights" },
+          { name: "Property Blog", path: "/insights" },
         ])}
       />
       <Suspense fallback={<InsightsLoadingFallback />}>
