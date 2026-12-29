@@ -71,6 +71,7 @@ export type InsightContentBlock =
  * references and complete qualified review before switching status to "published".
  */
 export interface InsightArticle {
+  id?: string;
   slug: string;
   title: string;
   summary: string;
@@ -79,6 +80,7 @@ export interface InsightArticle {
   featured?: boolean;
   publishedAt?: string;
   updatedAt?: string;
+  readingTimeMinutes?: number;
   author?: InsightAuthor;
   coverImage?: InsightCoverImage;
   content: readonly InsightContentBlock[];
@@ -86,6 +88,7 @@ export interface InsightArticle {
   requiresExpertReview?: boolean;
   reviewedBy?: string;
   reviewedAt?: string;
+  relatedSlugs?: readonly string[];
   relatedServiceHref?: string;
   relatedServiceLabel?: string;
 }

@@ -4,10 +4,11 @@ import { getInsightCategoryBySlug, INSIGHT_ARTICLES } from "@/data/insights";
 import { cn } from "@/lib/cn";
 import {
   buildInsightHref,
-  formatInsightDate,
+  estimateReadingTime,
   queryInsights,
   type InsightQueryState,
 } from "@/lib/insights";
+import type { InsightArticle } from "@/types/insight";
 import { InsightCard } from "./InsightCard";
 import { InsightsMotion } from "./InsightsMotion";
 import { InsightsSearchBar } from "./InsightsSearchBar";
@@ -15,10 +16,35 @@ import styles from "./Insights.module.css";
 
 interface InsightsListingViewProps {
   queryState: InsightQueryState;
+  /** Optional override strictly for isolated local dev previews. */
+  previewArticles?: readonly InsightArticle[];
+  articleBaseHref?: string;
 }
 
-export function InsightsListingView({ queryState }: InsightsListingViewProps) {
-  const result = queryInsights(INSIGHT_ARTICLES, queryState);
+export function InsightsListingView({
+  queryState,
+  previewArticles,
+  articleBaseHref = "/insights",
+}: InsightsListingViewProps) {
+  const isPreview = Boolean(previewArticles && previewArticles.length > 0);
+  const result = isPreview
+    ? {
+        leadArticle:
+          previewArticles!.find((a) => a.featured) ?? previewArticles![0],
+        items: previewArticles!.filter(
+          (a) =>
+            a.slug !==
+            (previewArticles!.find((f) => f.featured) ?? previewArticles![0])
+              .slug,
+        ),
+        totalCount: previewArticles!.length,
+        totalPublished: previewArticles!.length,
+        availableCategories: [],
+        page: 1,
+        totalPages: 0,
+        hasActiveFilters: false,
+      }
+    : queryInsights(INSIGHT_ARTICLES, queryState);
 
   const countLabel =
     result.totalPublished === 0
@@ -55,7 +81,7 @@ export function InsightsListingView({ queryState }: InsightsListingViewProps) {
             property.
           </p>
 
-          {result.totalPublished > 0 && (
+          {!isPreview && result.totalPublished > 0 && (
             <div className={styles.discoveryRow}>
               <InsightsSearchBar
                 key={`${queryState.q}|${queryState.category}`}
@@ -139,20 +165,20 @@ export function InsightsListingView({ queryState }: InsightsListingViewProps) {
             </div>
           ) : (
             <>
-              <div className={styles.metaBar}>
-                <p className={styles.resultCount} aria-live="polite">
-                  {countLabel}
-                </p>
-                {result.hasActiveFilters && (
+              {result.hasActiveFilters && (
+                <div className={styles.metaBar}>
+                  <p className={styles.resultCount} aria-live="polite">
+                    {countLabel}
+                  </p>
                   <Link href="/insights" className={styles.clearLink}>
                     Clear filters
                   </Link>
-                )}
-              </div>
+                </div>
+              )}
 
               {result.leadArticle && (
                 <Link
-                  href={`/insights/${result.leadArticle.slug}`}
+                  href={`${articleBaseHref}/${result.leadArticle.slug}`}
                   className={cn(
                     styles.leadArticle,
                     !result.leadArticle.coverImage && styles.leadArticleNoImage,
@@ -176,33 +202,43 @@ export function InsightsListingView({ queryState }: InsightsListingViewProps) {
                         {getInsightCategoryBySlug(result.leadArticle.category)
                           ?.label ?? result.leadArticle.category}
                       </span>
-                      {result.leadArticle.publishedAt && (
-                        <time
-                          dateTime={result.leadArticle.publishedAt}
-                          className={styles.cardDate}
-                        >
-                          {formatInsightDate(result.leadArticle.publishedAt)}
-                        </time>
-                      )}
+                      <span className={styles.cardDate}>
+                        {estimateReadingTime(result.leadArticle)} min read
+                      </span>
                     </div>
                     <h2 className={styles.leadTitle}>
                       {result.leadArticle.title}
                     </h2>
-                    <p className={styles.cardSummary}>
+                    <p className={styles.leadSummary}>
                       {result.leadArticle.summary}
                     </p>
+                    <span className={styles.readMoreLink}>
+                      <span>Read article</span>
+                      <span aria-hidden="true" className={styles.readMoreArrow}>
+                        →
+                      </span>
+                    </span>
                   </div>
                 </Link>
               )}
 
               {result.items.length > 0 ? (
-                <ul className={styles.articleGrid}>
-                  {result.items.map((article) => (
-                    <li key={article.slug} className="flex min-w-0">
-                      <InsightCard article={article} />
-                    </li>
-                  ))}
-                </ul>
+                <>
+                  {result.leadArticle && (
+                    <h2 className={styles.latestHeading}>Latest Insights</h2>
+                  )}
+                  <ul className={styles.articleGrid}>
+                    {result.items.map((article) => (
+                      <li key={article.slug} className="flex min-w-0">
+                        <InsightCard
+                          article={article}
+                          baseHref={articleBaseHref}
+                          readingTimeMinutes={estimateReadingTime(article)}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </>
               ) : !result.leadArticle ? (
                 <div className={styles.emptyState}>
                   <span className={styles.emptyRule} aria-hidden="true" />

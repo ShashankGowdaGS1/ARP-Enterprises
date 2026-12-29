@@ -15,7 +15,15 @@ export default function robots(): MetadataRoute.Robots {
             "LinkedInBot",
           ],
           allow: ["/", "/brand/"],
-          disallow: ["/api/", "/offline"],
+          disallow: [
+            "/api/",
+            "/offline",
+            "/review",
+            "/review/",
+            "/api/private-review/",
+            "/dev-preview",
+            "/dev-preview/",
+          ],
         },
         {
           userAgent: "*",
@@ -31,7 +39,15 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/offline"],
+      disallow: [
+        "/api/",
+        "/offline",
+        "/review",
+        "/review/",
+        "/api/private-review/",
+        "/dev-preview",
+        "/dev-preview/",
+      ],
     },
     ...(siteUrl ? { sitemap: `${siteUrl}/sitemap.xml` } : {}),
   };

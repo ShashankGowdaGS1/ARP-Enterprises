@@ -17,9 +17,10 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 const PROCESS_STEPS = [
-  "Share your property details",
-  "Our team reviews your requirements",
-  "Discuss the next steps",
+  "Share initial property information",
+  "Discuss your requirements with ARP",
+  "Arrange a property assessment if applicable",
+  "Agree on further steps",
 ] as const;
 
 async function SellPropertyFormLoader() {
@@ -54,41 +55,63 @@ export default function SellPropertyPage() {
           </ol>
         </nav>
 
-        <div className={styles.layout}>
-          <SellPropertyMotion className={styles.intro}>
-            <h1 className={styles.heading} data-sell-intro>
+        <SellPropertyMotion className={styles.topBand}>
+          <div className={styles.intro} data-sell-intro>
+            <h1 className={styles.heading}>
               Ready to sell{" "}
               <span className={styles.headingAccent}>your property?</span>
             </h1>
 
-            <p className={styles.lead} data-sell-intro>
+            <p className={styles.lead}>
               Share your property details with ARP Enterprises to discuss the
               next steps.
             </p>
+          </div>
 
-            <div className={styles.processWrap} data-sell-intro>
-              <p className={styles.processLabel}>How it works</p>
-              <ol className={styles.processList}>
-                {PROCESS_STEPS.map((step, index) => (
-                  <li key={step} className={styles.processItem}>
-                    <span className={styles.stepDot} aria-hidden="true">
-                      {index + 1}
-                    </span>
-                    <span className={styles.stepTitle}>{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
+          <div className={styles.processWrap} data-sell-intro>
+            <p className={styles.processLabel}>How it works</p>
+            <ol className={styles.processList}>
+              {PROCESS_STEPS.map((step, index) => (
+                <li key={step} className={styles.processItem}>
+                  <span className={styles.stepDot} aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <span className={styles.stepTitle}>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </SellPropertyMotion>
 
-            <p className={styles.privacyNote} data-sell-intro>
-              Please do not include Aadhaar numbers, bank details, or private
-              ownership documents in this form.
-            </p>
-          </SellPropertyMotion>
-
+        <div className={styles.layout}>
           <Suspense fallback={<SellPropertyForm submissionEnabled={false} />}>
             <SellPropertyFormLoader />
           </Suspense>
+
+          <aside className={styles.guidanceAside} aria-label="Seller guidance">
+            <div className={styles.guidanceCard}>
+              <h2 className={styles.guidanceHeading}>Helpful details to share</h2>
+              <ul className={styles.guidanceList}>
+                <li>Approximate extent and unit (acres, gunta, or sq ft).</li>
+                <li>Locality, taluk, or district across Karnataka.</li>
+                <li>Whether boundary and recorded areas differ, if known.</li>
+                <li>Existing crops, buildings, road access, or water sources.</li>
+              </ul>
+            </div>
+
+            <div className={styles.guidanceCard}>
+              <h2 className={styles.guidanceHeading}>No fixed commitments</h2>
+              <p className={styles.stepTitle}>
+                Submitting an enquiry starts a review discussion only. It does
+                not guarantee a sale, valuation, or fixed timeline.
+              </p>
+            </div>
+
+            <p className={styles.privacyNote}>
+              Please do not include Aadhaar numbers, bank details, or private
+              ownership documents in this form.
+            </p>
+          </aside>
         </div>
       </div>
     </main>

@@ -11,7 +11,9 @@ export function PropertiesLoadingView({
     <main id="main-content" className={styles.page}>
       <section className={styles.headerBand}>
         <div className={styles.inner}>
-          <h1 className={styles.heading}>{heading}</h1>
+          <p className={styles.heading} aria-hidden="true">
+            {heading}
+          </p>
           <div className={styles.statusBox} role="status" aria-live="polite">
             <span className={styles.spinner} aria-hidden="true" />
             <span>Loading properties…</span>

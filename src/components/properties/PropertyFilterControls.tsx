@@ -319,16 +319,35 @@ export function PropertyFilterControls({
         </div>
       </div>
 
-      {/* Desktop inline filters: strictly rendered only when real comparable data exists */}
+      {/* Desktop collapsible advanced filters: keeps results high on page */}
       {showDesktopExtraFilters && (
-        <form
-          className={styles.desktopFilters}
-          aria-label="Additional property filters"
-          onSubmit={(event) => {
-            event.preventDefault();
-            applyFilters(false);
-          }}
+        <details
+          className="hidden lg:block mt-4 rounded-[12px] border border-border bg-surface-soft px-4 py-2.5"
+          open={Boolean(
+            queryState.priceBasis ||
+              queryState.minPrice !== null ||
+              queryState.maxPrice !== null ||
+              queryState.areaUnit ||
+              queryState.minArea !== null ||
+              queryState.maxArea !== null,
+          )}
         >
+          <summary className="flex min-h-9 cursor-pointer list-none items-center justify-between text-sm font-semibold text-forest">
+            <span>
+              Advanced filters (price basis, range &amp; land area)
+            </span>
+            <span aria-hidden="true" className="text-gold-text">
+              ▾
+            </span>
+          </summary>
+          <form
+            className={`${styles.desktopFilters} !mt-2 !rounded-none !border-0 !border-t !border-border !bg-transparent !px-0 !pb-1 !pt-4`}
+            aria-label="Additional property filters"
+            onSubmit={(event) => {
+              event.preventDefault();
+              applyFilters(false);
+            }}
+          >
           {hasBudgetFilter && (
             <>
               <div className={styles.filterField}>
@@ -501,7 +520,8 @@ export function PropertyFilterControls({
               Apply Filters
             </button>
           </div>
-        </form>
+          </form>
+        </details>
       )}
 
       {/* Mobile / tablet accessible filter drawer */}

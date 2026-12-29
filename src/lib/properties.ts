@@ -276,6 +276,43 @@ export function getPublishedInventory(
   );
 }
 
+/**
+ * Returns up to `limit` published, active properties explicitly flagged as
+ * featured, deterministically ordered by `featuredOrder` ascending and then
+ * `updatedAt` descending.
+ */
+export function getFeaturedProperties(
+  inventory: readonly PropertyRecord[],
+  limit = 3,
+): PropertyRecord[] {
+  if (limit <= 0) return [];
+  return getPublishedInventory(inventory)
+    .filter((record) => record.featured === true)
+    .sort((a, b) => {
+      const orderA =
+        typeof a.featuredOrder === "number" && Number.isFinite(a.featuredOrder)
+          ? a.featuredOrder
+          : Number.MAX_SAFE_INTEGER;
+      const orderB =
+        typeof b.featuredOrder === "number" && Number.isFinite(b.featuredOrder)
+          ? b.featuredOrder
+          : Number.MAX_SAFE_INTEGER;
+      if (orderA !== orderB) return orderA - orderB;
+      return b.updatedAt.localeCompare(a.updatedAt);
+    })
+    .slice(0, limit);
+}
+
+export function matchesPropertyCategory(
+  record: PropertyRecord,
+  category: PropertyCategoryGroup,
+): boolean {
+  return (
+    record.category === category ||
+    (record.secondaryCategories?.includes(category) ?? false)
+  );
+}
+
 export function computeInventoryCapabilities(
   published: readonly PropertyRecord[],
 ): InventoryCapabilities {
@@ -287,6 +324,11 @@ export function computeInventoryCapabilities(
 
   for (const record of published) {
     categories.add(record.category);
+    if (record.secondaryCategories) {
+      for (const secondary of record.secondaryCategories) {
+        categories.add(secondary);
+      }
+    }
     types.add(record.propertyType);
     locations.add(record.locality.toLowerCase());
     locations.add(record.region.toLowerCase());
@@ -470,15 +512,19 @@ export function queryProperties(
   const published = getPublishedInventory(inventory);
   const capabilities = computeInventoryCapabilities(published);
 
-  // Scoped base slice respects locked category page first
+  // Scoped base slice respects locked category page first (primary or secondary classification)
   const scoped = lockedCategory
-    ? published.filter((record) => record.category === lockedCategory)
+    ? published.filter((record) => matchesPropertyCategory(record, lockedCategory))
     : published;
 
   const normalizedQuery = state.q.trim().toLowerCase();
 
   let filtered = scoped.filter((record) => {
-    if (!lockedCategory && state.category && record.category !== state.category) {
+    if (
+      !lockedCategory &&
+      state.category &&
+      !matchesPropertyCategory(record, state.category)
+    ) {
       return false;
     }
 
@@ -496,28 +542,39 @@ export function queryProperties(
     }
 
     if (normalizedQuery) {
-      const haystack = [
-        record.id,
-        record.title,
-        record.description,
-        record.locality,
-        record.region,
-        record.permittedLocationLabel ?? "",
-        record.propertyType,
-        getPropertyTypeLabel(record.propertyType) ?? "",
-        getCategoryBySlug(record.category)?.label ?? "",
-        ...(record.attributes ?? []),
-      ]
-        .join(" ")
-        .toLowerCase();
+      const isExactId = record.id.toLowerCase() === normalizedQuery;
+      if (!isExactId) {
+        const haystack = [
+          record.id,
+          record.title,
+          record.description,
+          record.locality,
+          record.region,
+          record.permittedLocationLabel ?? "",
+          record.propertyType,
+          getPropertyTypeLabel(record.propertyType) ?? "",
+          getCategoryBySlug(record.category)?.label ?? "",
+          ...(record.secondaryCategories ?? []).map(
+            (cat) => getCategoryBySlug(cat)?.label ?? cat,
+          ),
+          ...(record.attributes ?? []),
+        ]
+          .join(" ")
+          .toLowerCase();
 
-      if (!haystack.includes(normalizedQuery)) return false;
+        if (!haystack.includes(normalizedQuery)) return false;
+      }
     }
 
-    // Strict price-basis filtering: never compare mixed price bases
+    // Strict price-basis filtering: never compare mixed price bases or treat unknown as 0
     if (state.priceBasis) {
       if (record.price.basis !== state.priceBasis) return false;
-      if (typeof record.price.amount !== "number") return false;
+      if (
+        typeof record.price.amount !== "number" ||
+        !Number.isFinite(record.price.amount)
+      ) {
+        return false;
+      }
       if (state.minPrice !== null && record.price.amount < state.minPrice) {
         return false;
       }
@@ -526,9 +583,15 @@ export function queryProperties(
       }
     }
 
-    // Strict unit-matching extent filtering: never compare mixed area units
+    // Strict unit-matching extent filtering: never compare mixed area units or treat unknown as 0
     if (state.areaUnit && (state.minArea !== null || state.maxArea !== null)) {
       if (record.extent.unit !== state.areaUnit) return false;
+      if (
+        typeof record.extent.amount !== "number" ||
+        !Number.isFinite(record.extent.amount)
+      ) {
+        return false;
+      }
       if (state.minArea !== null && record.extent.amount < state.minArea) {
         return false;
       }
@@ -558,7 +621,33 @@ export function queryProperties(
 
   const priceSortEnabled = Boolean(activePriceBasis && comparableCount >= 2);
 
-  if (
+  if (normalizedQuery) {
+    // Pin exact Property ID matches ahead of fuzzy keyword matches
+    filtered = [...filtered].sort((a, b) => {
+      const aExact = a.id.toLowerCase() === normalizedQuery ? 1 : 0;
+      const bExact = b.id.toLowerCase() === normalizedQuery ? 1 : 0;
+      if (aExact !== bExact) return bExact - aExact;
+      if (
+        priceSortEnabled &&
+        activePriceBasis &&
+        (state.sort === "price-asc" || state.sort === "price-desc")
+      ) {
+        const dir = state.sort === "price-asc" ? 1 : -1;
+        const aComparable =
+          a.price.basis === activePriceBasis &&
+          typeof a.price.amount === "number";
+        const bComparable =
+          b.price.basis === activePriceBasis &&
+          typeof b.price.amount === "number";
+        if (aComparable && !bComparable) return -1;
+        if (!aComparable && bComparable) return 1;
+        if (aComparable && bComparable) {
+          return ((a.price.amount ?? 0) - (b.price.amount ?? 0)) * dir;
+        }
+      }
+      return b.updatedAt.localeCompare(a.updatedAt);
+    });
+  } else if (
     priceSortEnabled &&
     activePriceBasis &&
     (state.sort === "price-asc" || state.sort === "price-desc")
@@ -673,7 +762,7 @@ export function getRelatedProperties(
     .filter(
       (item) =>
         item.id !== current.id &&
-        item.category === current.category &&
+        matchesPropertyCategory(item, current.category) &&
         item.availability !== "sold",
     )
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))

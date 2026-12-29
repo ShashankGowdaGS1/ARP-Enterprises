@@ -9,7 +9,15 @@ const HERO_IMAGE = {
   alt: "Early morning mist over a Karnataka Western Ghats coffee estate featuring a contemporary stone, timber, and glass residence nestled among terraced greenery",
 } as const;
 
-export function HeroSection() {
+interface HeroSectionProps {
+  propertiesHref?: string;
+  searchTargetPath?: string;
+}
+
+export function HeroSection({
+  propertiesHref = "/properties",
+  searchTargetPath = "/properties",
+}: HeroSectionProps = {}) {
   return (
     <HeroMotion className={styles.hero}>
       <div className={styles.layout} data-hero-stage>
@@ -36,7 +44,7 @@ export function HeroSection() {
           </p>
 
           <div className={styles.actions} data-hero-actions>
-            <Link href="/properties" className={styles.primaryCta}>
+            <Link href={propertiesHref} className={styles.primaryCta}>
               <span>Browse All Properties</span>
               <svg
                 viewBox="0 0 18 18"
@@ -95,7 +103,7 @@ export function HeroSection() {
               Find a Property
             </h2>
             <div className={styles.searchBarSlot}>
-              <PropertySearchBar compact />
+              <PropertySearchBar compact targetPath={searchTargetPath} />
             </div>
           </div>
         </div>

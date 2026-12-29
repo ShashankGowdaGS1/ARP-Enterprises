@@ -2,12 +2,18 @@
 
 import Link from "next/link";
 import { useId, useRef, useState, type FormEvent } from "react";
+import { ARP_CONTACT } from "@/data/contact";
+import { LEGAL_PAGES_APPROVED } from "@/data/legal";
 import {
   APPROVED_LOCATIONS,
   PROPERTY_CATEGORIES,
   PROPERTY_TYPE_OPTIONS,
 } from "@/data/properties";
 import { cn } from "@/lib/cn";
+import {
+  buildContextWhatsAppMessage,
+  buildWhatsAppUrl,
+} from "@/lib/communication";
 import {
   submitEnquiry,
   validateSellPropertyForm,
@@ -144,9 +150,9 @@ export function SellPropertyForm({ submissionEnabled }: SellPropertyFormProps) {
       {!submissionEnabled && (
         <div className={styles.statusNotice} role="note">
           <strong>Online submission unavailable:</strong> Enquiry delivery is
-          not yet connected on this site. Submitting this form will validate
-          your details without sending or saving them. Check back once direct
-          contact channels are published on{" "}
+          not yet connected on this site. The submit button is disabled until
+          delivery is configured; no details are sent or saved. Check back once
+          direct contact channels are published on{" "}
           <Link href="/contact" className={styles.inlineLink}>
             Contact Us
           </Link>
@@ -514,21 +520,51 @@ export function SellPropertyForm({ submissionEnabled }: SellPropertyFormProps) {
         </fieldset>
 
         <div className={styles.submitBlock}>
-          <button
-            type="submit"
-            disabled={!submissionEnabled || submitting}
-            className={styles.submitButton}
-          >
-            {submitting && (
-              <span className={styles.submitSpinner} aria-hidden="true" />
-            )}
-            <span>
-              {submitting ? "Submitting enquiry…" : "Submit Property Enquiry"}
-            </span>
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="submit"
+              disabled={!submissionEnabled || submitting}
+              className={styles.submitButton}
+            >
+              {submitting && (
+                <span className={styles.submitSpinner} aria-hidden="true" />
+              )}
+              <span>
+                {submitting ? "Submitting enquiry…" : "Submit Property Enquiry"}
+              </span>
+            </button>
+            {!submissionEnabled &&
+              (() => {
+                const waUrl = buildWhatsAppUrl(
+                  ARP_CONTACT.whatsapp,
+                  buildContextWhatsAppMessage("sell-property"),
+                );
+                if (!waUrl) return null;
+                return (
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.inlineLink}
+                  >
+                    Continue on WhatsApp
+                  </a>
+                );
+              })()}
+          </div>
           <p className={styles.submitFootnote}>
             Submitting an enquiry does not automatically publish a property
             listing. Fields marked * are required.
+            {LEGAL_PAGES_APPROVED && (
+              <>
+                {" "}
+                See our{" "}
+                <Link href="/privacy-policy" className={styles.inlineLink}>
+                  Privacy Policy
+                </Link>
+                .
+              </>
+            )}
           </p>
         </div>
       </form>

@@ -5,9 +5,18 @@ import { Suspense } from "react";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactMotion } from "@/components/contact/ContactMotion";
 import styles from "@/components/contact/Contact.module.css";
-import { ARP_CONTACT } from "@/data/contact";
+import { SERVICE_COVERAGE_REGIONS } from "@/data/about-page";
+import {
+  ARP_CONTACT,
+  getContactChannelAvailability,
+} from "@/data/contact";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { cn } from "@/lib/cn";
+import {
+  buildCallHref,
+  buildContextWhatsAppMessage,
+  buildWhatsAppUrl,
+} from "@/lib/communication";
 import { isEnquiryDeliveryConfigured } from "@/lib/enquiry-config";
 import { parseContactEnquiryParams } from "@/lib/enquiries";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
@@ -57,9 +66,13 @@ export default function ContactPage({
 }: {
   searchParams: Promise<RawContactParams>;
 }) {
-  const hasDirectContact = Boolean(
-    ARP_CONTACT.phone || ARP_CONTACT.email || ARP_CONTACT.whatsapp,
+  const channels = getContactChannelAvailability(ARP_CONTACT);
+  const callHref = buildCallHref(ARP_CONTACT.phone);
+  const whatsappUrl = buildWhatsAppUrl(
+    ARP_CONTACT.whatsapp,
+    buildContextWhatsAppMessage("general"),
   );
+  const hasDirectContact = channels.anyDirect;
 
   return (
     <main id="main-content" className={styles.page}>
@@ -107,16 +120,16 @@ export default function ContactPage({
               </p>
             </ContactMotion>
 
-            {(ARP_CONTACT.phoneHref || ARP_CONTACT.whatsappHref) && (
+            {(callHref || whatsappUrl) && (
               <div className={styles.directActions}>
-                {ARP_CONTACT.phoneHref && ARP_CONTACT.phone && (
-                  <a href={ARP_CONTACT.phoneHref} className={styles.directLink}>
+                {callHref && ARP_CONTACT.phone && (
+                  <a href={callHref} className={styles.directLink}>
                     Call {ARP_CONTACT.phone}
                   </a>
                 )}
-                {ARP_CONTACT.whatsappHref && (
+                {whatsappUrl && (
                   <a
-                    href={ARP_CONTACT.whatsappHref}
+                    href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={cn(styles.directLink, styles.directLinkSecondary)}
@@ -131,13 +144,10 @@ export default function ContactPage({
               <div className={styles.detailsBlock}>
                 <h2 className={styles.blockHeading}>Direct Contact</h2>
                 <ul className={styles.contactList}>
-                  {ARP_CONTACT.phone && (
+                  {ARP_CONTACT.phone && callHref && (
                     <li className={styles.contactRow}>
                       <span className={styles.contactLabel}>Phone</span>
-                      <a
-                        href={ARP_CONTACT.phoneHref ?? `tel:${ARP_CONTACT.phone}`}
-                        className={styles.contactValue}
-                      >
+                      <a href={callHref} className={styles.contactValue}>
                         {ARP_CONTACT.phone}
                       </a>
                     </li>
@@ -175,46 +185,29 @@ export default function ContactPage({
               </div>
             )}
 
-            <div className={styles.detailsBlock}>
-              <h2 className={styles.blockHeading}>Regional Presence</h2>
-              <p className={styles.regionalLine}>
-                {ARP_CONTACT.offices.map((office, index) => (
-                  <span key={office.city} className={styles.regionalEntry}>
-                    {index > 0 && (
-                      <span className={styles.regionalSep} aria-hidden="true">
-                        |
-                      </span>
-                    )}
-                    <span>
-                      {office.city}, {office.state}
-                    </span>
-                  </span>
-                ))}
-              </p>
-              {ARP_CONTACT.offices.some((office) => Boolean(office.address)) && (
-                <ul className={styles.officeAddresses}>
+            <div className={styles.leftFooterMeta}>
+              <div className={styles.leftMetaGroup}>
+                <span className={styles.leftMetaLabel}>Offices</span>
+                <p className={styles.leftMetaValue}>
                   {ARP_CONTACT.offices
-                    .filter((office) => Boolean(office.address))
-                    .map((office) => (
-                      <li key={office.city} className={styles.officeMeta}>
-                        <strong>{office.city}:</strong> {office.address}
-                        {office.mapUrl && (
-                          <>
-                            {" "}
-                            <a
-                              href={office.mapUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className={styles.officeMapLink}
-                            >
-                              View location
-                            </a>
-                          </>
-                        )}
-                      </li>
-                    ))}
-                </ul>
-              )}
+                    .map((office) => `${office.city}, ${office.state}`)
+                    .join(" · ")}
+                </p>
+              </div>
+
+              <div className={styles.leftMetaGroup}>
+                <span className={styles.leftMetaLabel}>How We Respond</span>
+                <p className={styles.leftMetaNote}>
+                  Share your property requirement, preferred location, or
+                  project scope. Direct phone, email, WhatsApp, and business
+                  hours will be published here once approved.
+                </p>
+              </div>
+
+              <a href="#contact-offices-heading" className={styles.leftMetaJump}>
+                <span>View offices &amp; service coverage</span>
+                <span aria-hidden="true">↓</span>
+              </a>
             </div>
           </div>
         </section>
@@ -228,6 +221,66 @@ export default function ContactPage({
           </Suspense>
         </section>
       </div>
+
+      {/* Separately structured regional offices & Karnataka service coverage band */}
+      <section
+        aria-labelledby="contact-offices-heading"
+        className={styles.presenceBand}
+      >
+        <div className={styles.presenceInner}>
+          <div>
+            <h2 id="contact-offices-heading" className={styles.presenceHeading}>
+              Offices &amp; Service Coverage
+            </h2>
+            <p className={styles.presenceLead}>
+              Offices in Mudigere and Bengaluru support clients across eight key
+              regions of Karnataka.
+            </p>
+          </div>
+
+          <div className={styles.presenceCols}>
+            <div className={styles.presenceGroup}>
+              <h3 className={styles.presenceLabel}>Office Locations</h3>
+              <ul className={styles.presenceOfficeList}>
+                {ARP_CONTACT.offices.map((office) => (
+                  <li key={office.city} className={styles.presenceOfficeItem}>
+                    <strong className={styles.presenceCity}>
+                      {office.city}, {office.state}
+                    </strong>
+                    {office.address && (
+                      <span className={styles.presenceAddress}>
+                        {office.address}
+                        {office.mapUrl && (
+                          <>
+                            {" "}
+                            <a
+                              href={office.mapUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={styles.inlineLink}
+                            >
+                              View map
+                            </a>
+                          </>
+                        )}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className={styles.presenceGroup}>
+              <h3 className={styles.presenceLabel}>
+                Karnataka Service Coverage
+              </h3>
+              <p className={styles.coverageText}>
+                {SERVICE_COVERAGE_REGIONS.join(" · ")}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

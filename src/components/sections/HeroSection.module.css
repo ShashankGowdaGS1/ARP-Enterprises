@@ -21,7 +21,8 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding-inline: var(--gutter);
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
 }
 
 .headline {
@@ -31,6 +32,7 @@
   line-height: 1.03;
   letter-spacing: -0.022em;
   color: var(--color-background);
+  overflow-wrap: break-word;
   margin: 0;
 }
 
@@ -43,7 +45,6 @@
 
 .lineInner {
   display: block;
-  will-change: transform;
 }
 
 .headlineAccent {
@@ -159,7 +160,8 @@
   gap: 8px;
   min-width: 0;
   margin: 0;
-  padding-inline: var(--gutter);
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
 }
 
 .mediaFrame {
@@ -181,14 +183,12 @@
   position: relative;
   width: 100%;
   height: 100%;
-  will-change: transform;
 }
 
 .mediaScale {
   position: relative;
   width: 100%;
   height: 100%;
-  will-change: transform;
 }
 
 .mediaImage {
@@ -225,7 +225,8 @@
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
 }
 
 .searchDock {
@@ -357,11 +358,5 @@
   .secondaryLink,
   .secondaryLink::after {
     transition: none;
-  }
-
-  .lineInner,
-  .mediaParallax,
-  .mediaScale {
-    will-change: auto;
   }
 }

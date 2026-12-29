@@ -1,6 +1,6 @@
 // ARP Properties — Lightweight Production Service Worker
 // Bump CACHE_VERSION whenever updating pre-cached shell assets or caching rules.
-const CACHE_VERSION = "arp-pwa-v1";
+const CACHE_VERSION = "arp-pwa-v2";
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const MEDIA_CACHE = `${CACHE_VERSION}-media`;
@@ -60,9 +60,11 @@ self.addEventListener("fetch", (event) => {
   // Only handle same-origin requests
   if (url.origin !== self.location.origin) return;
 
-  // Never cache API endpoints, enquiry routes, or authenticated requests
+  // Never cache API endpoints, private review routes, or authenticated requests
   if (
     url.pathname.startsWith("/api/") ||
+    url.pathname.startsWith("/review") ||
+    url.pathname.startsWith("/dev-preview") ||
     request.headers.has("authorization")
   ) {
     return;
@@ -94,7 +96,8 @@ self.addEventListener("fetch", (event) => {
     url.pathname.startsWith("/images/") ||
     url.pathname.startsWith("/brand/") ||
     url.pathname.startsWith("/icons/") ||
-    url.pathname.startsWith("/_next/image")
+    (url.pathname.startsWith("/_next/image") &&
+      !url.search.includes("private-review"))
   ) {
     event.respondWith(
       caches.open(MEDIA_CACHE).then((cache) =>

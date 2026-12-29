@@ -12,6 +12,8 @@ import {
   ABOUT_PRINCIPLES,
   ABOUT_STORY_MEDIA,
   ABOUT_STORY_PARAGRAPHS,
+  APPROVED_COMPANY_STATS,
+  SERVICE_COVERAGE_REGIONS,
 } from "@/data/about-page";
 import { cn } from "@/lib/cn";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
@@ -213,8 +215,28 @@ export default function AboutPage() {
               <p className={styles.presenceCopy}>
                 ARP Enterprises focuses on estate, residential, hospitality,
                 commercial and development opportunities across Karnataka, with
-                presence anchored in Mudigere and Bengaluru.
+                offices in Mudigere and Bengaluru.
               </p>
+              <p className="mt-4 text-sm leading-relaxed text-muted">
+                <strong className="text-forest font-semibold">
+                  Service coverage:
+                </strong>{" "}
+                {SERVICE_COVERAGE_REGIONS.join(" · ")}
+              </p>
+              {APPROVED_COMPANY_STATS.length > 0 && (
+                <dl className="mt-6 flex flex-wrap gap-8 border-t border-border pt-5">
+                  {APPROVED_COMPANY_STATS.map((stat) => (
+                    <div key={stat.label}>
+                      <dt className="text-xs uppercase tracking-wider text-muted">
+                        {stat.label}
+                      </dt>
+                      <dd className="font-serif text-3xl font-medium text-forest">
+                        {stat.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
             </div>
 
             <div className={styles.corridorWrap} data-about-page-block>

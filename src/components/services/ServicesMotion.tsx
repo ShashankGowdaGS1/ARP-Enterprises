@@ -49,6 +49,8 @@ export function ServicesMotion({ children, className }: ServicesMotionProps) {
           });
 
           parallaxes.forEach((layer) => {
+            const triggerEl =
+              layer.closest("figure") ?? layer.parentElement ?? layer;
             gsap.fromTo(
               layer,
               { yPercent: -4 },
@@ -56,7 +58,7 @@ export function ServicesMotion({ children, className }: ServicesMotionProps) {
                 yPercent: 4,
                 ease: "none",
                 scrollTrigger: {
-                  trigger: layer.parentElement ?? layer,
+                  trigger: triggerEl,
                   start: "top bottom",
                   end: "bottom top",
                   scrub: true,

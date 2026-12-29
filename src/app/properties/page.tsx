@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PropertiesListingView } from "@/components/properties/PropertiesListingView";
 import { PropertiesLoadingView } from "@/components/properties/PropertiesLoadingView";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { parsePropertyQuery, type RawSearchParams } from "@/lib/properties";
-import { buildPageMetadata, hasPublishedProperties } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  hasPublishedProperties,
+} from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Explore Properties in Karnataka",
@@ -37,8 +42,16 @@ export default function PropertiesPage({
   searchParams: Promise<RawSearchParams>;
 }) {
   return (
-    <Suspense fallback={<PropertiesLoadingView heading="Explore Properties" />}>
-      <PropertiesContent searchParams={searchParams} />
-    </Suspense>
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Properties", path: "/properties" },
+        ])}
+      />
+      <Suspense fallback={<PropertiesLoadingView heading="Explore Properties" />}>
+        <PropertiesContent searchParams={searchParams} />
+      </Suspense>
+    </>
   );
 }

@@ -23,7 +23,13 @@ function ArrowUpRight({ className }: { className?: string }) {
   );
 }
 
-export function PropertyDiscoverySection() {
+interface PropertyDiscoverySectionProps {
+  categoryBasePath?: string;
+}
+
+export function PropertyDiscoverySection({
+  categoryBasePath = "/properties/category",
+}: PropertyDiscoverySectionProps = {}) {
   const [featured, ...secondaryCategories] = PROPERTY_CATEGORIES;
 
   return (
@@ -40,7 +46,7 @@ export function PropertyDiscoverySection() {
           <PropertyDiscoveryMotion>
             <div className={styles.categoriesGrid}>
               <Link
-                href={featured.href}
+                href={`${categoryBasePath}/${featured.slug}`}
                 data-discovery-featured
                 className={styles.featuredLink}
               >
@@ -71,7 +77,7 @@ export function PropertyDiscoverySection() {
                 {secondaryCategories.map((category) => (
                   <li key={category.slug} className={styles.categoryRowItem}>
                     <Link
-                      href={category.href}
+                      href={`${categoryBasePath}/${category.slug}`}
                       className={styles.categoryRowLink}
                     >
                       <div className={styles.rowMediaFrame}>

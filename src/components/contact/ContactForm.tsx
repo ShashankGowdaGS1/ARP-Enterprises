@@ -2,8 +2,14 @@
 
 import Link from "next/link";
 import { useId, useRef, useState, type FormEvent } from "react";
+import { ARP_CONTACT } from "@/data/contact";
+import { LEGAL_PAGES_APPROVED } from "@/data/legal";
 import { SERVICE_GROUPS } from "@/data/services";
 import { cn } from "@/lib/cn";
+import {
+  buildContextWhatsAppMessage,
+  buildWhatsAppUrl,
+} from "@/lib/communication";
 import {
   ENQUIRY_TYPE_OPTIONS,
   submitEnquiry,
@@ -465,20 +471,62 @@ export function ContactForm({
         </div>
 
         <div className={styles.submitBlock}>
-          <button
-            type="submit"
-            disabled={!submissionEnabled || submitting}
-            aria-describedby={!submissionEnabled ? availabilityId : undefined}
-            className={styles.submitButton}
-          >
-            {submitting && (
-              <span className={styles.spinner} aria-hidden="true" />
-            )}
-            <span>{submitting ? "Sending enquiry…" : "Send Enquiry"}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="submit"
+              disabled={!submissionEnabled || submitting}
+              aria-describedby={!submissionEnabled ? availabilityId : undefined}
+              className={styles.submitButton}
+            >
+              {submitting && (
+                <span className={styles.spinner} aria-hidden="true" />
+              )}
+              <span>{submitting ? "Sending enquiry…" : "Send Enquiry"}</span>
+            </button>
+            {!submissionEnabled &&
+              (() => {
+                const waUrl = buildWhatsAppUrl(
+                  ARP_CONTACT.whatsapp,
+                  buildContextWhatsAppMessage(
+                    values.enquiryType === "construction"
+                      ? "construction"
+                      : values.enquiryType === "sell-property"
+                        ? "sell-property"
+                        : values.enquiryType === "service" ||
+                            values.enquiryType === "management"
+                          ? "services"
+                          : "general",
+                    values.propertyId
+                      ? `Property Reference ID: ${values.propertyId}`
+                      : undefined,
+                  ),
+                );
+                if (!waUrl) return null;
+                return (
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.inlineLink}
+                  >
+                    Continue on WhatsApp
+                  </a>
+                );
+              })()}
+          </div>
           <p className={styles.visitNote}>
             Do not include Aadhaar numbers, bank details, or private title
             documents. Fields marked * are required.
+            {LEGAL_PAGES_APPROVED && (
+              <>
+                {" "}
+                See our{" "}
+                <Link href="/privacy-policy" className={styles.inlineLink}>
+                  Privacy Policy
+                </Link>
+                .
+              </>
+            )}
           </p>
         </div>
       </form>

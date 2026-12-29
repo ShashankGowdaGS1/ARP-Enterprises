@@ -314,7 +314,8 @@
   transition:
     background-color var(--duration-ui) var(--ease-ui),
     border-color var(--duration-ui) var(--ease-ui),
-    box-shadow var(--duration-ui) var(--ease-ui);
+    box-shadow var(--duration-ui) var(--ease-ui),
+    transform var(--duration-fast) var(--ease-ui);
 }
 
 .ctaButton:hover {
@@ -325,6 +326,7 @@
 .ctaButton:active {
   background-color: var(--color-gold-active);
   border-color: var(--color-gold-active);
+  transform: scale(0.985);
 }
 
 .ctaButtonActive {
@@ -364,7 +366,8 @@
   white-space: nowrap;
   transition:
     background-color var(--duration-ui) var(--ease-ui),
-    border-color var(--duration-ui) var(--ease-ui);
+    border-color var(--duration-ui) var(--ease-ui),
+    transform var(--duration-fast) var(--ease-ui);
 }
 
 .mobileCompactCta:hover {
@@ -375,6 +378,7 @@
 .mobileCompactCta:active {
   background-color: var(--color-gold-active);
   border-color: var(--color-gold-active);
+  transform: scale(0.985);
 }
 
 @media (min-width: 480px) {
@@ -496,6 +500,7 @@
   color: var(--color-background);
   overflow-y: auto;
   overscroll-behavior: contain;
+  touch-action: pan-y;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-10px);
@@ -540,8 +545,10 @@
   justify-content: space-between;
   flex: 1;
   gap: var(--space-8);
-  padding: var(--space-6) var(--gutter)
-    max(var(--space-8), env(safe-area-inset-bottom));
+  padding-top: var(--space-6);
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+  padding-bottom: max(var(--space-8), env(safe-area-inset-bottom));
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
 }
 
 .drawerList {

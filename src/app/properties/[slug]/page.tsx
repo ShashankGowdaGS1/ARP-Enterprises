@@ -4,11 +4,13 @@ import { Suspense } from "react";
 import { PropertiesLoadingView } from "@/components/properties/PropertiesLoadingView";
 import { PropertyDetailView } from "@/components/properties/PropertyDetailView";
 import { PROPERTY_INVENTORY } from "@/data/properties";
+import { ARP_BRAND } from "@/lib/brand";
 import {
   findPropertyBySlugOrId,
   formatPropertyLocation,
   getRelatedProperties,
 } from "@/lib/properties";
+import { DEFAULT_OG_IMAGE, getMetadataBaseUrl } from "@/lib/seo";
 
 interface PropertyDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -20,26 +22,52 @@ export async function generateMetadata({
   const { slug } = await params;
   const lookup = findPropertyBySlugOrId(PROPERTY_INVENTORY, slug);
 
-  if (!lookup) {
+  if (!lookup || lookup.isUnavailable) {
     return {
       title: "Property Not Found",
       robots: { index: false, follow: false },
     };
   }
 
-  const { record, isUnavailable } = lookup;
+  const { record } = lookup;
   const location = formatPropertyLocation(record);
-  const canonical = `/properties/${record.slug}`;
+  const title = location ? `${record.title} — ${location}` : record.title;
+  const description = record.description.slice(0, 155);
+  const baseUrl = getMetadataBaseUrl();
+  const canonicalUrl = `${baseUrl}/properties/${record.slug}`;
+  const cover = record.media[0];
+  const ogImages = cover
+    ? [
+        {
+          url: cover.src.startsWith("http") ? cover.src : `${baseUrl}${cover.src}`,
+          width: cover.width,
+          height: cover.height,
+          alt: cover.alt,
+        },
+      ]
+    : [DEFAULT_OG_IMAGE];
 
   return {
-    title: location ? `${record.title} — ${location}` : record.title,
-    description: isUnavailable
-      ? `Property listing ${record.id} is currently unavailable.`
-      : record.description.slice(0, 155),
+    title,
+    description,
     alternates: {
-      canonical,
+      canonical: `/properties/${record.slug}`,
     },
-    ...(isUnavailable ? { robots: { index: false, follow: true } } : {}),
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url: canonicalUrl,
+      siteName: ARP_BRAND.wordmark,
+      locale: "en_IN",
+      images: ogImages,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImages[0].url],
+    },
   };
 }
 
@@ -51,7 +79,8 @@ async function PropertyDetailContent({
   const { slug } = await params;
   const lookup = findPropertyBySlugOrId(PROPERTY_INVENTORY, slug);
 
-  if (!lookup) {
+  // Unknown, unpublished, and withdrawn/unavailable records return a genuine 404.
+  if (!lookup || lookup.isUnavailable) {
     notFound();
   }
 
@@ -59,15 +88,16 @@ async function PropertyDetailContent({
     redirect(`/properties/${lookup.record.slug}`);
   }
 
-  const relatedProperties = lookup.isUnavailable
-    ? []
-    : getRelatedProperties(PROPERTY_INVENTORY, lookup.record, 3);
+  const relatedProperties = getRelatedProperties(
+    PROPERTY_INVENTORY,
+    lookup.record,
+    3,
+  );
 
   return (
     <PropertyDetailView
       property={lookup.record}
       relatedProperties={relatedProperties}
-      isUnavailable={lookup.isUnavailable}
     />
   );
 }

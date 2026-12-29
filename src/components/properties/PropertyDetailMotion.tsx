@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef, type ReactNode } from "react";
+import { scheduleScrollTriggerRefresh } from "@/lib/motion";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -55,6 +56,8 @@ export function PropertyDetailMotion({
           });
         });
       });
+
+      scheduleScrollTriggerRefresh(60);
 
       return () => {
         mm.revert();

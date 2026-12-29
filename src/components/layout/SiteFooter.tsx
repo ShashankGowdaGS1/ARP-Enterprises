@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { InstallAppButton } from "@/components/pwa/InstallAppButton";
 import { ARP_CONTACT } from "@/data/contact";
+import { LEGAL_PAGES_APPROVED } from "@/data/legal";
 import { ARP_BRAND, ARP_LOGO } from "@/lib/brand";
 import { cn } from "@/lib/cn";
 import styles from "./SiteFooter.module.css";
@@ -50,7 +51,12 @@ const COMPANY_LINKS: readonly FooterLink[] = [
 /**
  * Populate only when verified legal pages are created so no dead links render.
  */
-const LEGAL_LINKS: readonly FooterLink[] = [];
+const LEGAL_LINKS: readonly FooterLink[] = LEGAL_PAGES_APPROVED
+  ? [
+      { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "Terms & Conditions", href: "/terms-and-conditions" },
+    ]
+  : [];
 
 const COPYRIGHT_YEAR = 2026;
 

@@ -1,7 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PropertySearchBar } from "@/components/sections/PropertySearchBar";
-import { PROPERTY_CATEGORIES, PROPERTY_INVENTORY } from "@/data/properties";
+import {
+  PROPERTY_CATEGORIES,
+  PROPERTY_INVENTORY,
+  PROPERTY_TYPE_OPTIONS,
+} from "@/data/properties";
+import type { PropertyRecord } from "@/types/property";
 import { cn } from "@/lib/cn";
 import {
   buildPropertyHref,
@@ -20,6 +25,19 @@ interface PropertiesListingViewProps {
   basePath: string;
   queryState: PropertyQueryState;
   category?: PropertyCategoryInfo;
+  /** Optional override strictly for isolated local dev previews. */
+  inventory?: readonly PropertyRecord[];
+  previewOnly?: boolean;
+  detailBasePath?: string;
+  homeHref?: string;
+  allPropertiesHref?: string;
+  categoryBasePath?: string;
+  /**
+   * When true (private review catalogue mode), listings without confirmed
+   * photographs render as compact text-first catalogue items instead of
+   * repeating the same illustrative category thumbnail across every card.
+   */
+  compactNoPhotoCards?: boolean;
 }
 
 function getVisiblePages(current: number, total: number): number[] {
@@ -39,13 +57,23 @@ export function PropertiesListingView({
   basePath,
   queryState,
   category,
+  inventory = PROPERTY_INVENTORY,
+  previewOnly = false,
+  detailBasePath = "/properties",
+  homeHref = "/",
+  allPropertiesHref = "/properties",
+  categoryBasePath = "/properties/category",
+  compactNoPhotoCards = false,
 }: PropertiesListingViewProps) {
   const lockedCategory = category?.slug;
   const result = queryProperties(
-    PROPERTY_INVENTORY,
+    inventory,
     queryState,
     lockedCategory,
   );
+  const categorySubtypes = lockedCategory
+    ? PROPERTY_TYPE_OPTIONS.filter((opt) => opt.category === lockedCategory)
+    : [];
 
   const pageStart =
     result.totalCount > 0 ? (result.page - 1) * result.pageSize + 1 : 0;
@@ -91,7 +119,7 @@ export function PropertiesListingView({
           <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
             <ol className={styles.breadcrumbList}>
               <li className={styles.breadcrumbItem}>
-                <Link href="/" className={styles.breadcrumbLink}>
+                <Link href={homeHref} className={styles.breadcrumbLink}>
                   Home
                 </Link>
               </li>
@@ -101,7 +129,10 @@ export function PropertiesListingView({
               {category ? (
                 <>
                   <li className={styles.breadcrumbItem}>
-                    <Link href="/properties" className={styles.breadcrumbLink}>
+                    <Link
+                      href={allPropertiesHref}
+                      className={styles.breadcrumbLink}
+                    >
                       Properties
                     </Link>
                   </li>
@@ -170,7 +201,7 @@ export function PropertiesListingView({
             <ul className={styles.categoryList}>
               <li>
                 <Link
-                  href="/properties"
+                  href={allPropertiesHref}
                   aria-current={!category ? "page" : undefined}
                   className={cn(
                     styles.categoryLink,
@@ -185,7 +216,7 @@ export function PropertiesListingView({
                 return (
                   <li key={item.slug}>
                     <Link
-                      href={item.href}
+                      href={`${categoryBasePath}/${item.slug}`}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
                         styles.categoryLink,
@@ -199,6 +230,51 @@ export function PropertiesListingView({
               })}
             </ul>
           </nav>
+          {category && categorySubtypes.length > 0 && (
+            <nav
+              aria-label={`${category.label} subtypes`}
+              className={styles.subtypeNav}
+            >
+              <ul className={styles.subtypeList}>
+                <li>
+                  <Link
+                    href={`${categoryBasePath}/${category.slug}`}
+                    scroll={false}
+                    aria-current={!queryState.type ? "true" : undefined}
+                    className={cn(
+                      styles.subtypeLink,
+                      !queryState.type && styles.subtypeLinkActive,
+                    )}
+                  >
+                    All {category.label}
+                  </Link>
+                </li>
+                {categorySubtypes.map((subtype) => {
+                  const isActive = queryState.type === subtype.value;
+                  return (
+                    <li key={subtype.value}>
+                      <Link
+                        href={buildPropertyHref(
+                          `${categoryBasePath}/${category.slug}`,
+                          queryState,
+                          { type: subtype.value, page: "1" },
+                          { omitCategory: true },
+                        )}
+                        scroll={false}
+                        aria-current={isActive ? "true" : undefined}
+                        className={cn(
+                          styles.subtypeLink,
+                          isActive && styles.subtypeLinkActive,
+                        )}
+                      >
+                        {subtype.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          )}
         </div>
       </section>
 
@@ -236,6 +312,7 @@ export function PropertiesListingView({
                   <Link
                     key={`${chip.key}-${chip.value}`}
                     href={removeHref}
+                    scroll={false}
                     aria-label={`Remove ${chip.label}: ${chip.value}`}
                     className={styles.chip}
                   >
@@ -262,7 +339,7 @@ export function PropertiesListingView({
                 );
               })}
 
-              <Link href={basePath} className={styles.clearAllLink}>
+              <Link href={basePath} scroll={false} className={styles.clearAllLink}>
                 Clear all filters
               </Link>
             </div>
@@ -273,7 +350,12 @@ export function PropertiesListingView({
               <ul className={styles.cardGrid}>
                 {result.items.map((property) => (
                   <li key={property.id} className={styles.cardItem}>
-                    <PropertyCard property={property} />
+                    <PropertyCard
+                      property={property}
+                      previewOnly={previewOnly}
+                      detailBasePath={detailBasePath}
+                      compactNoPhoto={compactNoPhotoCards}
+                    />
                   </li>
                 ))}
               </ul>
@@ -485,6 +567,51 @@ export function PropertiesListingView({
                 </ul>
               </div>
             </div>
+          )}
+          {category && categorySubtypes.length > 0 && (
+            <nav
+              aria-label={`${category.label} subtypes`}
+              className={styles.subtypeNav}
+            >
+              <ul className={styles.subtypeList}>
+                <li>
+                  <Link
+                    href={`${categoryBasePath}/${category.slug}`}
+                    scroll={false}
+                    aria-current={!queryState.type ? "true" : undefined}
+                    className={cn(
+                      styles.subtypeLink,
+                      !queryState.type && styles.subtypeLinkActive,
+                    )}
+                  >
+                    All {category.label}
+                  </Link>
+                </li>
+                {categorySubtypes.map((subtype) => {
+                  const isActive = queryState.type === subtype.value;
+                  return (
+                    <li key={subtype.value}>
+                      <Link
+                        href={buildPropertyHref(
+                          `${categoryBasePath}/${category.slug}`,
+                          queryState,
+                          { type: subtype.value, page: "1" },
+                          { omitCategory: true },
+                        )}
+                        scroll={false}
+                        aria-current={isActive ? "true" : undefined}
+                        className={cn(
+                          styles.subtypeLink,
+                          isActive && styles.subtypeLinkActive,
+                        )}
+                      >
+                        {subtype.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
           )}
         </div>
       </section>

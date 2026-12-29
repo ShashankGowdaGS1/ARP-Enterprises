@@ -69,6 +69,14 @@
   --tracking-label: 0.06em;
   --tracking-eyebrow: 0.12em;
 
+  /* Centralized semantic property typography roles (Montserrat + lining/tabular numerals) */
+  --type-property-featured-title: clamp(2rem, 3.2vw, 2.625rem);
+  --type-property-listing-title: clamp(1.25rem, 1.5vw, 1.375rem);
+  --type-property-detail-title: clamp(2rem, 3.6vw, 3rem);
+  --type-property-featured-price: clamp(1.75rem, 2.4vw, 2.25rem);
+  --type-property-card-price: clamp(1.375rem, 1.8vw, 1.625rem);
+  --numeric-property: lining-nums tabular-nums;
+
   /* Spacing scale */
   --space-0: 0;
   --space-1: 4px;

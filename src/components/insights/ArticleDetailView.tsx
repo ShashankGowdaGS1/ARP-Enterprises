@@ -4,16 +4,22 @@ import { getInsightCategoryBySlug } from "@/data/insights";
 import { cn } from "@/lib/cn";
 import {
   buildArticleJsonLd,
+  estimateReadingTime,
   extractTableOfContents,
   formatInsightDate,
 } from "@/lib/insights";
+import { getMetadataBaseUrl } from "@/lib/seo";
 import type { InsightArticle, InsightContentBlock } from "@/types/insight";
 import { InsightCard } from "./InsightCard";
+import { ShareArticleButton } from "./ShareArticleButton";
 import styles from "./Insights.module.css";
 
 interface ArticleDetailViewProps {
   article: InsightArticle;
   relatedArticles: readonly InsightArticle[];
+  baseHref?: string;
+  homeHref?: string;
+  propertiesHref?: string;
 }
 
 function renderBlock(block: InsightContentBlock, index: number) {
@@ -76,6 +82,9 @@ function renderBlock(block: InsightContentBlock, index: number) {
 export function ArticleDetailView({
   article,
   relatedArticles,
+  baseHref = "/insights",
+  homeHref = "/",
+  propertiesHref = "/properties",
 }: ArticleDetailViewProps) {
   const category = getInsightCategoryBySlug(article.category);
   const publishedDate = formatInsightDate(article.publishedAt);
@@ -83,8 +92,9 @@ export function ArticleDetailView({
     article.updatedAt && article.updatedAt !== article.publishedAt
       ? formatInsightDate(article.updatedAt)
       : "";
+  const readingTime = estimateReadingTime(article);
   const toc = extractTableOfContents(article);
-  const jsonLd = buildArticleJsonLd(article);
+  const jsonLd = buildArticleJsonLd(article, getMetadataBaseUrl());
 
   return (
     <main id="main-content" className={cn(styles.page, styles.articlePage)}>
@@ -103,7 +113,7 @@ export function ArticleDetailView({
             <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
               <ol className={styles.breadcrumbList}>
                 <li>
-                  <Link href="/" className={styles.breadcrumbLink}>
+                  <Link href={homeHref} className={styles.breadcrumbLink}>
                     Home
                   </Link>
                 </li>
@@ -111,7 +121,7 @@ export function ArticleDetailView({
                   /
                 </li>
                 <li>
-                  <Link href="/insights" className={styles.breadcrumbLink}>
+                  <Link href={baseHref} className={styles.breadcrumbLink}>
                     Insights
                   </Link>
                 </li>
@@ -131,7 +141,7 @@ export function ArticleDetailView({
             <h1 className={styles.articleTitle}>{article.title}</h1>
             <p className={styles.articleSummary}>{article.summary}</p>
 
-            {(publishedDate || updatedDate || article.author) && (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
               <div className={styles.articleMeta}>
                 {article.author && (
                   <span>
@@ -153,8 +163,10 @@ export function ArticleDetailView({
                     <time dateTime={article.updatedAt}>{updatedDate}</time>
                   </span>
                 )}
+                <span>{readingTime} min read</span>
               </div>
-            )}
+              <ShareArticleButton title={article.title} />
+            </div>
           </header>
 
           {article.coverImage && (
@@ -256,7 +268,7 @@ export function ArticleDetailView({
                   >
                     {article.relatedServiceLabel ?? "Contact ARP Enterprises"}
                   </Link>
-                  <Link href="/properties" className={styles.secondaryLink}>
+                  <Link href={propertiesHref} className={styles.secondaryLink}>
                     Explore Properties
                   </Link>
                 </div>
@@ -276,7 +288,7 @@ export function ArticleDetailView({
             <ul className={styles.articleGrid}>
               {relatedArticles.map((item) => (
                 <li key={item.slug} className="flex min-w-0">
-                  <InsightCard article={item} />
+                  <InsightCard article={item} baseHref={baseHref} />
                 </li>
               ))}
             </ul>

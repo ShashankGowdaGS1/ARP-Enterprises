@@ -164,14 +164,23 @@
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
 }
 
 .arp-container-reading {
   width: 100%;
   max-width: var(--container-reading);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+}
+
+/* Keep footer links reachable above the mobile sticky enquiry bar */
+@media (max-width: 1023px) {
+  body:has([data-mobile-sticky-bar]) footer {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
 }
 
 .arp-section {

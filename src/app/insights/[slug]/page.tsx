@@ -7,6 +7,7 @@ import { INSIGHT_ARTICLES } from "@/data/insights";
 import { ARP_BRAND } from "@/lib/brand";
 import {
   findPublishedInsightBySlug,
+  getPublishedInsights,
   getRelatedInsights,
 } from "@/lib/insights";
 import { DEFAULT_OG_IMAGE, getMetadataBaseUrl } from "@/lib/seo";
@@ -94,7 +95,11 @@ async function ArticleContent({
     notFound();
   }
 
-  const relatedArticles = getRelatedInsights(INSIGHT_ARTICLES, article, 3);
+  const relatedArticles = getRelatedInsights(
+    getPublishedInsights(INSIGHT_ARTICLES),
+    article,
+    3,
+  );
   return (
     <ArticleDetailView article={article} relatedArticles={relatedArticles} />
   );

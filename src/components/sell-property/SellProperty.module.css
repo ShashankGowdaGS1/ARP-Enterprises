@@ -55,18 +55,19 @@
   font-weight: var(--weight-semibold);
 }
 
-/* Asymmetrical two-column layout: editorial intro left, practical form right */
-.layout {
+/* Balanced stacked intro + compact process rail above the practical form */
+.topBand {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 56px);
-  align-items: start;
+  gap: clamp(20px, 3vw, 36px);
+  align-items: end;
+  margin-bottom: clamp(24px, 3.2vw, 36px);
 }
 
 @media (min-width: 1024px) {
-  .layout {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(48px, 6vw, 88px);
+  .topBand {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(32px, 4.5vw, 64px);
   }
 }
 
@@ -76,16 +77,10 @@
   align-items: flex-start;
 }
 
-@media (min-width: 1024px) {
-  .intro {
-    padding-top: 8px;
-  }
-}
-
 .heading {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.375rem, 6vw, 4rem);
+  font-size: clamp(2.25rem, 5vw, 3.625rem);
   font-weight: var(--weight-medium);
   line-height: 1.04;
   letter-spacing: -0.022em;
@@ -99,20 +94,18 @@
 }
 
 .lead {
-  margin: 18px 0 0;
-  max-width: 44ch;
+  margin: 14px 0 0;
+  max-width: 48ch;
   font-family: var(--font-body);
-  font-size: clamp(1rem, 1.4vw, 1.09375rem);
-  line-height: 1.65;
+  font-size: clamp(0.96875rem, 1.3vw, 1.0625rem);
+  line-height: 1.6;
   color: var(--color-text-muted);
 }
 
-/* Compact unified three-step process panel */
+/* Compact 4-step process panel anchored beside intro */
 .processWrap {
   width: 100%;
-  max-width: 440px;
-  margin-top: clamp(24px, 3vw, 32px);
-  padding: clamp(20px, 2.5vw, 24px);
+  padding: clamp(18px, 2.4vw, 24px);
   border: 1px solid var(--color-border);
   border-radius: 16px;
   background-color: var(--color-surface-soft);
@@ -121,38 +114,45 @@
 .processLabel {
   margin: 0 0 14px;
   font-family: var(--font-body);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: var(--weight-semibold);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--color-gold-text);
 }
 
 .processList {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px 18px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+@media (min-width: 640px) {
+  .processList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .processItem {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
+  grid-template-columns: 26px minmax(0, 1fr);
   align-items: start;
-  gap: 14px;
+  gap: 10px;
 }
 
 .stepDot {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border: 1px solid var(--color-gold);
   border-radius: 999px;
   font-family: var(--font-body);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: var(--weight-semibold);
   color: var(--color-forest);
   background-color: var(--color-surface);
@@ -162,17 +162,78 @@
 .stepTitle {
   margin: 2px 0 0;
   font-family: var(--font-body);
-  font-size: 0.96875rem;
+  font-size: 0.875rem;
   font-weight: var(--weight-medium);
-  line-height: 1.45;
+  line-height: 1.4;
   color: var(--color-text);
 }
 
+/* Balanced lower layout: full-width practical form + concise seller guidance sidebar */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 3.5vw, 40px);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: clamp(28px, 3.5vw, 44px);
+  }
+}
+
+.guidanceAside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 1024px) {
+  .guidanceAside {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+  }
+}
+
+.guidanceCard {
+  padding: 20px 22px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background-color: var(--color-surface-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guidanceHeading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.15;
+  color: var(--color-forest);
+}
+
+.guidanceList {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
 .privacyNote {
-  margin: clamp(24px, 3vw, 32px) 0 0;
-  max-width: 44ch;
-  padding-left: 14px;
-  border-left: 2px solid var(--color-gold);
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-gold);
+  border-radius: 0 12px 12px 0;
+  background-color: var(--color-surface);
   font-family: var(--font-body);
   font-size: 0.8125rem;
   line-height: 1.55;

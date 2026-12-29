@@ -32,7 +32,6 @@
   width: 100%;
   height: 112%;
   z-index: 0;
-  will-change: transform;
 }
 
 .heroImage {
@@ -192,14 +191,23 @@
 
 .heroCaption {
   position: absolute;
-  right: var(--gutter);
+  right: max(var(--gutter), env(safe-area-inset-right));
+  left: max(var(--gutter), env(safe-area-inset-left));
   bottom: 14px;
   z-index: 2;
   margin: 0;
   font-family: var(--font-body);
   font-size: 0.72rem;
+  line-height: 1.35;
   letter-spacing: 0.02em;
+  text-align: right;
   color: rgb(248 245 235 / 80%);
+}
+
+@media (max-width: 479px) {
+  .heroContent {
+    padding-bottom: 72px;
+  }
 }
 
 /* 2. Image-led asymmetrical capabilities showcase */
@@ -336,7 +344,7 @@
   transition: transform 380ms var(--ease-ui);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .capabilityItem:hover .capabilityImage {
     transform: scale(1.03);
   }
@@ -609,9 +617,5 @@
 
   .capabilityItem:hover .capabilityImage {
     transform: none;
-  }
-
-  .heroBgWrap {
-    will-change: auto;
   }
 }

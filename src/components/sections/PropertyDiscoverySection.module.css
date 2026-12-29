@@ -10,7 +10,8 @@
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
 }
 
 .heading {
@@ -423,7 +424,6 @@
   position: relative;
   width: 100%;
   height: 100%;
-  will-change: transform;
 }
 
 .featuredImage {
@@ -432,9 +432,14 @@
   transition: transform 650ms var(--ease-reveal);
 }
 
-.featuredLink:hover .featuredImage,
 .featuredLink:focus-visible .featuredImage {
   transform: scale(1.035);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .featuredLink:hover .featuredImage {
+    transform: scale(1.035);
+  }
 }
 
 .featuredScrim {
@@ -554,9 +559,14 @@
   transition: transform 550ms var(--ease-reveal);
 }
 
-.categoryRowLink:hover .rowImage,
 .categoryRowLink:focus-visible .rowImage {
   transform: scale(1.05);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .categoryRowLink:hover .rowImage {
+    transform: scale(1.05);
+  }
 }
 
 .rowTitle {
@@ -579,12 +589,18 @@
     transform var(--duration-ui) var(--ease-ui);
 }
 
-.categoryRowLink:hover .rowArrow,
 .categoryRowLink:focus-visible .rowArrow,
-.compactRowLink:hover .rowArrow,
 .compactRowLink:focus-visible .rowArrow {
   color: var(--color-gold-text);
   transform: translate(3px, -3px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .categoryRowLink:hover .rowArrow,
+  .compactRowLink:hover .rowArrow {
+    color: var(--color-gold-text);
+    transform: translate(3px, -3px);
+  }
 }
 
 .caption {
@@ -683,9 +699,5 @@
   .rowImage,
   .rowArrow {
     transition: none;
-  }
-
-  .featuredParallax {
-    will-change: auto;
   }
 }

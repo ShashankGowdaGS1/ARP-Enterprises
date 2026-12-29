@@ -11,6 +11,32 @@ export interface OfficeLocationInfo {
   statusNote: string;
 }
 
+export interface CompanyStat {
+  value: string;
+  label: string;
+}
+
+/**
+ * Approved credibility statistics ONLY.
+ * Keep empty until client formally verifies "20+ years experience" and
+ * "1,000+ satisfied customers" (see docs/phase-2-audit/DATA_CONFLICTS_AND_VERIFICATION_CHECKLIST.md).
+ */
+export const APPROVED_COMPANY_STATS: readonly CompanyStat[] = [];
+
+/**
+ * Operating service coverage across Karnataka (NOT physical offices).
+ */
+export const SERVICE_COVERAGE_REGIONS: readonly string[] = [
+  "Chikkamagaluru",
+  "Mudigere",
+  "Sakleshpur",
+  "Balehonnur",
+  "Hassan",
+  "Coorg",
+  "Madikeri",
+  "Bengaluru",
+];
+
 export const ABOUT_HERO_MEDIA = {
   src: "/images/about/arp-estate-consultation.webp",
   alt: "Illustrative scene of two people in profile reviewing a land development plan overlooking a coffee estate and misty hills in Karnataka",
@@ -72,12 +98,12 @@ export const ABOUT_PRINCIPLES: readonly AboutPrinciple[] = [
 export const ABOUT_OFFICES: readonly OfficeLocationInfo[] = [
   {
     city: "Mudigere",
-    regionLabel: "Karnataka",
-    statusNote: "Verified office address and direct contact details pending publication.",
+    regionLabel: "Head Office · Karnataka",
+    statusNote: "Exact street address pending publication.",
   },
   {
     city: "Bengaluru",
-    regionLabel: "Karnataka",
-    statusNote: "Verified office address and direct contact details pending publication.",
+    regionLabel: "Branch Office · Karnataka",
+    statusNote: "Exact street address pending publication.",
   },
 ] as const;

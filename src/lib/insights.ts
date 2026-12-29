@@ -173,12 +173,47 @@ export function getRelatedInsights(
   current: InsightArticle,
   limit = 3,
 ): InsightArticle[] {
-  return getPublishedInsights(articles)
-    .filter(
-      (article) =>
-        article.slug !== current.slug && article.category === current.category,
-    )
+  const pool = articles.filter((article) => article.slug !== current.slug);
+  if (current.relatedSlugs && current.relatedSlugs.length > 0) {
+    const bySlug = new Map(pool.map((a) => [a.slug, a]));
+    const picked: InsightArticle[] = [];
+    for (const slug of current.relatedSlugs) {
+      const hit = bySlug.get(slug);
+      if (hit) picked.push(hit);
+      if (picked.length >= limit) return picked;
+    }
+    const pickedSlugs = new Set(picked.map((a) => a.slug));
+    for (const item of pool) {
+      if (picked.length >= limit) break;
+      if (!pickedSlugs.has(item.slug) && item.category === current.category) {
+        picked.push(item);
+      }
+    }
+    return picked;
+  }
+
+  return pool
+    .filter((article) => article.category === current.category)
     .slice(0, limit);
+}
+
+export function estimateReadingTime(article: InsightArticle): number {
+  if (
+    typeof article.readingTimeMinutes === "number" &&
+    article.readingTimeMinutes >= 1
+  ) {
+    return Math.round(article.readingTimeMinutes);
+  }
+  const words = article.content
+    .map((block) => {
+      if (block.type === "list") return block.items.join(" ");
+      return block.text;
+    })
+    .join(" ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
 }
 
 export function formatInsightDate(isoDate?: string): string {
@@ -233,10 +268,19 @@ export function extractTableOfContents(
  */
 export function buildArticleJsonLd(
   article: InsightArticle,
+  baseUrl?: string,
 ): Record<string, unknown> | null {
   if (!article.publishedAt || !article.author?.name || !article.title) {
     return null;
   }
+
+  const imageUrl = article.coverImage
+    ? article.coverImage.src.startsWith("http")
+      ? article.coverImage.src
+      : baseUrl
+        ? `${baseUrl}${article.coverImage.src}`
+        : article.coverImage.src
+    : undefined;
 
   return {
     "@context": "https://schema.org",
@@ -246,9 +290,9 @@ export function buildArticleJsonLd(
     datePublished: article.publishedAt,
     ...(article.updatedAt ? { dateModified: article.updatedAt } : {}),
     author: {
-      "@type": "Person",
+      "@type": "Organization",
       name: article.author.name,
     },
-    ...(article.coverImage ? { image: article.coverImage.src } : {}),
+    ...(imageUrl ? { image: imageUrl } : {}),
   };
 }

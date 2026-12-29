@@ -4,13 +4,17 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
+import {
+  cancelScheduledScrollTriggerRefresh,
+  scheduleScrollTriggerRefresh,
+} from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Ensures forward route transitions land instantaneously at scroll top (y = 0)
- * before paint and refreshes ScrollTrigger geometry for the new route — even
- * on mobile Safari and standalone PWAs.
+ * before paint and refreshes ScrollTrigger geometry cleanly after layout and
+ * fonts settle — even on streamed Suspense routes, mobile Safari, and PWAs.
  *
  * Preserves:
  * - Normal browser back/forward scroll restoration (`popstate`).
@@ -30,6 +34,19 @@ export function RouteScrollManager() {
     window.addEventListener("popstate", handlePopState);
     return () => {
       window.removeEventListener("popstate", handlePopState);
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (active) scheduleScrollTriggerRefresh(40);
+      });
+    }
+    return () => {
+      active = false;
+      cancelScheduledScrollTriggerRefresh();
     };
   }, []);
 
@@ -55,12 +72,10 @@ export function RouteScrollManager() {
       root.style.scrollBehavior = inlineBehavior;
     }
 
-    const frame = window.requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
+    scheduleScrollTriggerRefresh(60);
 
     return () => {
-      window.cancelAnimationFrame(frame);
+      cancelScheduledScrollTriggerRefresh();
     };
   }, [pathname]);
 
