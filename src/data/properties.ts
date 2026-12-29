@@ -723,7 +723,15 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "availability": "under-review",
     "published": true,
     "updatedAt": "2026-12-28",
-    "media": [],
+    "media": [
+      {
+        "src": "/images/properties/illustrative/arp-prop-009.webp",
+        "alt": "AI-generated illustration of an open undeveloped highway-frontage land parcel overlooking green Western Ghats ridges along Balehonnur–Sringeri Road — not a photograph of this property.",
+        "width": 1280,
+        "height": 800,
+        "caption": "AI-generated illustration — not a photograph of this property."
+      }
+    ],
     "highlights": [
       "8 acres boundary (7.20 acres recorded)",
       "Highway approach along Balehonnur–Sringeri Road",
@@ -781,7 +789,15 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "availability": "under-review",
     "published": true,
     "updatedAt": "2026-12-28",
-    "media": [],
+    "media": [
+      {
+        "src": "/images/properties/illustrative/arp-prop-011.webp",
+        "alt": "AI-generated illustration of a large mostly flat neglected coffee estate with overgrown bushes and native jungle wood trees beside a tar approach road in Chikkamagaluru — not a photograph of this property.",
+        "width": 1280,
+        "height": 800,
+        "caption": "AI-generated illustration — not a photograph of this property."
+      }
+    ],
     "highlights": [
       "170 acres boundary (155 acres recorded)",
       "Approximately 70% flat land",
@@ -846,7 +862,15 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "availability": "under-review",
     "published": true,
     "updatedAt": "2026-12-28",
-    "media": [],
+    "media": [
+      {
+        "src": "/images/properties/illustrative/arp-prop-012.webp",
+        "alt": "AI-generated illustration of a natural boulder-strewn river and cascading tiered waterfall surrounded by Western Ghats forest near Mudigere — not a photograph of this property.",
+        "width": 1280,
+        "height": 800,
+        "caption": "AI-generated illustration — not a photograph of this property."
+      }
+    ],
     "highlights": [
       "17 acres total area (recorded extent pending)",
       "Natural waterfall and river access",
@@ -908,7 +932,15 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "availability": "under-review",
     "published": true,
     "updatedAt": "2026-12-28",
-    "media": [],
+    "media": [
+      {
+        "src": "/images/properties/illustrative/arp-prop-013.webp",
+        "alt": "AI-generated illustration of an aerial view of a vast multi-crop heritage estate with irrigation tanks, river edge, and tiled estate buildings — not a photograph of this property.",
+        "width": 1280,
+        "height": 800,
+        "caption": "AI-generated illustration — not a photograph of this property."
+      }
+    ],
     "highlights": [
       "854.00 acres recorded / 862.03 acres total possession (conflicts flagged)",
       "Seetha River frontage along two divisions plus 3 irrigation tanks",
@@ -968,7 +1000,15 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "availability": "under-review",
     "published": true,
     "updatedAt": "2026-12-28",
-    "media": [],
+    "media": [
+      {
+        "src": "/images/properties/illustrative/arp-prop-014.webp",
+        "alt": "AI-generated illustration of a red-earth internal road curving through coffee bushes and pepper vines toward a hill viewpoint near Sakleshpur — not a photograph of this property.",
+        "width": 1280,
+        "height": 800,
+        "caption": "AI-generated illustration — not a photograph of this property."
+      }
+    ],
     "highlights": [
       "55 acres total (48 acres recorded)",
       "Direct road approach and nature viewpoint",
@@ -1174,7 +1214,15 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "availability": "under-review",
     "published": true,
     "updatedAt": "2026-12-28",
-    "media": [],
+    "media": [
+      {
+        "src": "/images/properties/illustrative/arp-prop-016.webp",
+        "alt": "AI-generated illustration of an expansive coffee estate surrounded by dense evergreen forest ridges with a natural earthen pond and stream — not a photograph of this property.",
+        "width": 1280,
+        "height": 800,
+        "caption": "AI-generated illustration — not a photograph of this property."
+      }
+    ],
     "highlights": [
       "1,000 acres boundary (657 acres recorded)",
       "Natural forest surroundings, streams, and water ponds",
@@ -1242,7 +1290,15 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "availability": "under-review",
     "published": true,
     "updatedAt": "2026-12-28",
-    "media": [],
+    "media": [
+      {
+        "src": "/images/properties/illustrative/arp-prop-017.webp",
+        "alt": "AI-generated illustration of an undeveloped grassy hilltop viewpoint parcel overlooking layered valleys near Sakleshpur — not a photograph of this property.",
+        "width": 1280,
+        "height": 800,
+        "caption": "AI-generated illustration — not a photograph of this property."
+      }
+    ],
     "highlights": [
       "4 acres boundary (2.32 acres recorded)",
       "Nature viewpoint in Sakleshpur region",
@@ -1306,7 +1362,15 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "availability": "under-review",
     "published": true,
     "updatedAt": "2026-12-28",
-    "media": [],
+    "media": [
+      {
+        "src": "/images/properties/illustrative/arp-prop-018.webp",
+        "alt": "AI-generated illustration of a modest hillside boutique resort with stone-decked swimming pool and tiled cottages inside a coffee estate — not a photograph of this property.",
+        "width": 1280,
+        "height": 800,
+        "caption": "AI-generated illustration — not a photograph of this property."
+      }
+    ],
     "highlights": [
       "20 acres total (16 acres recorded, 2 acres resort conversion stated)",
       "Developed resort with swimming pool and coffee estate setting",

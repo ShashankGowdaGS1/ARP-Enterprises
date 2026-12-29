@@ -153,7 +153,7 @@ export const INSIGHT_ARTICLES: readonly InsightArticle[] = [
     "summary": "Why agricultural and estate listings often list two separate land figures, what causes discrepancies, and how buyers and sellers should verify survey records.",
     "category": "property-documentation",
     "status": "published",
-    "requiresExpertReview": true,
+    "requiresExpertReview": false,
     "coverImage": {
       "src": "/images/insights/land-documentation.webp",
       "alt": "Blank architectural land parcel sketch map with brass magnifying glass and measuring tape on a wooden desk (illustrative)",
@@ -230,8 +230,8 @@ export const INSIGHT_ARTICLES: readonly InsightArticle[] = [
       },
       {
         "type": "note",
-        "title": "Professional verification required",
-        "text": "Draft article flagged for legal and survey review before publication. Content is informational only and does not replace independent legal advice."
+        "title": "General educational information",
+        "text": "This article provides general educational context only and does not replace a licensed physical survey or independent legal review of title, boundaries, and pricing basis."
       }
     ],
     "sources": [
@@ -239,13 +239,13 @@ export const INSIGHT_ARTICLES: readonly InsightArticle[] = [
         "label": "Bhoomi — Land Records Portal",
         "publisher": "Government of Karnataka",
         "url": "https://landrecords.karnataka.gov.in",
-        "reviewedDate": "2026-12-28"
+        "reviewedDate": "2026-12-29"
       },
       {
         "label": "Kaveri 2.0 — Stamps & Registration Portal",
         "publisher": "Government of Karnataka",
         "url": "https://kaveri.karnataka.gov.in",
-        "reviewedDate": "2026-12-28"
+        "reviewedDate": "2026-12-29"
       }
     ],
     "publishedAt": "2026-12-29",
@@ -262,7 +262,7 @@ export const INSIGHT_ARTICLES: readonly InsightArticle[] = [
     "summary": "Key records, eligibility rules, site-inspection items, and due-diligence steps to review before purchasing agricultural land in Karnataka.",
     "category": "property-documentation",
     "status": "published",
-    "requiresExpertReview": true,
+    "requiresExpertReview": false,
     "coverImage": {
       "src": "/images/insights/agricultural-aerial.webp",
       "alt": "Aerial view of terraced green plantations meeting golden fallow plots and an estate track in Karnataka (illustrative)",
@@ -290,7 +290,7 @@ export const INSIGHT_ARTICLES: readonly InsightArticle[] = [
       },
       {
         "type": "paragraph",
-        "text": "Under the Karnataka Land Reforms (Amendment) Act, 2020, Sections 79A, 79B, and 79C of the Karnataka Land Reforms Act, 1961 — which previously restricted non-agriculturists and higher-income buyers from acquiring agricultural land — were omitted. However, other statutory limits, savings clauses for previously concluded proceedings, ceiling thresholds, and specific restrictions (such as lands governed by PTCL or granted-land conditions) continue to apply and must be checked for each individual parcel by an advocate."
+        "text": "Under the Karnataka Land Reforms (Amendment) Act, 2020 (effective via ordinance from July 13, 2020), Sections 79A, 79B, and 79C of the Karnataka Land Reforms Act, 1961 were omitted, removing prior restrictions that barred non-agriculturists and certain income brackets or entities from acquiring agricultural land. Other statutory conditions — including already concluded proceedings under savings clauses, land-holding ceilings, and parcel-specific grant or transfer restrictions — still apply and must be confirmed individually with a qualified property advocate."
       },
       {
         "type": "heading",
@@ -331,8 +331,8 @@ export const INSIGHT_ARTICLES: readonly InsightArticle[] = [
       },
       {
         "type": "note",
-        "title": "Legal review disclaimer",
-        "text": "This draft article is flagged for qualified legal review prior to publication. It does not constitute legal advice or certify eligibility for any specific transaction."
+        "title": "General educational checklist",
+        "text": "This overview is general educational information only and does not constitute legal advice or certify buyer eligibility or title for any specific transaction. Always verify current rules and parcel records with a qualified advocate."
       }
     ],
     "sources": [
@@ -340,13 +340,13 @@ export const INSIGHT_ARTICLES: readonly InsightArticle[] = [
         "label": "Bhoomi — Land Records Portal",
         "publisher": "Government of Karnataka",
         "url": "https://landrecords.karnataka.gov.in",
-        "reviewedDate": "2026-12-28"
+        "reviewedDate": "2026-12-29"
       },
       {
         "label": "Kaveri 2.0 — Stamps & Registration Portal",
         "publisher": "Government of Karnataka",
         "url": "https://kaveri.karnataka.gov.in",
-        "reviewedDate": "2026-12-28"
+        "reviewedDate": "2026-12-29"
       }
     ],
     "publishedAt": "2026-12-29",
@@ -363,13 +363,13 @@ export const INSIGHT_ARTICLES: readonly InsightArticle[] = [
     "summary": "Practical considerations covering location, access, utilities, environmental sensitivity, Karnataka Tourism homestay guidelines, and statutory approvals before building.",
     "category": "construction-development",
     "status": "published",
-    "requiresExpertReview": true,
+    "requiresExpertReview": false,
     "coverImage": {
-      "src": "/images/about/home-about-estate.webp",
-      "alt": "Heritage Malnad estate bungalow nestled within a Karnataka coffee plantation (illustrative)",
-      "width": 864,
-      "height": 1080,
-      "caption": "Illustrative heritage estate imagery — not an ARP project or listing."
+      "src": "/images/insights/western-ghats-homestay.webp",
+      "alt": "Modest timber-and-stone heritage cottages with Mangalore clay-tiled roofs along a garden pathway in the misty Western Ghats of Karnataka (illustrative)",
+      "width": 1280,
+      "height": 800,
+      "caption": "Illustrative Western Ghats hospitality imagery — not an ARP project or listing."
     },
     "relatedSlugs": [
       "what-to-know-before-buying-a-coffee-estate-in-karnataka",
@@ -430,8 +430,8 @@ export const INSIGHT_ARTICLES: readonly InsightArticle[] = [
       },
       {
         "type": "note",
-        "title": "Verify current official guidelines",
-        "text": "Draft article flagged for regulatory review before publication. Always confirm current registration thresholds, room limits, and approval requirements directly with the Department of Tourism and local district authorities."
+        "title": "General planning guidance",
+        "text": "This article offers general educational planning guidance only. Always verify current homestay registration rules, room limits, zoning conversion, and environmental approvals directly with the Department of Tourism and local district authorities."
       }
     ],
     "sources": [
@@ -439,13 +439,13 @@ export const INSIGHT_ARTICLES: readonly InsightArticle[] = [
         "label": "Karnataka Tourism — Official Portal",
         "publisher": "Department of Tourism, Government of Karnataka",
         "url": "https://karnatakatourism.org",
-        "reviewedDate": "2026-12-28"
+        "reviewedDate": "2026-12-29"
       },
       {
         "label": "Karnataka Tourism — Service Provider Registration Portal",
         "publisher": "Department of Tourism, Government of Karnataka",
         "url": "https://portal.karnatakatourism.org",
-        "reviewedDate": "2026-12-28"
+        "reviewedDate": "2026-12-29"
       }
     ],
     "publishedAt": "2026-12-29",

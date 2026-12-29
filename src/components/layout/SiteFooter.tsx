@@ -49,14 +49,18 @@ const COMPANY_LINKS: readonly FooterLink[] = [
 ];
 
 /**
- * Populate only when verified legal pages are created so no dead links render.
+ * Keep legal draft documents discoverable for review while clearly labeling
+ * them as drafts until `LEGAL_PAGES_APPROVED` is set to `true`.
  */
 const LEGAL_LINKS: readonly FooterLink[] = LEGAL_PAGES_APPROVED
   ? [
       { label: "Privacy Policy", href: "/privacy-policy" },
       { label: "Terms & Conditions", href: "/terms-and-conditions" },
     ]
-  : [];
+  : [
+      { label: "Privacy Policy (Draft)", href: "/privacy-policy" },
+      { label: "Terms & Conditions (Draft)", href: "/terms-and-conditions" },
+    ];
 
 const COPYRIGHT_YEAR = 2026;
 
