@@ -203,9 +203,10 @@ export default function ContactPage({
               <div className={styles.leftMetaGroup}>
                 <span className={styles.leftMetaLabel}>How We Respond</span>
                 <p className={styles.leftMetaNote}>
-                  Share your property requirement, preferred location, or
-                  project scope. Direct phone, email, WhatsApp, and business
-                  hours will be published here once approved.
+                  Call or message us on WhatsApp during business hours (8:00 AM
+                  to 10:00 PM IST, 365 days a year) to discuss your requirement,
+                  preferred location, or project scope. Direct email is pending
+                  approval.
                 </p>
               </div>
 

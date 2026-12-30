@@ -33,7 +33,7 @@ export const CONSTRUCTION_CAPABILITIES: readonly ConstructionCapability[] = [
   {
     id: "residential",
     title: "Residential",
-    description: "Homes, villas and farmhouses.",
+    description: "Residential houses, villas and farmhouses.",
     wide: true,
     image: {
       src: "/images/properties/residential-hospitality.webp",
@@ -91,7 +91,7 @@ export const CONSTRUCTION_STAGES: readonly ConstructionStage[] = [
     step: "02",
     title: "Planning and development coordination",
     description:
-      "Coordinate layouts, technical inputs, approvals workflow and execution scope with relevant professionals.",
+      "Coordinate layouts, technical inputs, approvals workflow and execution scope with relevant contractors, engineers and professionals.",
   },
   {
     id: "execution",

@@ -318,6 +318,26 @@ export function buildSiteIdentityJsonLd(): Record<string, unknown> {
     logo: `${base}${ARP_LOGO.src}`,
     ...(ARP_CONTACT.phone ? { telephone: ARP_CONTACT.phone } : {}),
     ...(ARP_CONTACT.email ? { email: ARP_CONTACT.email } : {}),
+    ...(ARP_CONTACT.businessHours
+      ? {
+          openingHoursSpecification: [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday",
+              ],
+              opens: "08:00",
+              closes: "22:00",
+            },
+          ],
+        }
+      : {}),
     ...(verifiedAddresses.length > 0 ? { address: verifiedAddresses } : {}),
   };
 

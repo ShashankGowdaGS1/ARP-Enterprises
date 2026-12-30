@@ -54,7 +54,7 @@ export const ABOUT_STORY_MEDIA = {
 
 export const ABOUT_STORY_PARAGRAPHS: readonly string[] = [
   "We work with property buyers, sellers, landowners and estate owners who value practical, grounded support across every stage of ownership.",
-  "Rather than treating a transaction as an isolated step, our team focuses on understanding each customer's goals, coordinating requirements clearly and supporting longer-term property needs across Karnataka.",
+  "Our mission is to help customers buy, verify, develop, construct and manage property across Karnataka with clear communication and thoughtful coordination.",
 ] as const;
 
 /**
@@ -92,18 +92,18 @@ export const ABOUT_PRINCIPLES: readonly AboutPrinciple[] = [
 ] as const;
 
 /**
- * Approved regional presence cities only.
- * Do not invent street addresses, phone numbers, or map coordinates.
+ * Approved office locations and street-level descriptions only.
+ * Do not invent PIN codes, door numbers, or map coordinates.
  */
 export const ABOUT_OFFICES: readonly OfficeLocationInfo[] = [
   {
     city: "Mudigere",
     regionLabel: "Head Office · Karnataka",
-    statusNote: "Exact street address pending publication.",
+    statusNote: "PB Road, Near BJP Office, Mudigere, Karnataka, India.",
   },
   {
     city: "Bengaluru",
     regionLabel: "Branch Office · Karnataka",
-    statusNote: "Exact street address pending publication.",
+    statusNote: "JP Nagar 9th Phase, Bengaluru, Karnataka, India.",
   },
 ] as const;

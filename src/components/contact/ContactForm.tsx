@@ -157,8 +157,9 @@ export function ContactForm({
           <p id={availabilityId} className={styles.availabilityNotice} role="status">
             <span className={styles.availabilityDot} aria-hidden="true" />
             <span>
-              Online submission is currently unavailable until enquiry delivery
-              is configured.
+              Online form submission is temporarily unavailable while email
+              delivery is being configured. Please reach us directly via Call or
+              WhatsApp below.
             </span>
           </p>
         )}
@@ -503,14 +504,24 @@ export function ContactForm({
                 );
                 if (!waUrl) return null;
                 return (
-                  <a
-                    href={waUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.inlineLink}
-                  >
-                    Continue on WhatsApp
-                  </a>
+                  <>
+                    {ARP_CONTACT.phoneHref && ARP_CONTACT.phone && (
+                      <a
+                        href={ARP_CONTACT.phoneHref}
+                        className={styles.inlineLink}
+                      >
+                        Call {ARP_CONTACT.phone}
+                      </a>
+                    )}
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.inlineLink}
+                    >
+                      Continue on WhatsApp
+                    </a>
+                  </>
                 );
               })()}
           </div>

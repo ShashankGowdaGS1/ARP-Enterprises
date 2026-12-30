@@ -149,14 +149,30 @@ export function SellPropertyForm({ submissionEnabled }: SellPropertyFormProps) {
     <div className={styles.formPanel}>
       {!submissionEnabled && (
         <div className={styles.statusNotice} role="note">
-          <strong>Online submission unavailable:</strong> Enquiry delivery is
-          not yet connected on this site. The submit button is disabled until
-          delivery is configured; no details are sent or saved. Check back once
-          direct contact channels are published on{" "}
-          <Link href="/contact" className={styles.inlineLink}>
-            Contact Us
-          </Link>
-          .
+          <strong>Online form submission unavailable:</strong> Email delivery is
+          not yet connected on this site, so the submit button is disabled and
+          no form details are sent or saved. Please reach ARP directly using{" "}
+          {ARP_CONTACT.phoneHref && ARP_CONTACT.phone ? (
+            <a href={ARP_CONTACT.phoneHref} className={styles.inlineLink}>
+              Call {ARP_CONTACT.phone}
+            </a>
+          ) : (
+            "Call"
+          )}{" "}
+          or{" "}
+          {ARP_CONTACT.whatsappHref ? (
+            <a
+              href={ARP_CONTACT.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.inlineLink}
+            >
+              WhatsApp
+            </a>
+          ) : (
+            "WhatsApp"
+          )}{" "}
+          ({ARP_CONTACT.businessHours}).
         </div>
       )}
 
@@ -541,14 +557,24 @@ export function SellPropertyForm({ submissionEnabled }: SellPropertyFormProps) {
                 );
                 if (!waUrl) return null;
                 return (
-                  <a
-                    href={waUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.inlineLink}
-                  >
-                    Continue on WhatsApp
-                  </a>
+                  <>
+                    {ARP_CONTACT.phoneHref && ARP_CONTACT.phone && (
+                      <a
+                        href={ARP_CONTACT.phoneHref}
+                        className={styles.inlineLink}
+                      >
+                        Call {ARP_CONTACT.phone}
+                      </a>
+                    )}
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.inlineLink}
+                    >
+                      Continue on WhatsApp
+                    </a>
+                  </>
                 );
               })()}
           </div>

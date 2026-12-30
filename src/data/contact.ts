@@ -24,22 +24,37 @@ export interface ContactChannelAvailability {
 }
 
 /**
- * Approved, verified contact information only.
- * Leave optional contact fields undefined until verified details are provided.
- * Do not invent phone numbers, email addresses, WhatsApp numbers, or street addresses.
- * Do NOT promote draft contact details from `company-profile.ts` until approved.
+ * Approved, verified public contact information only.
+ *
+ * Explicitly approved for public display:
+ * - Mobile / Call: +91 78999 98079
+ * - WhatsApp: +91 78999 98079
+ * - Business contact hours: 8:00 AM to 10:00 PM IST (365 days a year)
+ * - Mudigere Head Office: PB Road, Near BJP Office, Mudigere, Karnataka, India.
+ * - Bengaluru Branch Office: JP Nagar 9th Phase, Bengaluru, Karnataka, India.
+ *
+ * Still pending approval (MUST stay undefined — do NOT expose):
+ * - Email address (pending approval)
+ * - PIN codes, door numbers, and precise map coordinates
  */
 export const ARP_CONTACT: VerifiedContactInfo = {
+  phone: "+91 78999 98079",
+  phoneHref: "tel:+917899998079",
+  whatsapp: "+91 78999 98079",
+  whatsappHref: "https://wa.me/917899998079",
+  businessHours: "8:00 AM to 10:00 PM IST (365 days a year)",
   offices: [
     {
       city: "Mudigere",
       state: "Karnataka",
-      statusNote: "Verified office address pending publication.",
+      address: "PB Road, Near BJP Office, Mudigere, Karnataka, India.",
+      statusNote: "Head Office · PB Road, Near BJP Office",
     },
     {
       city: "Bengaluru",
       state: "Karnataka",
-      statusNote: "Verified office address pending publication.",
+      address: "JP Nagar 9th Phase, Bengaluru, Karnataka, India.",
+      statusNote: "Branch Office · JP Nagar 9th Phase",
     },
   ],
 };

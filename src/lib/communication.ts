@@ -112,6 +112,11 @@ export function buildPropertyWhatsAppMessage({
       "",
       "Please share available slots. I understand site visits are subject to confirmation.",
     );
+  } else {
+    lines.push(
+      "",
+      "Please share more details or let me know how to arrange a site visit.",
+    );
   }
   return lines.join("\n");
 }

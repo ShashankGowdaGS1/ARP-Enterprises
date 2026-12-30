@@ -173,6 +173,9 @@ export function SiteFooter() {
                   WhatsApp: {ARP_CONTACT.whatsapp}
                 </a>
               )}
+              {ARP_CONTACT.businessHours && (
+                <span>8:00 AM – 10:00 PM IST · Daily</span>
+              )}
             </div>
           </div>
         </div>

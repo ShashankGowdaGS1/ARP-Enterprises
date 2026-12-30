@@ -36,7 +36,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
       "Site inspection",
       "Road access and terrain assessment",
       "Water availability and boundaries",
-      "Existing plantation and infrastructure assessment",
+      "Existing plantation, infrastructure and development potential assessment",
     ],
     detailsSummary: "What an inspection review covers",
     detailsContent:
@@ -60,8 +60,9 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
     summary:
       "Structured coordination for property records, agreements, registration workflows and orderly handover between parties.",
     capabilities: [
-      "Property record and documentation coordination",
-      "Sale agreement and registration assistance",
+      "Ownership, title, EC and revenue record coordination",
+      "Legal opinion and approval documentation coordination",
+      "Sale agreement, sale deed and registration assistance",
       "Transaction and handover support",
     ],
     note: "Assistance is coordination-focused and does not constitute independent legal certification or guaranteed legal clearance.",
