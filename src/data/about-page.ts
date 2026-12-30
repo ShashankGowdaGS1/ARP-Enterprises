@@ -32,7 +32,7 @@ export const SERVICE_COVERAGE_REGIONS: readonly string[] = [
   "Sakleshpur",
   "Balehonnur",
   "Hassan",
-  "Coorg",
+  "Coorg (Kodagu)",
   "Madikeri",
   "Bengaluru",
 ];

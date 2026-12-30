@@ -3,16 +3,17 @@ import {
   LegalDocumentLayout,
   type LegalSection,
 } from "@/components/legal/LegalDocumentLayout";
+import { LEGAL_PAGES_APPROVED } from "@/data/legal";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy (Draft)",
+export const metadata: Metadata = buildPageMetadata({
+  title: LEGAL_PAGES_APPROVED ? "Privacy Policy" : "Privacy Policy (Draft)",
   description:
     "Draft privacy policy describing how the ARP Enterprises website handles enquiries, external communications, browser storage, and PWA caching.",
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+  path: "/privacy-policy",
+  allowIndex: LEGAL_PAGES_APPROVED,
+  follow: LEGAL_PAGES_APPROVED,
+});
 
 const PRIVACY_SECTIONS: readonly LegalSection[] = [
   {

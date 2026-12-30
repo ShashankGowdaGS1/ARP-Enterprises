@@ -268,9 +268,25 @@ export function ArticleDetailView({
                   >
                     {article.relatedServiceLabel ?? "Contact ARP Enterprises"}
                   </Link>
-                  <Link href={propertiesHref} className={styles.secondaryLink}>
-                    Explore Properties
-                  </Link>
+                  {article.category === "construction-development" ? (
+                    <Link
+                      href="/properties/category/residential-hospitality"
+                      className={styles.secondaryLink}
+                    >
+                      Homes &amp; Resorts
+                    </Link>
+                  ) : article.category === "property-documentation" ? (
+                    <Link
+                      href="/properties/category/estates-agricultural"
+                      className={styles.secondaryLink}
+                    >
+                      Estates &amp; Farmland
+                    </Link>
+                  ) : (
+                    <Link href={propertiesHref} className={styles.secondaryLink}>
+                      Explore Properties
+                    </Link>
+                  )}
                 </div>
               </section>
             </div>

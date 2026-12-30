@@ -142,20 +142,9 @@ export function PropertyGallery({
     );
   }, []);
 
-  // Preload ONLY adjacent slides (prev & next), never the entire gallery
-  useEffect(() => {
-    if (total <= 1 || typeof window === "undefined") return;
-    const prevIdx = (safeDisplayedIndex - 1 + total) % total;
-    const nextIdx = (safeDisplayedIndex + 1) % total;
-    const preloadUrls = new Set<string>();
-    if (media[prevIdx]?.src) preloadUrls.add(media[prevIdx].src);
-    if (media[nextIdx]?.src) preloadUrls.add(media[nextIdx].src);
-
-    preloadUrls.forEach((src) => {
-      const preloader = new window.Image();
-      preloader.src = src;
-    });
-  }, [safeDisplayedIndex, total, media]);
+  // Removed raw `window.Image()` preload because it bypassed `/_next/image`
+  // AVIF/WebP optimization and downloaded unoptimized duplicates unused by `<Image>`.
+  // The double-buffered `galleryLayerIncoming` already decodes before crossfading.
 
   useEffect(() => {
     return () => {

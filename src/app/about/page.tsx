@@ -16,12 +16,16 @@ import {
   SERVICE_COVERAGE_REGIONS,
 } from "@/data/about-page";
 import { cn } from "@/lib/cn";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import {
+  buildAboutPageJsonLd,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About ARP Enterprises",
   description:
-    "Learn about ARP Enterprises — real estate, land development, construction, and property management across Karnataka, with presence in Mudigere and Bengaluru.",
+    "ARP Enterprises supports buyers, sellers, and landowners with coffee estates, agricultural land, development, construction, and property management across Chikkamagaluru, Mudigere, Sakleshpur, and Bengaluru.",
   path: "/about",
 });
 
@@ -53,6 +57,7 @@ export default function AboutPage() {
           { name: "About Us", path: "/about" },
         ])}
       />
+      <JsonLd data={buildAboutPageJsonLd()} />
       <section
         aria-labelledby="about-hero-heading"
         className={styles.heroSection}

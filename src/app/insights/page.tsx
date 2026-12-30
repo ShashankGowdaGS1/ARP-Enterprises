@@ -7,16 +7,28 @@ import { parseInsightQuery, type RawInsightParams } from "@/lib/insights";
 import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
+  hasActiveQueryParams,
   hasPublishedInsights,
 } from "@/lib/seo";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Property Blog",
-  description:
-    "Practical information for buying, selling, developing, and managing property across Karnataka.",
-  path: "/insights",
-  allowIndex: hasPublishedInsights(),
-});
+const INSIGHT_FILTER_KEYS = ["q", "category", "page"] as const;
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<RawInsightParams>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const isFiltered = hasActiveQueryParams(params, INSIGHT_FILTER_KEYS);
+
+  return buildPageMetadata({
+    title: "Property Blog — Coffee Estates & Land Guides",
+    description:
+      "Practical guides on buying a coffee estate in Karnataka, boundary vs recorded land area, agricultural land checklists, homestay planning, and preparing property for sale.",
+    path: "/insights",
+    allowIndex: hasPublishedInsights() && !isFiltered,
+  });
+}
 
 function InsightsLoadingFallback() {
   return (

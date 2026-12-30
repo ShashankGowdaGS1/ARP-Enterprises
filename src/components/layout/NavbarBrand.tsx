@@ -16,7 +16,7 @@ export function NavbarBrand() {
         width={ARP_LOGO.width}
         height={ARP_LOGO.height}
         sizes="80px"
-        preload
+        loading="eager"
         className={styles.brandLogo}
       />
     </Link>

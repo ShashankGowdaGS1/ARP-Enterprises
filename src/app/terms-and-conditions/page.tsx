@@ -3,16 +3,19 @@ import {
   LegalDocumentLayout,
   type LegalSection,
 } from "@/components/legal/LegalDocumentLayout";
+import { LEGAL_PAGES_APPROVED } from "@/data/legal";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions (Draft)",
+export const metadata: Metadata = buildPageMetadata({
+  title: LEGAL_PAGES_APPROVED
+    ? "Terms & Conditions"
+    : "Terms & Conditions (Draft)",
   description:
     "Draft terms and conditions and property information disclaimer for the ARP Enterprises website.",
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+  path: "/terms-and-conditions",
+  allowIndex: LEGAL_PAGES_APPROVED,
+  follow: LEGAL_PAGES_APPROVED,
+});
 
 const TERMS_SECTIONS: readonly LegalSection[] = [
   {

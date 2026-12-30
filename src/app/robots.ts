@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getSiteUrl, isIndexableDeployment } from "@/lib/seo";
+import { getMetadataBaseUrl, isIndexableDeployment } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
   if (!isIndexableDeployment()) {
@@ -33,7 +33,7 @@ export default function robots(): MetadataRoute.Robots {
     };
   }
 
-  const siteUrl = getSiteUrl();
+  const siteUrl = getMetadataBaseUrl();
 
   return {
     rules: {
@@ -49,6 +49,6 @@ export default function robots(): MetadataRoute.Robots {
         "/dev-preview/",
       ],
     },
-    ...(siteUrl ? { sitemap: `${siteUrl}/sitemap.xml` } : {}),
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

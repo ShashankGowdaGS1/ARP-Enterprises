@@ -6,14 +6,14 @@ import { PROPERTY_INVENTORY } from "@/data/properties";
 import { getFeaturedProperties } from "@/lib/properties";
 import {
   buildPageMetadata,
-  DEFAULT_SOCIAL_DESCRIPTION,
   DEFAULT_SOCIAL_TITLE,
 } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: DEFAULT_SOCIAL_TITLE,
   absoluteTitle: true,
-  description: DEFAULT_SOCIAL_DESCRIPTION,
+  description:
+    "Discover coffee estates, tea estates, agricultural land, homestays, resorts, commercial properties, and development land across Karnataka with ARP Properties.",
   path: "/",
 });
 

@@ -1,4 +1,9 @@
 import {
+  expandLocationAliases,
+  expandSearchToken,
+  SEARCH_STOP_WORDS,
+} from "@/data/locations";
+import {
   getCategoryBySlug,
   getLocationLabel,
   getPropertyTypeLabel,
@@ -533,11 +538,19 @@ export function queryProperties(
     }
 
     if (state.location) {
-      const target = state.location.toLowerCase();
-      const locMatches =
-        record.locality.toLowerCase().includes(target) ||
-        record.region.toLowerCase().includes(target) ||
-        (record.permittedLocationLabel?.toLowerCase().includes(target) ?? false);
+      const targetTerms = expandLocationAliases(state.location);
+      const locationHaystack = [
+        record.locality,
+        record.region,
+        record.permittedLocationLabel ?? "",
+        record.locationDetails?.district ?? "",
+        ...(record.locationDetails?.nearbyTowns ?? []),
+      ]
+        .join(" ")
+        .toLowerCase();
+      const locMatches = targetTerms.some((term) =>
+        locationHaystack.includes(term),
+      );
       if (!locMatches) return false;
     }
 
@@ -551,6 +564,8 @@ export function queryProperties(
           record.locality,
           record.region,
           record.permittedLocationLabel ?? "",
+          record.locationDetails?.district ?? "",
+          ...(record.locationDetails?.nearbyTowns ?? []),
           record.propertyType,
           getPropertyTypeLabel(record.propertyType) ?? "",
           getCategoryBySlug(record.category)?.label ?? "",
@@ -558,11 +573,28 @@ export function queryProperties(
             (cat) => getCategoryBySlug(cat)?.label ?? cat,
           ),
           ...(record.attributes ?? []),
+          record.siteDetails?.cropsOrInfrastructure ?? "",
+          record.siteDetails?.roadAccess ?? "",
+          record.siteDetails?.water ?? "",
+          record.siteDetails?.buildings ?? "",
         ]
           .join(" ")
           .toLowerCase();
 
-        if (!haystack.includes(normalizedQuery)) return false;
+        if (!haystack.includes(normalizedQuery)) {
+          const tokens = normalizedQuery
+            .split(/[\s,–—-]+/)
+            .map((t) => t.trim())
+            .filter((t) => t.length > 0 && !SEARCH_STOP_WORDS.has(t));
+
+          if (tokens.length === 0) return false;
+
+          const allTokensMatch = tokens.every((token) => {
+            const variants = expandSearchToken(token);
+            return variants.some((variant) => haystack.includes(variant));
+          });
+          if (!allTokensMatch) return false;
+        }
       }
     }
 

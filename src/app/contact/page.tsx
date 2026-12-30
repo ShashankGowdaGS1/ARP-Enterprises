@@ -19,7 +19,11 @@ import {
 } from "@/lib/communication";
 import { isEnquiryDeliveryConfigured } from "@/lib/enquiry-config";
 import { parseContactEnquiryParams } from "@/lib/enquiries";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildContactPageJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact ARP Enterprises",
@@ -82,6 +86,7 @@ export default function ContactPage({
           { name: "Contact Us", path: "/contact" },
         ])}
       />
+      <JsonLd data={buildContactPageJsonLd()} />
       <div className={styles.split}>
         <section
           data-surface="forest"

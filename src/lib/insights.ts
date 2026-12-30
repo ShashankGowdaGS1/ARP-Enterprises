@@ -264,7 +264,7 @@ export function extractTableOfContents(
 }
 
 /**
- * Emits schema.org Article JSON-LD strictly when required factual fields exist.
+ * Emits schema.org BlogPosting JSON-LD strictly when required factual fields exist.
  */
 export function buildArticleJsonLd(
   article: InsightArticle,
@@ -274,25 +274,36 @@ export function buildArticleJsonLd(
     return null;
   }
 
+  const normalizedBase = baseUrl?.replace(/\/$/, "");
+  const pageUrl = normalizedBase
+    ? `${normalizedBase}/insights/${article.slug}`
+    : undefined;
   const imageUrl = article.coverImage
     ? article.coverImage.src.startsWith("http")
       ? article.coverImage.src
-      : baseUrl
-        ? `${baseUrl}${article.coverImage.src}`
+      : normalizedBase
+        ? `${normalizedBase}${article.coverImage.src}`
         : article.coverImage.src
     : undefined;
+  const category = getInsightCategoryBySlug(article.category);
 
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: article.title,
     description: article.summary,
     datePublished: article.publishedAt,
     ...(article.updatedAt ? { dateModified: article.updatedAt } : {}),
+    inLanguage: "en-IN",
+    ...(category ? { articleSection: category.label } : {}),
+    ...(pageUrl ? { url: pageUrl, mainEntityOfPage: pageUrl } : {}),
     author: {
       "@type": "Organization",
       name: article.author.name,
     },
+    ...(normalizedBase
+      ? { publisher: { "@id": `${normalizedBase}/#organization` } }
+      : {}),
     ...(imageUrl ? { image: imageUrl } : {}),
   };
 }

@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { ArticleDetailView } from "@/components/insights/ArticleDetailView";
-import styles from "@/components/insights/Insights.module.css";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { INSIGHT_ARTICLES } from "@/data/insights";
-import { ARP_BRAND } from "@/lib/brand";
 import {
   findPublishedInsightBySlug,
   getPublishedInsights,
   getRelatedInsights,
 } from "@/lib/insights";
-import { DEFAULT_OG_IMAGE, getMetadataBaseUrl } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
+}
+
+export function generateStaticParams() {
+  return getPublishedInsights(INSIGHT_ARTICLES).map((article) => ({
+    slug: article.slug,
+  }));
 }
 
 export async function generateMetadata({
@@ -29,65 +33,28 @@ export async function generateMetadata({
     };
   }
 
-  const metadataBaseUrl = getMetadataBaseUrl();
-  const ogImages = article.coverImage
-    ? [
-        {
+  return buildPageMetadata({
+    title: article.title,
+    description: article.summary,
+    path: `/insights/${article.slug}`,
+    type: "article",
+    publishedTime: article.publishedAt,
+    modifiedTime: article.updatedAt,
+    authors: article.author?.name ? [article.author.name] : undefined,
+    image: article.coverImage
+      ? {
           url: article.coverImage.src,
           width: article.coverImage.width,
           height: article.coverImage.height,
           alt: article.coverImage.alt,
-        },
-      ]
-    : [DEFAULT_OG_IMAGE];
-
-  return {
-    title: article.title,
-    description: article.summary,
-    alternates: {
-      canonical: `/insights/${article.slug}`,
-    },
-    openGraph: {
-      type: "article",
-      title: article.title,
-      description: article.summary,
-      url: `${metadataBaseUrl}/insights/${article.slug}`,
-      siteName: ARP_BRAND.wordmark,
-      locale: "en_IN",
-      ...(article.publishedAt ? { publishedTime: article.publishedAt } : {}),
-      ...(article.updatedAt ? { modifiedTime: article.updatedAt } : {}),
-      ...(article.author?.name ? { authors: [article.author.name] } : {}),
-      images: ogImages,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: article.title,
-      description: article.summary,
-      images: [ogImages[0].url],
-    },
-  };
+        }
+      : undefined,
+  });
 }
 
-function ArticleLoadingFallback() {
-  return (
-    <main id="main-content" className={styles.page}>
-      <section className={styles.headerBand}>
-        <div className={styles.inner}>
-          <div className={styles.statusBox} role="status" aria-live="polite">
-            <span className={styles.spinner} aria-hidden="true" />
-            <span>Loading post…</span>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
-}
-
-async function ArticleContent({
+export default async function InsightArticlePage({
   params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+}: ArticlePageProps) {
   const { slug } = await params;
   const article = findPublishedInsightBySlug(INSIGHT_ARTICLES, slug);
 
@@ -101,14 +68,15 @@ async function ArticleContent({
     3,
   );
   return (
-    <ArticleDetailView article={article} relatedArticles={relatedArticles} />
-  );
-}
-
-export default function InsightArticlePage({ params }: ArticlePageProps) {
-  return (
-    <Suspense fallback={<ArticleLoadingFallback />}>
-      <ArticleContent params={params} />
-    </Suspense>
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/insights" },
+          { name: article.title, path: `/insights/${article.slug}` },
+        ])}
+      />
+      <ArticleDetailView article={article} relatedArticles={relatedArticles} />
+    </>
   );
 }

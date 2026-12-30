@@ -6,30 +6,63 @@ import { PropertiesLoadingView } from "@/components/properties/PropertiesLoading
 import {
   getCategoryBySlug,
   PROPERTY_CATEGORIES,
+  PROPERTY_INVENTORY,
   type PropertyCategoryInfo,
 } from "@/data/properties";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { parsePropertyQuery, type RawSearchParams } from "@/lib/properties";
+import {
+  getPublishedInventory,
+  matchesPropertyCategory,
+  parsePropertyQuery,
+  type RawSearchParams,
+} from "@/lib/properties";
 import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
+  buildPropertyItemListJsonLd,
+  hasActiveQueryParams,
   hasPublishedProperties,
 } from "@/lib/seo";
+
+const CATEGORY_FILTER_KEYS = [
+  "q",
+  "type",
+  "location",
+  "sort",
+  "priceBasis",
+  "minPrice",
+  "maxPrice",
+  "areaUnit",
+  "minArea",
+  "maxArea",
+  "page",
+] as const;
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>;
   searchParams: Promise<RawSearchParams>;
 }
 
+const CATEGORY_SEO_TITLES: Record<string, string> = {
+  "estates-agricultural":
+    "Coffee Estates & Agricultural Land for Sale in Karnataka",
+  "residential-hospitality":
+    "Homes, Homestays & Resort Properties for Sale in Karnataka",
+  "commercial-institutional":
+    "Commercial & Investment Properties for Sale in Karnataka",
+  "development-investment":
+    "Land for Development & Investment Properties in Karnataka",
+};
+
 const CATEGORY_DESCRIPTIONS: Record<string, string> = {
   "estates-agricultural":
-    "Explore coffee estates, tea estates, agricultural land and plantation opportunities across Karnataka.",
+    "Explore small and large coffee estates, tea estates, agricultural land, and plantation properties for sale across Chikkamagaluru, Balehonnur, Mudigere, and Sakleshpur in Karnataka.",
   "residential-hospitality":
-    "Browse luxury villas, villa projects, homestays and resort properties across Karnataka.",
+    "Browse homestays, resort properties, and estate hospitality opportunities for sale across Chikkamagaluru, Balehonnur, Mudigere, and Sakleshpur in Karnataka.",
   "commercial-institutional":
-    "Discover commercial properties, rental income assets, IT parks and institutional properties.",
+    "Review commercial, highway-approach, and investment property opportunities across Karnataka with transparent pricing and area verification notes.",
   "development-investment":
-    "Review development land and investment property opportunities across Karnataka.",
+    "Discover development land, highway-frontage parcels, and viewpoint investment properties across Chikkamagaluru, Balehonnur, Mudigere, and Sakleshpur.",
 };
 
 export function generateStaticParams() {
@@ -38,20 +71,22 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+  searchParams,
+}: CategoryPageProps): Promise<Metadata> {
   const { slug } = await params;
   const category = getCategoryBySlug(slug);
   if (!category) return { title: "Category not found" };
 
+  const rawParams = await searchParams;
+  const isFiltered = hasActiveQueryParams(rawParams, CATEGORY_FILTER_KEYS);
+
   return buildPageMetadata({
-    title: category.label,
+    title: CATEGORY_SEO_TITLES[category.slug] ?? category.label,
     description:
       CATEGORY_DESCRIPTIONS[category.slug] ??
       `Browse ${category.label} listings across Karnataka.`,
     path: category.href,
-    allowIndex: hasPublishedProperties(category.slug),
+    allowIndex: hasPublishedProperties(category.slug) && !isFiltered,
   });
 }
 
@@ -88,6 +123,10 @@ export default async function PropertyCategoryPage({
     notFound();
   }
 
+  const categoryProperties = getPublishedInventory(PROPERTY_INVENTORY).filter(
+    (item) => matchesPropertyCategory(item, category.slug),
+  );
+
   return (
     <>
       <JsonLd
@@ -97,6 +136,15 @@ export default async function PropertyCategoryPage({
           { name: category.label, path: category.href },
         ])}
       />
+      {categoryProperties.length > 0 && (
+        <JsonLd
+          data={buildPropertyItemListJsonLd(
+            categoryProperties,
+            `${category.label} in Karnataka`,
+            category.href,
+          )}
+        />
+      )}
       <Suspense fallback={<PropertiesLoadingView heading={category.label} />}>
         <CategoryContent category={category} searchParams={searchParams} />
       </Suspense>

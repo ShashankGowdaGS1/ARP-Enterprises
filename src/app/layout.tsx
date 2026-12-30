@@ -12,6 +12,7 @@ import {
   DEFAULT_OG_IMAGE,
   DEFAULT_SOCIAL_DESCRIPTION,
   DEFAULT_SOCIAL_TITLE,
+  getGoogleSiteVerification,
   getMetadataBaseUrl,
   isIndexableDeployment,
 } from "@/lib/seo";
@@ -40,7 +41,7 @@ export const viewport: Viewport = {
 };
 
 const metadataBaseUrl = getMetadataBaseUrl();
-const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+const googleVerification = getGoogleSiteVerification();
 
 export const metadata: Metadata = {
   metadataBase: new URL(metadataBaseUrl),
