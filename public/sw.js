@@ -1,6 +1,6 @@
 // ARP Properties — Lightweight Production Service Worker
 // Bump CACHE_VERSION whenever updating pre-cached shell assets or caching rules.
-const CACHE_VERSION = "arp-pwa-v2";
+const CACHE_VERSION = "arp-pwa-v3";
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const MEDIA_CACHE = `${CACHE_VERSION}-media`;
