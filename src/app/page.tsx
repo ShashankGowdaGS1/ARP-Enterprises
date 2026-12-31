@@ -12,7 +12,7 @@ import {
 export const metadata = buildPageMetadata({
   title: DEFAULT_SOCIAL_TITLE,
   absoluteTitle: true,
-  ogTitle: "Coffee Estate | Tea Estate | Agricultural Land",
+  ogTitle: "ARP ENTERPRISES - Coffee Estate | Tea Estate | Agricultural Land",
   description:
     "Explore coffee estates, tea estates and agricultural land across Karnataka with ARP Properties. Contact us for property details and site visits.",
   ogDescription:
