@@ -3,6 +3,7 @@ import Link from "next/link";
 import { InstallAppButton } from "@/components/pwa/InstallAppButton";
 import { ARP_CONTACT } from "@/data/contact";
 import { LEGAL_PAGES_APPROVED } from "@/data/legal";
+import { PROPERTY_CATEGORIES } from "@/data/properties";
 import { ARP_BRAND, ARP_LOGO } from "@/lib/brand";
 import { cn } from "@/lib/cn";
 import styles from "./SiteFooter.module.css";
@@ -15,22 +16,10 @@ interface FooterLink {
 
 const PROPERTY_LINKS: readonly FooterLink[] = [
   { label: "Browse All Properties", href: "/properties", emphasis: true },
-  {
-    label: "Estates & Farmland",
-    href: "/properties/category/estates-agricultural",
-  },
-  {
-    label: "Homes & Resorts",
-    href: "/properties/category/residential-hospitality",
-  },
-  {
-    label: "Commercial Properties",
-    href: "/properties/category/commercial-institutional",
-  },
-  {
-    label: "Land for Development",
-    href: "/properties/category/development-investment",
-  },
+  ...PROPERTY_CATEGORIES.map((category) => ({
+    label: category.label,
+    href: category.href,
+  })),
   { label: "Sell Your Property", href: "/sell-property", emphasis: true },
 ];
 

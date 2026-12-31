@@ -1,6 +1,6 @@
 export type InsightCategorySlug =
   | "buying-selling"
-  | "estates-agricultural"
+  | "coffee-estate"
   | "property-documentation"
   | "construction-development"
   | "property-management";

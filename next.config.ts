@@ -21,6 +21,20 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/properties/category/estates-agricultural",
+        destination: "/properties/category/coffee-estate",
+        permanent: true,
+      },
+      {
+        source: "/properties/category/development-investment",
+        destination: "/properties/category/agricultural-land",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

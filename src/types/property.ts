@@ -1,8 +1,9 @@
 export type PropertyCategoryGroup =
-  | "estates-agricultural"
-  | "residential-hospitality"
+  | "coffee-estate"
+  | "tea-estate"
+  | "agricultural-land"
   | "commercial-institutional"
-  | "development-investment";
+  | "residential-hospitality";
 
 export type PropertyPriceBasis =
   | "total"

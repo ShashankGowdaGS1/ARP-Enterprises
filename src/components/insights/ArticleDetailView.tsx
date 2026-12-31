@@ -273,14 +273,14 @@ export function ArticleDetailView({
                       href="/properties/category/residential-hospitality"
                       className={styles.secondaryLink}
                     >
-                      Homes &amp; Resorts
+                      Home &amp; Resort
                     </Link>
                   ) : article.category === "property-documentation" ? (
                     <Link
-                      href="/properties/category/estates-agricultural"
+                      href="/properties/category/agricultural-land"
                       className={styles.secondaryLink}
                     >
-                      Estates &amp; Farmland
+                      Agricultural Land
                     </Link>
                   ) : (
                     <Link href={propertiesHref} className={styles.secondaryLink}>

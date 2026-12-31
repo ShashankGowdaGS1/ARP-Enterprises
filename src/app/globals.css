@@ -50,6 +50,7 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-height) + 20px);
+    scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom));
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     background-color: var(--color-background);
@@ -174,13 +175,6 @@
   margin-inline: auto;
   padding-left: max(var(--gutter), env(safe-area-inset-left));
   padding-right: max(var(--gutter), env(safe-area-inset-right));
-}
-
-/* Keep footer links reachable above the mobile sticky enquiry bar */
-@media (max-width: 1023px) {
-  body:has([data-mobile-sticky-bar]) footer {
-    padding-bottom: calc(92px + env(safe-area-inset-bottom));
-  }
 }
 
 .arp-section {

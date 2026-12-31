@@ -137,13 +137,19 @@ function isValidSort(value: string): value is PropertySortOption {
   return value === "newest" || value === "price-asc" || value === "price-desc";
 }
 
+const LEGACY_CATEGORY_ALIASES: Readonly<Record<string, PropertyCategoryGroup>> = {
+  "estates-agricultural": "coffee-estate",
+  "development-investment": "agricultural-land",
+};
+
 export function parsePropertyQuery(
   raw: RawSearchParams,
   lockedCategory?: PropertyCategoryGroup,
 ): PropertyQueryState {
   const q = readStringParam(raw.q);
   const rawCategory = readStringParam(raw.category);
-  const validCategory = getCategoryBySlug(rawCategory)?.slug ?? "";
+  const mappedCategory = LEGACY_CATEGORY_ALIASES[rawCategory] ?? rawCategory;
+  const validCategory = getCategoryBySlug(mappedCategory)?.slug ?? "";
   const category = lockedCategory ?? validCategory;
 
   const rawType = readStringParam(raw.type);

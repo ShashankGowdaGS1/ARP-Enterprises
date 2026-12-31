@@ -39,7 +39,7 @@ export function HeroSection({
           </h1>
 
           <p className={styles.supportingText} data-hero-copy>
-            Discover exceptional properties, land and development opportunities
+            Explore coffee estates, tea estates and agricultural land for sale
             across Karnataka.
           </p>
 

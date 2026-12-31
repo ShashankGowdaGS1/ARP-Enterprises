@@ -28,24 +28,35 @@ export interface LocationOption {
 
 export const PROPERTY_CATEGORIES: readonly PropertyCategoryInfo[] = [
   {
-    slug: "estates-agricultural",
-    label: "Estates & Farmland",
-    href: "/properties/category/estates-agricultural",
+    slug: "coffee-estate",
+    label: "Coffee Estate",
+    href: "/properties/category/coffee-estate",
     featured: true,
     image: {
       src: "/images/properties/estates-agricultural.webp",
-      alt: "Terraced green coffee plantation beneath mature shade trees with morning mist over distant hills",
+      alt: "Terraced green coffee estate beneath mature shade trees with morning mist over distant hills",
       width: 627,
       height: 627,
     },
   },
   {
-    slug: "residential-hospitality",
-    label: "Homes & Resorts",
-    href: "/properties/category/residential-hospitality",
+    slug: "tea-estate",
+    label: "Tea Estate",
+    href: "/properties/category/tea-estate",
     image: {
-      src: "/images/properties/residential-hospitality.webp",
-      alt: "Contemporary tropical villa with tiled roof, natural stone walls, timber-framed glass verandah, and lush garden",
+      src: "/images/properties/arp-prop-015/cover.webp",
+      alt: "Estate road winding past sloped green tea bushes and tall shade trees in Chikkamagaluru",
+      width: 1024,
+      height: 768,
+    },
+  },
+  {
+    slug: "agricultural-land",
+    label: "Agricultural Land",
+    href: "/properties/category/agricultural-land",
+    image: {
+      src: "/images/properties/development-land.webp",
+      alt: "Expansive green agricultural land with a winding track, shade trees, and rolling hills in Karnataka",
       width: 627,
       height: 627,
     },
@@ -56,18 +67,18 @@ export const PROPERTY_CATEGORIES: readonly PropertyCategoryInfo[] = [
     href: "/properties/category/commercial-institutional",
     image: {
       src: "/images/properties/commercial-properties.webp",
-      alt: "Contemporary stone-clad commercial office building with wide glass windows, landscaped plaza, and avenue trees",
+      alt: "Contemporary stone-clad commercial building with wide glass windows and landscaped plaza",
       width: 627,
       height: 627,
     },
   },
   {
-    slug: "development-investment",
-    label: "Land for Development",
-    href: "/properties/category/development-investment",
+    slug: "residential-hospitality",
+    label: "Home & Resort",
+    href: "/properties/category/residential-hospitality",
     image: {
-      src: "/images/properties/development-land.webp",
-      alt: "Expansive green development land with a winding dirt track, shade trees, natural boulders, and rolling hills",
+      src: "/images/properties/residential-hospitality.webp",
+      alt: "Contemporary hillside home and resort villa with tiled roof, natural stone walls, and lush garden",
       width: 627,
       height: 627,
     },
@@ -75,20 +86,20 @@ export const PROPERTY_CATEGORIES: readonly PropertyCategoryInfo[] = [
 ] as const;
 
 export const PROPERTY_TYPE_OPTIONS: readonly PropertyTypeOption[] = [
-  { value: "coffee-estates", label: "Coffee Estates", category: "estates-agricultural" },
-  { value: "tea-estates", label: "Tea Estates", category: "estates-agricultural" },
-  { value: "agricultural-land", label: "Agricultural Land", category: "estates-agricultural" },
-  { value: "plantation-land", label: "Plantation Land", category: "estates-agricultural" },
-  { value: "luxury-villas", label: "Luxury Villas", category: "residential-hospitality" },
-  { value: "villa-projects", label: "Villa Projects", category: "residential-hospitality" },
-  { value: "homestays", label: "Homestays", category: "residential-hospitality" },
-  { value: "resorts", label: "Resorts", category: "residential-hospitality" },
+  { value: "coffee-estates", label: "Coffee Estates", category: "coffee-estate" },
+  { value: "tea-estates", label: "Tea Estates", category: "tea-estate" },
+  { value: "agricultural-land", label: "Agricultural Land", category: "agricultural-land" },
+  { value: "plantation-land", label: "Plantation Land", category: "agricultural-land" },
+  { value: "development-land", label: "Development Land", category: "agricultural-land" },
+  { value: "investment-properties", label: "Investment Properties", category: "agricultural-land" },
   { value: "commercial", label: "Commercial Properties", category: "commercial-institutional" },
   { value: "rental-income", label: "Rental Income Properties", category: "commercial-institutional" },
   { value: "it-parks", label: "IT Parks", category: "commercial-institutional" },
   { value: "institutional", label: "Institutional Properties", category: "commercial-institutional" },
-  { value: "development-land", label: "Development Land", category: "development-investment" },
-  { value: "investment-properties", label: "Investment Properties", category: "development-investment" },
+  { value: "luxury-villas", label: "Luxury Villas", category: "residential-hospitality" },
+  { value: "villa-projects", label: "Villa Projects", category: "residential-hospitality" },
+  { value: "homestays", label: "Homestays", category: "residential-hospitality" },
+  { value: "resorts", label: "Resorts", category: "residential-hospitality" },
 ] as const;
 
 export const APPROVED_LOCATIONS: readonly LocationOption[] = [
@@ -115,9 +126,9 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "id": "ARP-PROP-001",
     "slug": "130-acre-robusta-coffee-plantation-chikkamagaluru",
     "title": "130-Acre Robusta Coffee Plantation",
-    "category": "estates-agricultural",
+    "category": "coffee-estate",
     "secondaryCategories": [
-      "development-investment"
+      "agricultural-land"
     ],
     "propertyType": "coffee-estates",
     "locality": "Chikkamagaluru District",
@@ -191,9 +202,9 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "id": "ARP-PROP-002",
     "slug": "115-acre-robusta-coffee-estate-balehonnur",
     "title": "115-Acre Robusta Coffee Estate near Balehonnur",
-    "category": "estates-agricultural",
+    "category": "coffee-estate",
     "secondaryCategories": [
-      "development-investment"
+      "agricultural-land"
     ],
     "propertyType": "coffee-estates",
     "locality": "Near Balehonnur",
@@ -267,10 +278,10 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "id": "ARP-PROP-003",
     "slug": "multi-division-estate-portfolio-abc-karnataka",
     "title": "Multi-Division Estate Portfolio (Divisions A, B & C)",
-    "category": "estates-agricultural",
+    "category": "coffee-estate",
     "secondaryCategories": [
-      "residential-hospitality",
-      "development-investment"
+      "agricultural-land",
+      "residential-hospitality"
     ],
     "propertyType": "coffee-estates",
     "locality": "Karnataka",
@@ -331,8 +342,9 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "id": "ARP-PROP-004",
     "slug": "8-acre-coffee-estate-sakleshpur",
     "title": "8-Acre Coffee Estate near Sakleshpur",
-    "category": "estates-agricultural",
+    "category": "coffee-estate",
     "secondaryCategories": [
+      "agricultural-land",
       "residential-hospitality"
     ],
     "propertyType": "coffee-estates",
@@ -408,7 +420,8 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "title": "18-Acre Coffee Estate with Running Homestay near Balehonnur",
     "category": "residential-hospitality",
     "secondaryCategories": [
-      "estates-agricultural"
+      "coffee-estate",
+      "agricultural-land"
     ],
     "propertyType": "homestays",
     "locality": "Near Balehonnur",
@@ -472,8 +485,9 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "id": "ARP-PROP-006",
     "slug": "1-acre-neglected-coffee-estate-sakleshpur",
     "title": "1-Acre Neglected Coffee Estate near Sakleshpur",
-    "category": "estates-agricultural",
+    "category": "coffee-estate",
     "secondaryCategories": [
+      "agricultural-land",
       "residential-hospitality"
     ],
     "propertyType": "coffee-estates",
@@ -548,10 +562,8 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "id": "ARP-PROP-007",
     "slug": "100-acre-firm-registration-estate-chikkamagaluru",
     "title": "100-Acre Firm-Registration Estate in Chikkamagaluru",
-    "category": "estates-agricultural",
-    "secondaryCategories": [
-      "development-investment"
-    ],
+    "category": "agricultural-land",
+    "secondaryCategories": [],
     "propertyType": "plantation-land",
     "locality": "Chikkamagaluru District",
     "region": "Chikkamagaluru District",
@@ -613,9 +625,9 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "id": "ARP-PROP-008",
     "slug": "280-acre-coffee-estate-chikkamagaluru",
     "title": "280-Acre Coffee Estate with Timber & Rubber in Chikkamagaluru",
-    "category": "estates-agricultural",
+    "category": "coffee-estate",
     "secondaryCategories": [
-      "development-investment"
+      "agricultural-land"
     ],
     "propertyType": "coffee-estates",
     "locality": "Chikkamagaluru District",
@@ -692,9 +704,9 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "id": "ARP-PROP-009",
     "slug": "8-acre-highway-approach-land-balehonnur-sringeri-road",
     "title": "8-Acre Highway-Approach Land on Balehonnur–Sringeri Road",
-    "category": "development-investment",
+    "category": "commercial-institutional",
     "secondaryCategories": [
-      "commercial-institutional",
+      "agricultural-land",
       "residential-hospitality"
     ],
     "propertyType": "development-land",
@@ -758,9 +770,9 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "id": "ARP-PROP-011",
     "slug": "170-acre-neglected-coffee-estate-chikkamagaluru",
     "title": "170-Acre Neglected Coffee Estate in Chikkamagaluru",
-    "category": "estates-agricultural",
+    "category": "coffee-estate",
     "secondaryCategories": [
-      "development-investment",
+      "agricultural-land",
       "commercial-institutional"
     ],
     "propertyType": "coffee-estates",
@@ -835,10 +847,9 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "id": "ARP-PROP-012",
     "slug": "17-acre-waterfall-riverside-property-mudigere",
     "title": "17-Acre Waterfall & Riverside Property near Mudigere",
-    "category": "estates-agricultural",
+    "category": "agricultural-land",
     "secondaryCategories": [
-      "residential-hospitality",
-      "development-investment"
+      "residential-hospitality"
     ],
     "propertyType": "development-land",
     "locality": "Near Mudigere",
@@ -902,10 +913,10 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "id": "ARP-PROP-013",
     "slug": "854-acre-coffee-pepper-areca-cocoa-estate-seetha-river",
     "title": "854-Acre Heritage Coffee, Pepper, Areca & Cocoa Estate",
-    "category": "estates-agricultural",
+    "category": "coffee-estate",
     "secondaryCategories": [
-      "residential-hospitality",
-      "development-investment"
+      "agricultural-land",
+      "residential-hospitality"
     ],
     "propertyType": "coffee-estates",
     "locality": "Balehonnur–Jayapura Road (towards Basrikatte / Horanadu Road)",
@@ -969,10 +980,10 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "id": "ARP-PROP-014",
     "slug": "55-acre-coffee-estate-sakleshpur",
     "title": "55-Acre Coffee Estate near Sakleshpur",
-    "category": "estates-agricultural",
+    "category": "coffee-estate",
     "secondaryCategories": [
-      "residential-hospitality",
-      "development-investment"
+      "agricultural-land",
+      "residential-hospitality"
     ],
     "propertyType": "coffee-estates",
     "locality": "Near Sakleshpur Town",
@@ -1044,9 +1055,10 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "id": "ARP-PROP-015",
     "slug": "1250-acre-tea-coffee-estate-chikkamagaluru",
     "title": "1,250-Acre Tea & Coffee Estate with Operational Tea Factory",
-    "category": "estates-agricultural",
+    "category": "tea-estate",
     "secondaryCategories": [
-      "development-investment"
+      "coffee-estate",
+      "agricultural-land"
     ],
     "propertyType": "tea-estates",
     "locality": "Chikkamagaluru District",
@@ -1184,9 +1196,9 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "id": "ARP-PROP-016",
     "slug": "1000-acre-boundary-coffee-estate-balehonnur-jayapura",
     "title": "1,000-Acre Boundary Coffee Estate near Balehonnur & Jayapura",
-    "category": "estates-agricultural",
+    "category": "coffee-estate",
     "secondaryCategories": [
-      "development-investment"
+      "agricultural-land"
     ],
     "propertyType": "coffee-estates",
     "locality": "Near Balehonnur and Jayapura Towns",
@@ -1260,7 +1272,7 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "id": "ARP-PROP-017",
     "slug": "4-acre-nature-viewpoint-land-sakleshpur",
     "title": "4-Acre Nature Viewpoint Land near Sakleshpur",
-    "category": "development-investment",
+    "category": "agricultural-land",
     "secondaryCategories": [
       "residential-hospitality"
     ],
@@ -1333,8 +1345,8 @@ export const PROPERTY_INVENTORY: readonly PropertyRecord[] = [
     "title": "20-Acre Coffee Estate with Developed Resort (Mudigere–Sakleshpur)",
     "category": "residential-hospitality",
     "secondaryCategories": [
-      "estates-agricultural",
-      "development-investment"
+      "coffee-estate",
+      "agricultural-land"
     ],
     "propertyType": "resorts",
     "locality": "Between Mudigere and Sakleshpur",

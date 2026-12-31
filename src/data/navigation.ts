@@ -1,4 +1,5 @@
 import { INSIGHT_ARTICLES } from "@/data/insights";
+import { PROPERTY_CATEGORIES } from "@/data/properties";
 import { getPublishedInsights } from "@/lib/insights";
 import type { SiteRoute } from "@/types/brand";
 
@@ -51,22 +52,10 @@ export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
 
 export const PROPERTIES_DROPDOWN_ITEMS: readonly PropertyDropdownItem[] = [
   { label: "Browse All Properties", href: "/properties" },
-  {
-    label: "Estates & Farmland",
-    href: "/properties/category/estates-agricultural",
-  },
-  {
-    label: "Homes & Resorts",
-    href: "/properties/category/residential-hospitality",
-  },
-  {
-    label: "Commercial Properties",
-    href: "/properties/category/commercial-institutional",
-  },
-  {
-    label: "Land for Development",
-    href: "/properties/category/development-investment",
-  },
+  ...PROPERTY_CATEGORIES.map((category) => ({
+    label: category.label,
+    href: category.href,
+  })),
 ] as const;
 
 export const CONTACT_CTA = {

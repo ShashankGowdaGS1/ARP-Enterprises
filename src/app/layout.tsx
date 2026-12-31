@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { RouteScrollManager } from "@/components/layout/RouteScrollManager";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { StickyContactBar } from "@/components/layout/StickyContactBar";
 import { PwaManager } from "@/components/pwa/PwaManager";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ARP_BRAND } from "@/lib/brand";
@@ -99,6 +100,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PwaManager />
         {children}
         <SiteFooter />
+        <StickyContactBar />
       </body>
     </html>
   );

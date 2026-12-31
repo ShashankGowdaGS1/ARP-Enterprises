@@ -187,6 +187,8 @@ interface BuildPageMetadataOptions {
   follow?: boolean;
   type?: "website" | "article";
   absoluteTitle?: boolean;
+  ogTitle?: string;
+  ogDescription?: string;
   image?: OgImageInput;
   publishedTime?: string;
   modifiedTime?: string;
@@ -201,6 +203,8 @@ export function buildPageMetadata({
   follow = true,
   type = "website",
   absoluteTitle = false,
+  ogTitle,
+  ogDescription,
   image,
   publishedTime,
   modifiedTime,
@@ -234,8 +238,8 @@ export function buildPageMetadata({
     },
     openGraph: {
       type,
-      title,
-      description,
+      title: ogTitle ?? title,
+      description: ogDescription ?? description,
       siteName: ARP_BRAND.wordmark,
       locale: "en_IN",
       url: canonicalUrl,
@@ -246,8 +250,8 @@ export function buildPageMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
-      description,
+      title: ogTitle ?? title,
+      description: ogDescription ?? description,
       images: [ogImage.url],
     },
   };

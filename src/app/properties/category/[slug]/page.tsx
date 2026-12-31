@@ -44,25 +44,24 @@ interface CategoryPageProps {
 }
 
 const CATEGORY_SEO_TITLES: Record<string, string> = {
-  "estates-agricultural":
-    "Coffee Estates & Agricultural Land for Sale in Karnataka",
-  "residential-hospitality":
-    "Homes, Homestays & Resort Properties for Sale in Karnataka",
-  "commercial-institutional":
-    "Commercial & Investment Properties for Sale in Karnataka",
-  "development-investment":
-    "Land for Development & Investment Properties in Karnataka",
+  "coffee-estate": "Coffee Estate for Sale in Karnataka",
+  "tea-estate": "Tea Estate for Sale in Karnataka",
+  "agricultural-land": "Agricultural Land for Sale in Karnataka",
+  "commercial-institutional": "Commercial Properties for Sale in Karnataka",
+  "residential-hospitality": "Home & Resort Properties for Sale in Karnataka",
 };
 
 const CATEGORY_DESCRIPTIONS: Record<string, string> = {
-  "estates-agricultural":
-    "Explore small and large coffee estates, tea estates, agricultural land, and plantation properties for sale across Chikkamagaluru, Balehonnur, Mudigere, and Sakleshpur in Karnataka.",
-  "residential-hospitality":
-    "Browse homestays, resort properties, and estate hospitality opportunities for sale across Chikkamagaluru, Balehonnur, Mudigere, and Sakleshpur in Karnataka.",
+  "coffee-estate":
+    "Explore small and large coffee estates for sale across Chikkamagaluru, Balehonnur, Mudigere, and Sakleshpur in Karnataka, with transparent area and pricing notes.",
+  "tea-estate":
+    "Discover tea estates for sale in Karnataka, including mixed tea and coffee estate holdings in Chikkamagaluru District with clear verification details.",
+  "agricultural-land":
+    "Browse agricultural land, plantation land, and nature parcels for sale across Chikkamagaluru, Balehonnur, Mudigere, and Sakleshpur in Karnataka.",
   "commercial-institutional":
-    "Review commercial, highway-approach, and investment property opportunities across Karnataka with transparent pricing and area verification notes.",
-  "development-investment":
-    "Discover development land, highway-frontage parcels, and viewpoint investment properties across Chikkamagaluru, Balehonnur, Mudigere, and Sakleshpur.",
+    "Explore commercial properties and highway-approach land opportunities in Karnataka with transparent pricing and area verification notes.",
+  "residential-hospitality":
+    "Browse homestays, resorts, and estate hospitality properties for sale across Chikkamagaluru, Balehonnur, Mudigere, and Sakleshpur in Karnataka.",
 };
 
 export function generateStaticParams() {

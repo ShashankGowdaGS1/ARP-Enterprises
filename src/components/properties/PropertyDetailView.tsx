@@ -18,6 +18,7 @@ import {
 } from "@/lib/properties";
 import { getMetadataBaseUrl } from "@/lib/seo";
 import type { PropertyRecord } from "@/types/property";
+import { StickyContactBar } from "@/components/layout/StickyContactBar";
 import { PropertyCard } from "./PropertyCard";
 import { PropertyDetailMotion } from "./PropertyDetailMotion";
 import { PropertyGallery } from "./PropertyGallery";
@@ -775,43 +776,19 @@ export function PropertyDetailView({
         )}
       </div>
 
-      {/* Compact mobile sticky enquiry bar (respects safe-area-inset-bottom & simulationMode) */}
-      <div
-        className={styles.mobileStickyBar}
-        data-mobile-sticky-bar
-        aria-label="Quick enquiry"
-      >
-        <div className={styles.mobileStickyPrice}>
-          <span className={styles.mobileStickyValue}>{priceDisplay}</span>
-          {price.basisLabel && (
-            <span className={styles.mobileStickyBasis}>{price.basisLabel}</span>
-          )}
-        </div>
-        <div className={styles.mobileStickyActions}>
-          {!simulationMode && verifiedPhone && (
-            <a href={verifiedPhone} className={styles.mobileStickySecondary}>
-              Call
-            </a>
-          )}
-          {!simulationMode && verifiedWhatsapp ? (
-            <a
-              href={verifiedWhatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.mobileStickyPrimary}
-            >
-              WhatsApp
-            </a>
-          ) : (
-            <Link
-              href={buildPropertyEnquiryHref(property, "enquiry")}
-              className={styles.mobileStickyPrimary}
-            >
-              {simulationMode ? "Enquire (Preview)" : "Enquire"}
-            </Link>
-          )}
-        </div>
-      </div>
+      {/* Full-width fixed bottom communication bar with property-specific WhatsApp message */}
+      <StickyContactBar
+        propertyScoped
+        ariaLabel="Quick property contact actions"
+        whatsappHref={simulationMode ? null : (verifiedWhatsapp ?? null)}
+        phoneHref={simulationMode ? null : (verifiedPhone ?? null)}
+        fallbackHref={
+          simulationMode
+            ? buildPropertyEnquiryHref(property, "enquiry")
+            : undefined
+        }
+        fallbackLabel="Enquire (Preview)"
+      />
     </PropertyDetailMotion>
   );
 }

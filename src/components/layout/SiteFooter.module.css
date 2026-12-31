@@ -4,7 +4,8 @@
   color: var(--color-background);
   border-top: 1px solid rgb(198 156 67 / 24%);
   padding-top: clamp(40px, 5vw, 60px);
-  padding-bottom: max(clamp(20px, 2.6vw, 28px), env(safe-area-inset-bottom));
+  /* Clear the full-width 52px fixed bottom communication bar on all viewports */
+  padding-bottom: calc(52px + env(safe-area-inset-bottom) + 28px);
 }
 
 .inner {

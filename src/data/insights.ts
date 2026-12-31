@@ -11,9 +11,9 @@ export const INSIGHT_CATEGORIES: readonly InsightCategoryInfo[] = [
     description: "Practical guidance for evaluating and transacting property.",
   },
   {
-    slug: "estates-agricultural",
-    label: "Estates & Farmland",
-    description: "Posts on plantation holdings, access, and agricultural land.",
+    slug: "coffee-estate",
+    label: "Coffee Estate",
+    description: "Guides on coffee estates, access, and plantation evaluation.",
   },
   {
     slug: "property-documentation",
@@ -43,7 +43,7 @@ export const INSIGHT_ARTICLES: readonly InsightArticle[] = [
     "slug": "what-to-know-before-buying-a-coffee-estate-in-karnataka",
     "title": "What to Know Before Buying a Coffee Estate in Karnataka",
     "summary": "A grounded guide to assessing plantation condition, crop mix, water reliability, road access, estate infrastructure, and land records before committing to a coffee estate.",
-    "category": "estates-agricultural",
+    "category": "coffee-estate",
     "status": "published",
     "featured": true,
     "requiresExpertReview": false,
@@ -59,7 +59,7 @@ export const INSIGHT_ARTICLES: readonly InsightArticle[] = [
       "practical-checklist-buying-agricultural-land-karnataka",
       "planning-homestay-or-resort-western-ghats"
     ],
-    "relatedServiceHref": "/properties/category/estates-agricultural",
+    "relatedServiceHref": "/properties/category/coffee-estate",
     "relatedServiceLabel": "Explore Coffee Estates",
     "content": [
       {
@@ -275,7 +275,7 @@ export const INSIGHT_ARTICLES: readonly InsightArticle[] = [
       "what-to-know-before-buying-a-coffee-estate-in-karnataka",
       "how-to-prepare-your-property-for-sale"
     ],
-    "relatedServiceHref": "/properties/category/estates-agricultural",
+    "relatedServiceHref": "/properties/category/coffee-estate",
     "relatedServiceLabel": "Explore Agricultural Properties",
     "content": [
       {
