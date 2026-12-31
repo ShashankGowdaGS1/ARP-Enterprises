@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { StorysetIllustration } from "@/components/ui/StorysetIllustration";
+import { cn } from "@/lib/cn";
 import styles from "./LegalDocument.module.css";
 
 export interface LegalSection {
@@ -8,11 +10,18 @@ export interface LegalSection {
   bullets?: readonly string[];
 }
 
+export interface LegalIllustration {
+  src: string;
+  width: number;
+  height: number;
+}
+
 interface LegalDocumentLayoutProps {
   breadcrumbLabel: string;
   title: string;
   statusLabel: string;
   draftNotice?: string;
+  illustration?: LegalIllustration;
   sections: readonly LegalSection[];
 }
 
@@ -21,6 +30,7 @@ export function LegalDocumentLayout({
   title,
   statusLabel,
   draftNotice,
+  illustration,
   sections,
 }: LegalDocumentLayoutProps) {
   return (
@@ -38,13 +48,32 @@ export function LegalDocumentLayout({
           </ol>
         </nav>
 
-        <header className={styles.header}>
-          <h1 className={styles.heading}>{title}</h1>
-          <p className={styles.meta}>{statusLabel}</p>
-          {draftNotice && (
-            <p className={styles.draftBanner} role="note">
-              {draftNotice}
-            </p>
+        <header
+          className={cn(
+            styles.header,
+            illustration && styles.headerWithIllustration,
+          )}
+        >
+          <div className={styles.headerCopy}>
+            <h1 className={styles.heading}>{title}</h1>
+            <p className={styles.meta}>{statusLabel}</p>
+            {draftNotice && (
+              <p className={styles.draftBanner} role="note">
+                {draftNotice}
+              </p>
+            )}
+          </div>
+
+          {illustration && (
+            <div className={styles.headerVisual}>
+              <StorysetIllustration
+                src={illustration.src}
+                width={illustration.width}
+                height={illustration.height}
+                priority
+                className={styles.headerIllustration}
+              />
+            </div>
           )}
         </header>
 

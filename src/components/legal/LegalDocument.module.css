@@ -48,6 +48,44 @@
   max-width: 780px;
 }
 
+.headerWithIllustration {
+  max-width: 1080px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px 40px;
+  align-items: center;
+}
+
+.headerCopy {
+  min-width: 0;
+  max-width: 720px;
+}
+
+.headerVisual {
+  display: flex;
+  justify-content: center;
+}
+
+.headerIllustration {
+  width: 100%;
+  max-width: 210px;
+}
+
+@media (min-width: 768px) {
+  .headerWithIllustration {
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 24px 48px;
+  }
+
+  .headerVisual {
+    justify-content: flex-end;
+  }
+
+  .headerIllustration {
+    max-width: 240px;
+  }
+}
+
 .heading {
   margin: 0;
   font-family: var(--font-display);

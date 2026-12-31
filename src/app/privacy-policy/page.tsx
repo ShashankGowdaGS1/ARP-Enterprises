@@ -105,6 +105,11 @@ export default function PrivacyPolicyPage() {
       title="Privacy Policy"
       statusLabel="Draft status — pending legal review & effective date approval"
       draftNotice="DRAFT DOCUMENT: Not yet approved for public production compliance. Missing operator address, retention schedule, and grievance contact details must be reviewed and completed by qualified legal counsel before linking publicly."
+      illustration={{
+        src: "/images/illustrations/privacy-policy.svg",
+        width: 500,
+        height: 500,
+      }}
       sections={PRIVACY_SECTIONS}
     />
   );

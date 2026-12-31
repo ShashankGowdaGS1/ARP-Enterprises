@@ -91,6 +91,11 @@ export default function TermsAndConditionsPage() {
       title="Terms & Conditions"
       statusLabel="Draft status — pending legal review & effective date approval"
       draftNotice="DRAFT DOCUMENT: Prepared for client and qualified legal review. Contains placeholders for ARP's confirmed legal entity capacity, K-RERA applicability, and dispute-resolution wording. Not linked publicly until approved."
+      illustration={{
+        src: "/images/illustrations/terms-conditions.svg",
+        width: 500,
+        height: 500,
+      }}
       sections={TERMS_SECTIONS}
     />
   );

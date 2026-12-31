@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactMotion } from "@/components/contact/ContactMotion";
+import { StorysetIllustration } from "@/components/ui/StorysetIllustration";
 import styles from "@/components/contact/Contact.module.css";
 import { SERVICE_COVERAGE_REGIONS } from "@/data/about-page";
 import {
@@ -225,6 +226,15 @@ export default function ContactPage({
           <Suspense fallback={<ContactLoadingFallback />}>
             <ContactFormLoader searchParams={searchParams} />
           </Suspense>
+
+          <div className={styles.illustrationWrap}>
+            <StorysetIllustration
+              src="/images/illustrations/contact-enquiry.svg"
+              width={750}
+              height={500}
+              className={styles.illustration}
+            />
+          </div>
         </section>
       </div>
 

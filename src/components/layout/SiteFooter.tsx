@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { InstallAppButton } from "@/components/pwa/InstallAppButton";
 import { ARP_CONTACT } from "@/data/contact";
-import { LEGAL_PAGES_APPROVED } from "@/data/legal";
 import { PROPERTY_CATEGORIES } from "@/data/properties";
 import { ARP_BRAND, ARP_LOGO } from "@/lib/brand";
 import { cn } from "@/lib/cn";
@@ -38,18 +37,13 @@ const COMPANY_LINKS: readonly FooterLink[] = [
 ];
 
 /**
- * Keep legal draft documents discoverable for review while clearly labeling
- * them as drafts until `LEGAL_PAGES_APPROVED` is set to `true`.
+ * Keep legal navigation labels clean in the footer while preserving internal
+ * `LEGAL_PAGES_APPROVED` draft flags, page notices, and indexing restrictions.
  */
-const LEGAL_LINKS: readonly FooterLink[] = LEGAL_PAGES_APPROVED
-  ? [
-      { label: "Privacy Policy", href: "/privacy-policy" },
-      { label: "Terms & Conditions", href: "/terms-and-conditions" },
-    ]
-  : [
-      { label: "Privacy Policy (Draft)", href: "/privacy-policy" },
-      { label: "Terms & Conditions (Draft)", href: "/terms-and-conditions" },
-    ];
+const LEGAL_LINKS: readonly FooterLink[] = [
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms & Conditions", href: "/terms-and-conditions" },
+];
 
 const COPYRIGHT_YEAR = 2026;
 
